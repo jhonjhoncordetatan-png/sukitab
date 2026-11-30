@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ea580c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SukiTab v17 — Nichel Karenderya POS</title>
+  <title>SukiTab v17.5 — Nichel Karenderya POS</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -6901,6 +6901,973 @@
       }
     }
 
+  
+    /* =====================================================================
+       v17.1 — COMPACT SEARCHABLE STAFF FILTER IN HISTORY & ORDER ITEM SWAP
+       ===================================================================== */
+    .v171-staff-filter-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .v171-staff-filter-btn {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: 158px;
+      transition: border-color 150ms, background-color 150ms, transform 130ms var(--ease-spring);
+    }
+    .v171-staff-filter-btn:active { transform: scale(0.95); }
+    .v171-staff-filter-btn.filtered {
+      background: var(--accent-soft);
+      border-color: var(--accent-light);
+      color: var(--accent-light);
+    }
+    .v171-staff-filter-btn span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .v171-staff-filter-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.4;
+      flex-shrink: 0;
+    }
+    .v171-staff-reset-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      font-size: 14px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .v171-staff-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      z-index: 88;
+      width: 236px;
+      background: var(--bg-elev);
+      border: 1.5px solid rgba(255, 173, 77, 0.42);
+      border-radius: 16px;
+      padding: 7px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+    html[data-surface="glass"]:not([data-theme="minimal-white"]) .v171-staff-dropdown {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    html[data-theme="light"] .v171-staff-dropdown,
+    html[data-theme="minimal-white"] .v171-staff-dropdown {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    .v171-staff-dropdown.open {
+      display: flex;
+      animation: popCascade 170ms var(--ease-fluid);
+    }
+    .v171-staff-dd-search {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .v171-staff-dd-search svg {
+      position: absolute;
+      left: 9px;
+      width: 14px;
+      height: 14px;
+      stroke: var(--text-muted);
+      fill: none;
+      stroke-width: 2.2;
+      pointer-events: none;
+    }
+    .v171-staff-dd-search input {
+      width: 100%;
+      padding: 7px 10px 7px 29px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+    }
+    .v171-staff-dd-search input:focus {
+      border-color: var(--accent-light);
+    }
+    .v171-staff-dd-list {
+      max-height: 215px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .v171-staff-dd-opt {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .v171-staff-dd-opt:hover {
+      background: rgba(148, 163, 184, 0.12);
+    }
+    .v171-staff-dd-opt.active {
+      background: var(--accent-soft);
+      border-color: rgba(255, 173, 77, 0.45);
+      color: var(--accent-light);
+      font-weight: 800;
+    }
+
+    /* Order Dish Swap & Qty Editor inside #historyEditModal */
+    .v171-he-items-box {
+      background: var(--card);
+      border: 1.5px solid rgba(255, 173, 77, 0.30);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 11px;
+    }
+    .v171-he-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 195px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .v171-he-item-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px;
+      border-radius: 11px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+    .v171-he-item-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .v171-he-dish-select {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 9px !important;
+      border-radius: 9px !important;
+      border: 1px solid var(--border) !important;
+      background: var(--card) !important;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+    }
+    .v171-he-item-bot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .v171-he-total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(249, 115, 22, 0.28);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .v171-he-total-bar strong {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--accent-light);
+      font-variant-numeric: tabular-nums;
+    }
+    .v171-edited-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: var(--amber-soft);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.40);
+    }
+    html[data-theme="light"] .v171-edited-pill,
+    html[data-theme="minimal-white"] .v171-edited-pill {
+      color: #b45309;
+    }
+
+  
+    /* =====================================================================
+       v17.1-POLISH — UNIFORM LINE-ART SVGs, MINIMAL PAYMENT TILES,
+       IPHONE SE 3 (375x667) FIT & SPLIT-VIEW SCROLL-TO-JOIN SEARCH CAPSULE
+       ===================================================================== */
+
+    /* 1. Uniform Line-Art SVG System Across All Buttons, Badges & Pills */
+    .sk-ui-ico {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+    .v16-staff-duty-pill .sk-ui-ico,
+    .v16-adj-chip .sk-ui-ico,
+    .v17-privacy-pill .sk-ui-ico {
+      width: 13px;
+      height: 13px;
+    }
+    .v17-sb-empty-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 6px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 173, 77, 0.28);
+      color: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v17-sb-empty-icon .sk-ui-ico {
+      width: 22px;
+      height: 22px;
+    }
+    .v171-cloche-badge {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v171-cloche-badge .sk-ui-ico {
+      width: 24px;
+      height: 24px;
+    }
+    .v171-staff-filter-btn #v171StaffFilterLabel {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .v171-staff-filter-btn #v171StaffFilterLabel span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 2. Minimal Sleek Payment Selector Tiles (Checkout 2x2 + Sidebar 4-Row) */
+    .v16-chk-grid-4 {
+      gap: 7px !important;
+    }
+    .v16-chk-big-btn {
+      padding: 9px 10px !important;
+      border-radius: 11px !important;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+      gap: 7px !important;
+      border: 1.5px solid var(--border) !important;
+      background: var(--card) !important;
+      box-shadow: none !important;
+    }
+    .v16-chk-big-btn .sk-ui-ico {
+      width: 16px;
+      height: 16px;
+      color: var(--accent-light);
+    }
+    .v16-chk-big-btn.active {
+      background: linear-gradient(135deg, #ffa43b, #ea580c) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.26) !important;
+    }
+    .v16-chk-big-btn.active .sk-ui-ico {
+      color: #ffffff !important;
+    }
+    html[data-theme="minimal-white"] .v16-chk-big-btn.active {
+      background: #c2410c !important;
+    }
+    .v17-sb-method-btn .sk-ui-ico {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* 3. iPhone SE 3 (375x667) & Compact Mobile Viewport Lock (Zero Right-Edge Clipping!) */
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    @supports not (overflow-x: clip) {
+      html, body { overflow-x: hidden; }
+    }
+    .sk-search-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(2, 6, 23, 0.24);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-fluid);
+    }
+    .sk-search-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .search-box {
+      min-width: 0 !important;
+    }
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .grid-2 > *,
+    .grid-3 > * {
+      min-width: 0;
+    }
+
+    @media (max-width: 767px) {
+      .nav-dropdown-menu,
+      .v17-compact-dropdown {
+        right: 12px !important;
+        left: auto !important;
+        width: 224px !important;
+        max-width: calc(100vw - 24px) !important;
+        transform-origin: top right !important;
+      }
+      .v171-staff-dropdown {
+        right: 0 !important;
+        left: auto !important;
+        max-width: calc(100vw - 28px) !important;
+      }
+    }
+
+    /* iPhone SE 3 (height <= 680px): Fit entire Switcher Dropdown without scrolling */
+    @media (max-height: 685px) {
+      .v17-compact-dropdown {
+        top: calc(env(safe-area-inset-top, 0px) + 56px) !important;
+        padding: 5px !important;
+        gap: 1.5px !important;
+        max-height: calc(100dvh - 64px) !important;
+      }
+      .v17-staff-card-btn {
+        padding: 5px 8px !important;
+        margin-bottom: 2px !important;
+      }
+      .v17-compact-dropdown .nav-drop-item {
+        padding: 5px 8px !important;
+        font-size: 12.5px !important;
+        border-radius: 9px !important;
+      }
+      .v17-compact-dropdown .nav-drop-icon {
+        width: 23px !important;
+        height: 23px !important;
+        border-radius: 7px !important;
+      }
+      .v17-compact-dropdown .nav-drop-icon svg {
+        width: 14px !important;
+        height: 14px !important;
+      }
+      .v17-compact-dropdown .nav-drop-divider {
+        margin: 2px 6px !important;
+      }
+      .v17-compact-dropdown .nav-theme-row {
+        padding: 3px 8px !important;
+      }
+      .v17-compact-dropdown .nav-theme-label {
+        font-size: 12px !important;
+      }
+      .v17-compact-dropdown .theme-cap-btn {
+        width: 24px !important;
+        height: 24px !important;
+      }
+      .v17-compact-dropdown .lang-cap-btn {
+        padding: 2px 8px !important;
+        font-size: 11px !important;
+      }
+    }
+
+    /* iPhone SE 3 (width <= 385px): Extra-crisp Settings & Modal Fit */
+    @media (max-width: 385px) {
+      .app-main {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+      }
+      .acc-head {
+        padding: 11px 11px !important;
+      }
+      .acc-body {
+        padding: 10px 11px 12px !important;
+      }
+      .modal-card {
+        padding: 14px 13px !important;
+        border-radius: 20px !important;
+      }
+      .v16-chk-big-btn {
+        padding: 8px 6px !important;
+        font-size: 12px !important;
+        gap: 5px !important;
+      }
+      .v171-staff-filter-btn {
+        max-width: 132px !important;
+        padding: 0 9px !important;
+        font-size: 12px !important;
+      }
+    }
+
+    /* 4. Split-View POS Scroll-to-Join Search Capsule + "+ Item" Quick Pill */
+    .v171-hdr-add-btn {
+      display: none;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      border: 1px solid rgba(255, 173, 77, 0.34);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-left: 4px;
+    }
+    .v171-hdr-add-btn:active { transform: scale(0.94); }
+
+    @media (min-width: 900px) {
+      body.v17-split-locked .top-header-wrap.search-joined .header-search-slot {
+        gap: 4px;
+        padding-right: 2px;
+      }
+      body.v17-split-locked .top-header-wrap.search-joined .v171-hdr-add-btn {
+        display: inline-flex;
+        align-items: center;
+      }
+      /* Tuck second search row smoothly when Search joins top-left capsule on drag down */
+      .v17-stay-search-row {
+        max-height: 54px;
+        opacity: 1;
+        overflow: visible;
+        transition:
+          max-height 220ms var(--ease-fluid),
+          opacity 180ms var(--ease-fluid),
+          margin 220ms var(--ease-fluid),
+          padding 220ms var(--ease-fluid);
+      }
+      .v17-stay-search-row.v171-row-tucked {
+        max-height: 0 !important;
+        opacity: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        border-bottom-color: transparent !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
+    }
+
+  
+    /* =====================================================================
+       v17.5 — COMPACT, ZERO-SCROLL RESPONSIVE UTANG STATEMENT MODAL & CARD
+       ===================================================================== */
+    .v175-stmt-card {
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+      padding: 0 !important;
+      max-width: 520px !important;
+      max-height: 92dvh !important;
+    }
+    .v175-stmt-head {
+      flex-shrink: 0;
+      padding: 10px 13px 8px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 164, 59, 0.22) 0%, transparent 78%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    html[data-theme="minimal-white"] .v175-stmt-head {
+      background: #fff7ed !important;
+      border-bottom: 1.5px solid #fdba74;
+    }
+    .v175-stmt-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .v175-stmt-cust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(249, 115, 22, 0.34);
+      color: var(--accent-light);
+      font-size: 11.5px;
+      font-weight: 800;
+      max-width: 210px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .v175-stmt-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .v175-stmt-mode-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background-color 150ms, color 150ms, border-color 150ms, transform 120ms;
+    }
+    .v175-stmt-mode-btn:active { transform: scale(0.95); }
+    .v175-stmt-mode-btn.active {
+      background: linear-gradient(135deg, #ffa43b, #ea580c);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.28);
+    }
+    html[data-theme="minimal-white"] .v175-stmt-mode-btn.active {
+      background: #c2410c !important;
+    }
+    .v175-stmt-subbar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .v175-stmt-subbar::-webkit-scrollbar { display: none; }
+    .v175-stmt-subbar .pill {
+      padding: 4px 10px !important;
+      font-size: 11.5px !important;
+    }
+
+    .v175-stmt-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 9px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .v175-stmt-preview-stage {
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      overflow: hidden;
+    }
+    .v175-stmt-controls-col {
+      flex-shrink: 0;
+    }
+    .v175-stmt-preview-box {
+      position: relative;
+      display: block;
+      width: 100%;
+      max-width: 460px;
+      max-height: min(50dvh, 460px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 6px;
+      border: 1.5px solid var(--border);
+      cursor: zoom-in;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      transition: border-color 160ms, max-height 200ms var(--ease-fluid);
+      scrollbar-width: thin;
+    }
+    @media (max-width: 767px) {
+      .v175-stmt-body.customize-open .v175-stmt-preview-box {
+        max-height: clamp(230px, 34dvh, 310px);
+      }
+    }
+    .v175-stmt-preview-box:hover {
+      border-color: var(--accent-light);
+    }
+    html[data-theme="light"] .v175-stmt-preview-box,
+    html[data-theme="minimal-white"] .v175-stmt-preview-box {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+    .v175-stmt-preview-img {
+      width: 100% !important;
+      height: auto !important;
+      max-width: 100% !important;
+      max-height: none !important;
+      border-radius: 10px !important;
+      box-shadow: none !important;
+      display: block !important;
+      margin: 0 !important;
+    }
+    .v175-zoom-hint-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #ffffff;
+      border: 1px solid rgba(255, 173, 77, 0.45);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: zoom-in;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.34);
+    }
+    .billing-preview-wrap img {
+      cursor: zoom-in;
+    }
+
+    /* Full-Screen Click-to-Enlarge Image Lightbox (Customer-Facing View) */
+    .sk-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 165;
+      background: rgba(2, 6, 23, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: none;
+      flex-direction: column;
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px calc(env(safe-area-inset-bottom, 0px) + 12px);
+    }
+    .sk-lightbox-backdrop.open {
+      display: flex;
+      animation: fadeIn 170ms ease;
+    }
+    .sk-lightbox-top {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto 10px;
+      padding: 2px 2px;
+      color: #f8fafc;
+    }
+    .sk-lightbox-head-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+    .sk-lightbox-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.22);
+      color: #ffad4d;
+      border: 1px solid rgba(255, 173, 77, 0.42);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+    .sk-lightbox-title {
+      font-size: clamp(16.5px, 4.5vw, 19px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sk-lightbox-stage {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+    .sk-lightbox-stage.is-zoomed {
+      align-items: flex-start;
+    }
+    .sk-lightbox-img {
+      display: block;
+      max-width: 94vw;
+      max-height: calc(100dvh - 122px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.65);
+      cursor: zoom-in;
+      transition: transform 180ms var(--ease-spring);
+    }
+    .sk-lightbox-stage.is-zoomed .sk-lightbox-img {
+      max-width: none;
+      max-height: none;
+      width: min(94vw, 680px);
+      cursor: zoom-out;
+    }
+    .sk-lightbox-bar {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr 0.9fr;
+      align-items: center;
+      gap: 7px;
+      max-width: 560px;
+      width: 100%;
+      margin: 10px auto 0;
+    }
+    .sk-lightbox-bar .btn {
+      padding: 9px 8px !important;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+      white-space: nowrap !important;
+      min-height: 40px;
+    }
+
+    /* Compact Collapsible Customize Accordion on Mobile */
+    .v175-stmt-acc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .v175-stmt-acc-head {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .v175-stmt-acc-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .v175-stmt-acc-chev {
+      width: 16px;
+      height: 16px;
+      stroke: var(--text-muted);
+      fill: none;
+      stroke-width: 2.3;
+      transition: transform 200ms var(--ease-fluid);
+    }
+    .v175-stmt-acc.open .v175-stmt-acc-chev {
+      transform: rotate(180deg);
+      stroke: var(--accent-light);
+    }
+    .v175-stmt-acc-body {
+      display: none;
+      padding: 9px 11px 11px;
+      border-top: 1px solid var(--border);
+    }
+    .v175-stmt-acc.open .v175-stmt-acc-body {
+      display: block;
+      animation: fadeSlideUp 160ms var(--ease-spring);
+    }
+
+    /* Compact 3-Pill Toggle Row (Replaces 3 Tall Stacked Rows!) */
+    .v175-stmt-toggles-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+    .v175-tog-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 140ms, background-color 140ms, color 140ms;
+    }
+    .v175-tog-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .v175-tog-pill.on {
+      border-color: var(--accent-light);
+      background: var(--accent-soft);
+      color: var(--accent-light);
+    }
+    .v175-tog-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .v175-tog-pill.on .v175-tog-dot {
+      background: var(--accent-light);
+      color: #ffffff;
+      border-color: var(--accent-light);
+    }
+
+    .v175-stmt-footer {
+      flex-shrink: 0;
+      padding: 9px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: var(--bg-elev);
+      border-top: 1.5px solid var(--border);
+      box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Bigger Screens (>= 768px): 2-Column Side-by-Side Statement Studio (Zero Scroll!) */
+    @media (min-width: 768px) {
+      .v175-stmt-card {
+        max-width: 840px !important;
+        max-height: 88dvh !important;
+      }
+      .v175-stmt-body {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+        gap: 14px;
+        overflow: hidden !important;
+        padding: 12px 16px;
+      }
+      .v175-stmt-preview-stage {
+        height: 100%;
+        max-height: 100%;
+      }
+      .v175-stmt-preview-box {
+        height: 100%;
+        max-height: 100%;
+        max-width: 100%;
+        padding: 7px;
+      }
+      .v175-stmt-preview-stage {
+        flex-shrink: 1;
+      }
+      .v175-stmt-controls-col {
+        flex-shrink: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding-right: 3px;
+      }
+      .v175-stmt-acc-head {
+        display: none !important;
+      }
+      .v175-stmt-acc-body {
+        display: block !important;
+        border-top: none !important;
+        padding: 10px 11px !important;
+      }
+    }
+
+    @media (max-height: 685px) {
+      .v175-stmt-head { padding: 9px 12px 7px; gap: 5px; }
+      .v175-stmt-body { padding: 8px 12px; gap: 7px; }
+      .v175-stmt-preview-box { max-height: 38dvh; }
+      .v175-stmt-footer { padding: 7px 12px 8px; gap: 5px; }
+    }
+
   </style>
 
 
@@ -6951,7 +7918,7 @@
       <div id="authStaffStep">
         <div id="authStaffGrid" class="staff-grid"></div>
         <button type="button" id="btnAuthAddAccount" class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px;" onclick="openManagerProtectedAddAccount()" aria-label="Add New Staff Account (Manager PIN Required)">
-          🔒 <span data-v15-i18n="addNewAcc">Add New Account (Manager PIN)</span>
+          <svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> <span data-v15-i18n="addNewAcc">Add New Account (Manager PIN)</span>
         </button>
       </div>
 
@@ -6989,6 +7956,7 @@
             <input id="headerSearchInput" class="search-input" type="search" placeholder="Search…" oninput="onHeaderSearchInput()" onkeydown="onSearchKeyDown(event, 'header')" onfocus="onHeaderSearchFocus()" autocomplete="off" />
             <button id="headerSearchClear" type="button" class="search-clear-btn" onclick="clearActiveSearch()" aria-label="Clear search">×</button>
           </div>
+          <button type="button" id="btnHeaderPosAddItem" class="v171-hdr-add-btn" onclick="openProductModal(null)" title="Add / Restock Dishes" aria-label="Add Dish">+ Item</button>
         </div>
       </div>
 
@@ -7091,7 +8059,7 @@
     </div>
     <div class="nav-theme-row" onclick="event.stopPropagation()">
       <span class="nav-theme-label">
-        <span class="nav-drop-icon" aria-hidden="true">🌐</span>
+        <span class="nav-drop-icon" aria-hidden="true"><svg class="sk-ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14.5 14.5 0 0 0 0 18"/><path d="M12 3a14.5 14.5 0 0 1 0 18"/></svg></span>
         <span data-v15-i18n="langLbl">Language</span>
       </span>
       <div class="lang-capsule" role="group" aria-label="Language Selection">
@@ -7139,7 +8107,7 @@
     </div>
 
     <div id="pmClosedState" class="pm-closed-card" style="display:none;">
-      <div style="font-size:28px;margin-bottom:8px;">🍽️</div>
+      <div class="v171-cloche-badge"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><circle cx="12" cy="8" r="1.5"/><path d="M12 5v1.5"/></svg></div>
       <h2 id="pmClosedTitle" style="margin:0 0 6px;font-size:18px;font-weight:800;">Currently Closed</h2>
       <p style="margin:0;font-size:13px;color:var(--text-muted);">Check back next shift for today's freshly cooked dishes!</p>
     </div>
@@ -7230,7 +8198,7 @@
             <!-- v15 Compact Collapsible Stock Alerts & Best Sellers -->
             <div id="v15StockBanner" class="v15-stock-banner" aria-label="Stock Alerts and Best Sellers">
               <button type="button" id="v15StockToggle" class="v15-stock-head" onclick="toggleV15StockBanner()" aria-expanded="false">
-                <span id="v15StockSummary">⚠️ Checking stock alerts…</span>
+                <span id="v15StockSummary" style="display:inline-flex;align-items:center;gap:6px;"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Checking stock alerts…</span>
                 <span id="v15StockArrow">▼</span>
               </button>
               <div class="v15-stock-body">
@@ -7269,7 +8237,7 @@
           <!-- 3A. Idle Workspace (Top-Aligned — Zero Empty Void, Zero Scroll, Privacy-Safe) -->
           <div id="v17SbEmptyState" class="v17-sb-empty">
             <div class="v17-sb-empty-hero">
-              <div class="v17-sb-empty-icon">🍽️</div>
+              <div class="v17-sb-empty-icon"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><circle cx="12" cy="8" r="1.5"/><path d="M12 5v1.5"/></svg></div>
               <div class="v17-sb-empty-title">Ready for Next Order</div>
               <div class="v17-sb-empty-sub">Tap any dish on the left to build a tray live</div>
             </div>
@@ -7277,7 +8245,7 @@
             <div class="v17-sb-status-section">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
                 <div class="v17-sb-snap-label" style="margin-bottom:0;">Counter Status</div>
-                <span class="v17-privacy-pill" title="Peso totals hidden on counter display">🔒 Totals Hidden</span>
+                <span class="v17-privacy-pill" title="Peso totals hidden on counter display"><svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Totals Hidden</span>
               </div>
               <div class="v17-sb-snap-grid">
                 <div class="v17-sb-snap-card">
@@ -7292,7 +8260,7 @@
             </div>
 
             <div class="v17-sb-quick-shortcuts">
-              <button type="button" class="btn btn-soft-orange btn-sm v17-sb-action-btn" onclick="openQuickRestockDirect()">🔄 Restock</button>
+              <button type="button" class="btn btn-soft-orange btn-sm v17-sb-action-btn" onclick="openQuickRestockDirect()"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> Restock</button>
               <button type="button" class="btn btn-ghost btn-sm v17-sb-action-btn" onclick="openProductModal(null)">+ Batch Add</button>
             </div>
           </div>
@@ -7480,13 +8448,28 @@
       <div class="toolbar-row" id="historyToolbarRow">
         <div class="search-box">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="historySearch" class="search-input" type="search" placeholder="Search recent sales, payments, GCash, BPI…" oninput="onHistorySearchInput()" onkeydown="onSearchKeyDown(event, 'history')" onfocus="renderHistorySuggestions()" autocomplete="off" />
+          <input id="historySearch" class="search-input" type="search" placeholder="Search sales, dishes, payments, GCash, BPI…" oninput="onHistorySearchInput()" onkeydown="onSearchKeyDown(event, 'history')" onfocus="renderHistorySuggestions()" autocomplete="off" />
           <button id="historySearchClear" type="button" class="search-clear-btn" onclick="clearSearchField('history')" aria-label="Clear">×</button>
           <div id="historySuggestMenu" class="smart-suggest-menu"></div>
         </div>
+
+        <!-- v17.1 Compact Searchable Staff Filter Dropdown -->
+        <div id="v171StaffFilterWrap" class="v171-staff-filter-wrap">
+          <button type="button" id="v171StaffFilterBtn" class="v171-staff-filter-btn" onclick="toggleV171StaffDropdown(event)" aria-haspopup="listbox" aria-expanded="false" title="Filter History by Staff on Duty">
+            <span id="v171StaffFilterLabel" style="display:inline-flex;align-items:center;gap:5px;"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> All Staff</span>
+            <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <button type="button" id="v171StaffFilterReset" class="v171-staff-reset-btn" style="display:none;" onclick="setHistoryStaffFilter('ALL')" aria-label="Clear staff filter" title="Reset to All Staff">×</button>
+          <div id="v171StaffDropdownMenu" class="v171-staff-dropdown" role="listbox">
+            <div class="v171-staff-dd-search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="v171StaffSearchInp" type="search" placeholder="Search staff name…" oninput="renderV171StaffDropdownList()" onclick="event.stopPropagation()" autocomplete="off" />
+            </div>
+            <div id="v171StaffDropdownList" class="v171-staff-dd-list"></div>
+          </div>
+        </div>
       </div>
-      <div id="historySubPills" class="pill-strip" style="margin-bottom:6px;"></div>
-      <div id="historyStaffFilterPills" class="pill-strip v16-staff-filter-strip" aria-label="Filter History by Staff on Duty"></div>
+      <div id="historySubPills" class="pill-strip" style="margin-bottom:8px;"></div>
       <div id="historyList" class="list-stack"></div>
     </section>
 
@@ -7555,7 +8538,7 @@
                 <div style="font-size: 12px;font-weight:800;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Upload QR Code (Scan-to-Pay)</div>
                 <div id="newPayQrDropzone" class="qr-dropzone" onclick="triggerPendingNewAccountQrUpload()">
                   <div id="newPayQrPreviewSlot">
-                    <div style="font-size:24px;line-height:1;margin-bottom:4px;">📷</div>
+                    <div style="color:var(--accent-light);margin-bottom:4px;display:inline-flex;"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div>
                     <div style="font-size:12.5px;font-weight:800;color:var(--text);">Tap to upload QR Ph or wallet image</div>
                     <div style="font-size: 12px;color:var(--text-muted);margin-top:2px;">Auto-opens Digital Crop &amp; Refine Studio</div>
                   </div>
@@ -7981,7 +8964,7 @@
         </div>
 
         <div id="eodShareMenuWrap" style="margin-top:10px;">
-          <button type="button" class="btn btn-soft-orange" style="width:100%;" onclick="openShareMenuModal()">🍽️ Share Today's / Next Shift Menu</button>
+          <button type="button" class="btn btn-soft-orange" style="width:100%;" onclick="openShareMenuModal()"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><circle cx="12" cy="8" r="1.5"/><path d="M12 5v1.5"/></svg> Share Today's / Next Shift Menu</button>
         </div>
         <div class="grid-2" style="margin-top:10px;">
           <button type="button" class="btn btn-primary" onclick="saveEodCashClose(false)" data-v15-i18n="eodSaveBtn">Save Cash Close</button>
@@ -8169,8 +9152,8 @@
 
       <!-- Mode Tabs (Shown when tapping + Item; hidden when editing 1 specific dish) -->
       <div id="v16ProdModeTabs" class="seg-group" style="margin-bottom:10px;">
-        <button type="button" id="btnProdTabBatch" class="seg-btn active" onclick="setV16ProductModalTab('batch')">➕ Batch Add Dishes</button>
-        <button type="button" id="btnProdTabRestock" class="seg-btn" onclick="setV16ProductModalTab('restock')">🔄 Quick Restock</button>
+        <button type="button" id="btnProdTabBatch" class="seg-btn active" onclick="setV16ProductModalTab('batch')"><svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg> Batch Add Dishes</button>
+        <button type="button" id="btnProdTabRestock" class="seg-btn" onclick="setV16ProductModalTab('restock')"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> Quick Restock</button>
       </div>
 
       <!-- PANEL A: MULTI-DISH BATCH ENTRY (ADD 3, 5, OR 10 DISHES IN ONE SAVE) -->
@@ -8288,7 +9271,7 @@
       </div>
 
       <div class="grid-2" style="margin-bottom:8px;">
-        <button class="btn btn-primary" onclick="openBillingCardModal(activeDetailCustomerId, 'casualqr')">📱 Casual Pay / QR Card</button>
+        <button class="btn btn-primary" onclick="openBillingCardModal(activeDetailCustomerId, 'casualqr')"><svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-2"/><path d="M14 20h3"/><path d="M20 20h.01"/></svg> Casual Pay / QR Card</button>
         <button class="btn btn-soft-green" onclick="openPayUtangModal(activeDetailCustomerId)">✓ Record Payment</button>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:12px;">
@@ -8303,129 +9286,164 @@
     </div>
   </div>
 
-  <!-- ===================== VIBRANT MINIMALIST BILLING CARD MODAL (FULL HISTORY, DATE RANGE, PHONE, BANKS) ===================== -->
+  <!-- ===================== COMPACT RESPONSIVE UTANG STATEMENT MODAL (v17.5) ===================== -->
   <div id="billingCardModal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 class="modal-title">Utang Statement Card</h3>
-        <button class="icon-close" onclick="closeModal('billingCardModal')">×</button>
-      </div>
-
-      <div class="pill-strip" style="margin-bottom:6px;">
-        <button id="billModeCasualQr" class="pill active" onclick="setBillingMode('casualqr')">📱 Casual Pay + Big QR</button>
-        <button id="billModeCompact" class="pill" onclick="setBillingMode('compact')">Compact Balance</button>
-        <button id="billModeUnpaid" class="pill" onclick="setBillingMode('unpaid')">Past Due Items</button>
-        <button id="billModeAll" class="pill" onclick="setBillingMode('all')">Payment History</button>
-        <button id="billModeQuickPay" class="pill" style="display:none;" onclick="setBillingMode('quickpay')">Quick Pay</button>
-      </div>
-      <div id="v16QrAccountQuickStrip" class="pill-strip" style="margin-bottom:6px;"></div>
-
-      <!-- Date Range Presets -->
-      <div class="pill-strip" style="margin-bottom:8px;">
-        <button id="billRangeAll" class="pill active" onclick="setBillingRange('all')">All Time</button>
-        <button id="billRangePayday" class="pill" onclick="setBillingRange('payday')">This Payday</button>
-        <button id="billRange30d" class="pill" onclick="setBillingRange('30d')">Last 30 Days</button>
-        <button id="billRangeCustom" class="pill" onclick="setBillingRange('custom')">Custom Dates</button>
-      </div>
-
-      <div id="billCustomDatesWrap" class="grid-2" style="display:none;margin-bottom:8px;">
-        <div class="field" style="margin-bottom:0;">
-          <label>From Date</label>
-          <input id="billDateFrom" type="date" onchange="onBillingCustomDateChange()" />
-        </div>
-        <div class="field" style="margin-bottom:0;">
-          <label>To Date</label>
-          <input id="billDateTo" type="date" onchange="onBillingCustomDateChange()" />
-        </div>
-      </div>
-
-      <!-- Live Preview Image -->
-      <div class="billing-preview-wrap" style="margin-top:4px;">
-        <div style="font-size: 12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:6px;">Live Preview (Before Sending)</div>
-        <img id="billingPreviewImg" class="billing-preview-img" alt="Statement preview" />
-      </div>
-      <canvas id="billingCanvas" style="display:none;"></canvas>
-
-      <div class="grid-3-eq" style="margin:10px 0 8px;gap:7px;">
-        <button class="btn btn-primary btn-sm" onclick="shareBillingImage()">📤 Send / Share Card</button>
-        <button class="btn btn-soft-orange btn-sm" onclick="v15PrintCanvas('billingCanvas', 'Utang Statement')" aria-label="Print Utang Statement">🖨️ <span data-v15-i18n="printBtn">Print</span></button>
-        <button class="btn btn-ghost btn-sm" onclick="downloadBillingImage()">⬇ Save PNG</button>
-      </div>
-      <button id="btnOneTapConfirmPaid" type="button" class="btn btn-soft-green" style="width:100%;margin-bottom:12px;font-weight:800;" onclick="openConfirmPaidFromCard()">
-        ✓ Customer Paid? Confirm &amp; Record to Sheet
-      </button>
-
-      <!-- Customize Statement Options -->
-      <div class="section-card" style="padding:10px 12px;margin-bottom:0;">
-        <div class="setting-row" style="padding:6px 0;">
-          <div><div class="setting-row-title">Show Payment History List</div></div>
-          <label class="switch">
-            <input id="billShowPayments" type="checkbox" checked onchange="renderBillingCanvas()" />
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="setting-row" style="padding:6px 0;">
-          <div><div class="setting-row-title">Show Customer Phone Number</div></div>
-          <label class="switch">
-            <input id="billShowPhone" type="checkbox" checked onchange="renderBillingCanvas()" />
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="setting-row" style="padding:6px 0;">
-          <div><div class="setting-row-title">Include Payment QR Footer</div></div>
-          <label class="switch">
-            <input id="billIncludeQr" type="checkbox" checked onchange="renderBillingCanvas()" />
-            <span class="slider"></span>
-          </label>
-        </div>
-
-        <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-            <span style="font-size: 12px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--accent-light);">Select &amp; Edit Payment Accounts</span>
-            <button type="button" class="btn btn-soft-orange btn-sm" style="padding:4px 9px;font-size: 12px;" onclick="toggleStmtAddAccountForm()">+ Add Bank</button>
+    <div class="modal-card v175-stmt-card">
+      <!-- Pinned Compact Header -->
+      <div class="v175-stmt-head">
+        <div class="v175-stmt-head-top">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <h3 class="modal-title" style="font-size:16px;">Utang Statement</h3>
+            <span id="v175StmtCustPill" class="v175-stmt-cust-pill">Customer • ₱0.00</span>
           </div>
-          <div style="font-size: 12px;color:var(--text-muted);margin-bottom:6px;">Check the banks/wallets to show on this card. Tap pencil to edit or QR to crop a digital scan.</div>
-          <div id="stmtAccountsList" class="stmt-acc-list"></div>
+          <button class="icon-close" style="width:30px;height:30px;font-size:17px;" onclick="closeModal('billingCardModal')" aria-label="Close">×</button>
+        </div>
 
-          <div id="stmtAddAccountBox" style="display:none;background:var(--bg-elev);border:1.5px dashed var(--accent-light);border-radius:12px;padding:10px;margin:8px 0;">
-            <div style="font-size: 12px;font-weight:800;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Tap a Bank / Wallet Preset or Type Custom</div>
-            <div id="stmtBankPresets" class="bank-preset-strip"></div>
-            <div class="grid-2">
-              <div class="field" style="margin-bottom:6px;">
-                <label>Type</label>
-                <select id="stmtNewPayType"><option value="E-Wallet">E-Wallet / QR</option><option value="QR Ph">QR Ph</option><option value="Bank">Bank</option></select>
+        <!-- 1-Row Compact View Mode Pills -->
+        <div class="v175-stmt-mode-grid" role="tablist" aria-label="Statement Format">
+          <button id="billModeCasualQr" type="button" class="v175-stmt-mode-btn active" onclick="setBillingMode('casualqr')">
+            <svg class="sk-ui-ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-2"/><path d="M14 20h3"/><path d="M20 20h.01"/></svg>
+            <span>QR Card</span>
+          </button>
+          <button id="billModeCompact" type="button" class="v175-stmt-mode-btn" onclick="setBillingMode('compact')">Compact</button>
+          <button id="billModeUnpaid" type="button" class="v175-stmt-mode-btn" onclick="setBillingMode('unpaid')">Past Due</button>
+          <button id="billModeAll" type="button" class="v175-stmt-mode-btn" onclick="setBillingMode('all')">History</button>
+          <button id="billModeQuickPay" type="button" class="v175-stmt-mode-btn" style="display:none;" onclick="setBillingMode('quickpay')">Quick Pay</button>
+        </div>
+
+        <!-- Quick QR Account Strip -->
+        <div id="v16QrAccountQuickStrip" class="v175-stmt-subbar" style="margin:0;"></div>
+
+        <!-- Compact Date Range Strip (Shown in Past Due / History modes) -->
+        <div id="v175StmtRangeRow" class="v175-stmt-subbar" style="display:none;">
+          <button id="billRangeAll" type="button" class="pill active" onclick="setBillingRange('all')">All Time</button>
+          <button id="billRangePayday" type="button" class="pill" onclick="setBillingRange('payday')">This Payday</button>
+          <button id="billRange30d" type="button" class="pill" onclick="setBillingRange('30d')">Last 30d</button>
+          <button id="billRangeCustom" type="button" class="pill" onclick="setBillingRange('custom')">Custom</button>
+        </div>
+
+        <div id="billCustomDatesWrap" class="grid-2" style="display:none;gap:6px;">
+          <div class="field" style="margin-bottom:0;">
+            <label style="font-size:10.5px;margin-bottom:2px;">From</label>
+            <input id="billDateFrom" type="date" style="padding:6px 9px;font-size:12.5px;" onchange="onBillingCustomDateChange()" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label style="font-size:10.5px;margin-bottom:2px;">To</label>
+            <input id="billDateTo" type="date" style="padding:6px 9px;font-size:12.5px;" onchange="onBillingCustomDateChange()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Responsive Body: Single-Screen Compact on Mobile / 2-Column Split on Tablet & Desktop -->
+      <div class="v175-stmt-body">
+        <!-- Live Preview Pane (Full-Width Crisp Card Frame + Click to View Bigger) -->
+        <div class="v175-stmt-preview-stage">
+          <div id="v175StmtPreviewBox" class="v175-stmt-preview-box" onclick="openStatementLightbox()" title="Click or tap to view larger for customer" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openStatementLightbox()">
+            <img id="billingPreviewImg" class="v175-stmt-preview-img" alt="Statement preview — tap to enlarge" />
+            <canvas id="billingCanvas" style="display:none;"></canvas>
+          </div>
+          <button type="button" class="v175-zoom-hint-pill" onclick="openStatementLightbox()">
+            <svg class="sk-ui-ico" style="width:12px;height:12px;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            <span>Tap to enlarge</span>
+          </button>
+        </div>
+
+        <!-- Controls Pane (Collapsible on Mobile, Always Open on Bigger Screens) -->
+        <div class="v175-stmt-controls-col">
+          <div id="v175StmtCustomizeAcc" class="v175-stmt-acc">
+            <button type="button" class="v175-stmt-acc-head" onclick="toggleV175StmtCustomize()" aria-expanded="false">
+              <span class="v175-stmt-acc-title">
+                <svg class="sk-ui-ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>Customize Card, Banks &amp; Note</span>
+              </span>
+              <svg class="v175-stmt-acc-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <div class="v175-stmt-acc-body">
+              <!-- Compact 3-Column Display Toggles -->
+              <div class="v175-stmt-toggles-3">
+                <label id="lblTogPayments" class="v175-tog-pill on">
+                  <input id="billShowPayments" type="checkbox" checked onchange="syncV175StmtTogglePills(); renderBillingCanvas();" />
+                  <span class="v175-tog-dot">✓</span>
+                  <span>Payments</span>
+                </label>
+                <label id="lblTogPhone" class="v175-tog-pill on">
+                  <input id="billShowPhone" type="checkbox" checked onchange="syncV175StmtTogglePills(); renderBillingCanvas();" />
+                  <span class="v175-tog-dot">✓</span>
+                  <span>Phone #</span>
+                </label>
+                <label id="lblTogQr" class="v175-tog-pill on">
+                  <input id="billIncludeQr" type="checkbox" checked onchange="syncV175StmtTogglePills(); renderBillingCanvas();" />
+                  <span class="v175-tog-dot">✓</span>
+                  <span>QR Code</span>
+                </label>
               </div>
-              <div class="field" style="margin-bottom:6px;">
-                <label>Bank / Wallet</label>
-                <input id="stmtNewPayLabel" type="text" placeholder="e.g., BDO, BPI, SeaBank" />
+
+              <!-- Payment Accounts Selection & Inline Edit -->
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">
+                <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);">Payment Accounts Shown</span>
+                <button type="button" class="btn btn-soft-orange btn-sm" style="padding:3px 9px;font-size:11.5px;" onclick="toggleStmtAddAccountForm()">+ Add Bank</button>
               </div>
-            </div>
-            <input id="stmtNewPayAccName" type="hidden" value="" />
-            <div class="field" style="margin-bottom:8px;">
-              <label>Account / Mobile Number</label>
-              <input id="stmtNewPayDetails" type="text" placeholder="e.g., 0045-8821-19" />
-            </div>
-            <div class="grid-2">
-              <button type="button" class="btn btn-ghost btn-sm" onclick="toggleStmtAddAccountForm(false)">Cancel</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="addAccountFromStatementModal()">Add to Statement</button>
+              <div id="stmtAccountsList" class="stmt-acc-list" style="max-height:132px;overflow-y:auto;margin:0 0 6px;"></div>
+
+              <div id="stmtAddAccountBox" style="display:none;background:var(--bg-elev);border:1.5px dashed var(--accent-light);border-radius:11px;padding:8px;margin:6px 0;">
+                <div id="stmtBankPresets" class="bank-preset-strip" style="margin-bottom:6px;"></div>
+                <div class="grid-2" style="gap:6px;">
+                  <div class="field" style="margin-bottom:5px;">
+                    <label style="font-size:10.5px;">Type</label>
+                    <select id="stmtNewPayType" style="padding:7px 9px;font-size:12.5px;"><option value="E-Wallet">E-Wallet / QR</option><option value="QR Ph">QR Ph</option><option value="Bank">Bank</option></select>
+                  </div>
+                  <div class="field" style="margin-bottom:5px;">
+                    <label style="font-size:10.5px;">Bank / Wallet</label>
+                    <input id="stmtNewPayLabel" type="text" style="padding:7px 9px;font-size:12.5px;" placeholder="e.g., BDO, BPI, GCash" />
+                  </div>
+                </div>
+                <input id="stmtNewPayAccName" type="hidden" value="" />
+                <div class="field" style="margin-bottom:6px;">
+                  <label style="font-size:10.5px;">Account / Mobile Number</label>
+                  <input id="stmtNewPayDetails" type="text" style="padding:7px 9px;font-size:12.5px;" placeholder="e.g., 0045-8821-19" />
+                </div>
+                <div class="grid-2" style="gap:6px;">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="toggleStmtAddAccountForm(false)">Cancel</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="addAccountFromStatementModal()">Add</button>
+                </div>
+              </div>
+
+              <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--text-muted);margin:4px 0 8px;cursor:pointer;">
+                <input id="stmtSaveToDefaults" type="checkbox" style="width:14px;height:14px;accent-color:#ea580c;" />
+                <span>Save bank edits to store defaults</span>
+              </label>
+
+              <div class="field" id="billQrAccWrap" style="margin-bottom:7px;">
+                <label style="font-size:10.5px;">Active QR Code</label>
+                <select id="billQrAccountSelect" style="padding:7px 10px;font-size:12.5px;" onchange="renderV16QrAccountQuickStrip(); renderBillingCanvas();"></select>
+              </div>
+
+              <div class="field" style="margin-bottom:0;">
+                <label style="font-size:10.5px;">Closing Note</label>
+                <textarea id="billMessageInput" rows="2" style="padding:7px 10px;font-size:12.5px;line-height:1.35;resize:none;" oninput="renderBillingCanvas()"></textarea>
+              </div>
             </div>
           </div>
-
-          <label style="display:flex;align-items:center;gap:8px;font-size: 12px;font-weight:700;color:var(--text-soft);margin:8px 0 4px;cursor:pointer;">
-            <input id="stmtSaveToDefaults" type="checkbox" style="width:16px;height:16px;accent-color:#ea580c;" />
-            <span>Save account edits/additions to store defaults</span>
-          </label>
         </div>
+      </div>
 
-        <div class="field" id="billQrAccWrap" style="margin-top:8px;">
-          <label>QR Code to Display (E-Wallet / Bank)</label>
-          <select id="billQrAccountSelect" onchange="renderBillingCanvas()"></select>
+      <!-- Pinned Bottom Action Footer (Zero-Scroll!) -->
+      <div class="v175-stmt-footer">
+        <div class="grid-3-eq" style="gap:6px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="shareBillingImage()">
+            <svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            <span>Send / Share</span>
+          </button>
+          <button type="button" class="btn btn-soft-orange btn-sm" onclick="v15PrintCanvas('billingCanvas', 'Utang Statement')" aria-label="Print Utang Statement">
+            <svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+            <span data-v15-i18n="printBtn">Print</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="downloadBillingImage()">⬇ PNG</button>
         </div>
-
-        <div class="field" style="margin-top:8px;margin-bottom:0;">
-          <label>Friendly Closing Message</label>
-          <input id="billMessageInput" type="text" oninput="renderBillingCanvas()" />
-        </div>
+        <button id="btnOneTapConfirmPaid" type="button" class="btn btn-soft-green btn-sm" style="width:100%;font-weight:800;padding:8px 12px;" onclick="openConfirmPaidFromCard()">
+          ✓ Customer Paid? Confirm &amp; Record
+        </button>
       </div>
     </div>
   </div>
@@ -8889,8 +9907,8 @@
       <div id="v15BatchSlipGrid" class="v15-batch-grid"></div>
       <div class="grid-3-eq" style="margin-top:10px;gap:8px;">
         <button type="button" class="btn btn-primary btn-sm" onclick="downloadAllBulkCards()">⬇ Download All PNGs</button>
-        <button type="button" class="btn btn-soft-blue btn-sm" onclick="downloadCombinedBulkSheet()">📄 Combined Sheet</button>
-        <button type="button" class="btn btn-soft-orange btn-sm" onclick="v15PrintBatchSlips()"><span data-v15-i18n="printAllSlips">🖨️ Print All</span></button>
+        <button type="button" class="btn btn-soft-blue btn-sm" onclick="downloadCombinedBulkSheet()"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg> Combined Sheet</button>
+        <button type="button" class="btn btn-soft-orange btn-sm" onclick="v15PrintBatchSlips()"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg> <span data-v15-i18n="printAllSlips">Print All</span></button>
       </div>
     </div>
   </div>
@@ -8946,9 +9964,9 @@
     </div>
   </div>
 
-  <!-- ===================== v16 HISTORY INLINE STAFF & RECORD EDITOR MODAL ===================== -->
+  <!-- ===================== v17.1 HISTORY INLINE ITEM SWAP & RECORD EDITOR MODAL ===================== -->
   <div id="historyEditModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Edit History Record">
-    <div class="modal-card" style="max-width:430px;">
+    <div class="modal-card" style="max-width:480px;">
       <div class="modal-head">
         <div>
           <h3 id="heModalTitle" class="modal-title">Edit Record &amp; Staff on Duty</h3>
@@ -8958,6 +9976,20 @@
       </div>
       <input type="hidden" id="heRecordType" />
       <input type="hidden" id="heRecordId" />
+
+      <!-- v17.1 Order Dish Swap & Qty Editor (Shown for Orders; records Before -> After in Audit) -->
+      <div id="heOrderItemsSection" class="v171-he-items-box" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">
+          <label style="margin:0;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--accent-light);">Order Dishes (Swap Item / Adjust Qty)</label>
+          <button type="button" class="v16-adj-chip" onclick="addHistoryEditItemRow()">+ Add Dish</button>
+        </div>
+        <div id="heOrderItemsList" class="v171-he-items-list"></div>
+        <div id="heOrderTotalDiffBar" class="v171-he-total-bar">
+          <span id="heOrderTotalDiffLabel">Order Total</span>
+          <strong id="heOrderNewTotalVal">₱0.00</strong>
+        </div>
+      </div>
+
       <div class="field">
         <label>Staff on Duty (Who Handled This)</label>
         <div id="heStaffQuickChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;"></div>
@@ -8980,7 +10012,7 @@
       </div>
       <div class="grid-2">
         <button type="button" class="btn btn-ghost" onclick="closeModal('historyEditModal')">Cancel</button>
-        <button type="button" class="btn btn-primary" onclick="saveHistoryRecordEdit()">✓ Save &amp; Sync</button>
+        <button type="button" id="btnSaveHistoryEdit" class="btn btn-primary" onclick="saveHistoryRecordEdit()">✓ Save &amp; Sync</button>
       </div>
     </div>
   </div>
@@ -9004,11 +10036,37 @@
         </div>
       </div>
       <div class="list-stack">
-        <button type="button" class="btn btn-soft-orange" style="width:100%;padding:11px;" onclick="closeModal('personalAccountModal'); lockCashierSession(false);">🔄 Switch Account</button>
+        <button type="button" class="btn btn-soft-orange" style="width:100%;padding:11px;" onclick="closeModal('personalAccountModal'); lockCashierSession(false);"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="17 11 21 7 17 3"/><line x1="21" y1="7" x2="15" y2="7"/><polyline points="19 13 15 17 19 21"/><line x1="15" y1="17" x2="21" y2="17"/></svg> Switch Account</button>
         <button type="button" id="btnPersonalLogoutMain" class="btn btn-ghost" style="width:100%;padding:11px;border-color:rgba(249,115,22,0.42);" onclick="closeModal('personalAccountModal'); personalLogoutCurrentAccount();">Log Out My Account</button>
         <button type="button" id="btnEndShiftLogoutMain" class="btn btn-danger-solid" style="width:100%;padding:12px;" onclick="closeModal('personalAccountModal'); performEndOfShiftLogout();">Log Out &amp; End Shift</button>
         <button type="button" class="btn btn-ghost btn-sm" style="width:100%;" onclick="closeModal('personalAccountModal')">Stay Signed In</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ===================== FULL-SCREEN IMAGE LIGHTBOX (CLICK TO VIEW BIGGER FOR CUSTOMER) ===================== -->
+  <div id="skImageLightboxModal" class="sk-lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Enlarged Statement View" onclick="if(event.target===this)closeImageLightbox()">
+    <div class="sk-lightbox-top">
+      <div class="sk-lightbox-head-stack">
+        <span class="sk-lightbox-eyebrow">Customer View</span>
+        <span id="skLightboxTitle" class="sk-lightbox-title">Utang Statement</span>
+      </div>
+      <button type="button" class="icon-close" style="width:38px;height:38px;font-size:20px;flex-shrink:0;background:rgba(255,255,255,0.14);color:#fff;" onclick="closeImageLightbox()" aria-label="Close enlarged view">×</button>
+    </div>
+    <div id="skLightboxStage" class="sk-lightbox-stage" onclick="if(event.target===this)closeImageLightbox()">
+      <img id="skLightboxImg" class="sk-lightbox-img" alt="Enlarged statement card" onclick="toggleImageLightboxZoom()" />
+    </div>
+    <div class="sk-lightbox-bar">
+      <button type="button" id="btnLightboxZoom" class="btn btn-ghost btn-sm" style="background:rgba(30,41,59,0.9);color:#fff;border-color:rgba(255,255,255,0.2);" onclick="toggleImageLightboxZoom()">🔍 1.45× Zoom</button>
+      <button type="button" id="btnLightboxShare" class="btn btn-primary btn-sm" onclick="shareFromImageLightbox()">
+        <svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        <span>Share</span>
+      </button>
+      <button type="button" id="btnLightboxPrint" class="btn btn-soft-orange btn-sm" onclick="printFromImageLightbox()">
+        <svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+        <span>Print</span>
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm" style="background:rgba(30,41,59,0.9);color:#fff;border-color:rgba(255,255,255,0.2);" onclick="closeImageLightbox()">Done</button>
     </div>
   </div>
 
@@ -10706,49 +11764,66 @@ function scrollToTopPOS() {
   }
 }
 
+function getUnifiedScrollY() {
+  return Math.max(
+    window.scrollY || window.pageYOffset || 0,
+    document.documentElement ? (document.documentElement.scrollTop || 0) : 0,
+    document.body ? (document.body.scrollTop || 0) : 0
+  );
+}
+
 function syncSearchBlurBackdrop() {
   const bd = document.getElementById('skSearchBackdrop');
   const hdr = document.getElementById('topHeader');
   const hMenu = document.getElementById('headerSuggestMenu');
   const hInp = document.getElementById('headerSearchInput');
   const menuOpen = !!(hMenu && hMenu.classList.contains('open'));
-  const hasQuery = !!(hInp && hInp.value.trim());
-  const isActiveSearch = !!(hdr && (hdr.classList.contains('search-active') || (hdr.classList.contains('search-joined') && hasQuery)));
-  if (bd) bd.classList.toggle('open', menuOpen || isActiveSearch);
+  const isFocusedSearch = !!(hdr && hdr.classList.contains('search-active') && document.activeElement === hInp);
+  if (bd) bd.classList.toggle('open', menuOpen || isFocusedSearch);
 }
 
 function dismissUnifiedSearchBackdrop() {
+  uiState.pullDownSearchActive = false;
   const hdr = document.getElementById('topHeader');
+  const hInp = document.getElementById('headerSearchInput');
+  if (hInp && document.activeElement === hInp) hInp.blur();
   if (hdr) hdr.classList.remove('search-active');
   closeAllSuggestMenus();
-  syncSearchBlurBackdrop();
+  updateHeaderScrollState();
 }
 
 function updateHeaderScrollState() {
   const header = document.getElementById('topHeader');
   if (!header) return;
-  const y = window.scrollY || 0;
+  const y = getUnifiedScrollY();
   const tab = uiState.tab;
   header.classList.toggle('scrolled', y > 8);
   const allowed = appState.settings.unifiedHeaderSearch !== false;
   const canJoinSearch = allowed && (tab === 'pos' || tab === 'ledger' || tab === 'history' || tab === 'settings');
+  const hInp = document.getElementById('headerSearchInput');
+  const hasQuery = !!(hInp && hInp.value.trim());
+  const isFocused = !!(hInp && document.activeElement === hInp);
   let shouldJoin = false;
-  if (canJoinSearch && y > 24) {
-    if (tab === 'settings') {
-      shouldJoin = y > 70;
-    } else {
-      const rowId = tab === 'pos' ? 'posToolbarRow' : (tab === 'ledger' ? 'ledgerToolbarRow' : 'historyToolbarRow');
-      const rowEl = document.getElementById(rowId);
-      if (rowEl) {
-        const rect = rowEl.getBoundingClientRect();
-        shouldJoin = rect.top < 58 || y > 44;
+  if (canJoinSearch) {
+    if (uiState.pullDownSearchActive || hasQuery || isFocused) {
+      shouldJoin = true;
+    } else if (y > 22) {
+      if (tab === 'settings') {
+        shouldJoin = y > 64;
       } else {
-        shouldJoin = y > 40;
+        const rowId = tab === 'pos' ? 'posToolbarRow' : (tab === 'ledger' ? 'ledgerToolbarRow' : 'historyToolbarRow');
+        const rowEl = document.getElementById(rowId);
+        if (rowEl) {
+          const rect = rowEl.getBoundingClientRect();
+          shouldJoin = rect.top < 62 || y > 40;
+        } else {
+          shouldJoin = y > 36;
+        }
       }
     }
   }
   header.classList.toggle('search-joined', shouldJoin);
-  if (!shouldJoin && document.activeElement !== document.getElementById('headerSearchInput')) {
+  if (!shouldJoin && !isFocused) {
     const hMenu = document.getElementById('headerSuggestMenu');
     if (!(hMenu && hMenu.classList.contains('open'))) {
       header.classList.remove('search-active');
@@ -10758,6 +11833,8 @@ function updateHeaderScrollState() {
 }
 
 window.addEventListener('scroll', updateHeaderScrollState, { passive: true });
+document.addEventListener('scroll', updateHeaderScrollState, { passive: true });
+if (document.body) document.body.addEventListener('scroll', updateHeaderScrollState, { passive: true });
 
 /* ============================================================================
    POS GRID & CART (RETAINED AS-IS + BANK TRANSFER SUPPORT)
@@ -11789,22 +12866,24 @@ function renderBillingCanvas() {
     });
   }
 
-  // Dynamic Canvas Layout & Height
+  // Compact Dynamic Canvas Layout & Height (v17.5 — Minimal Scroll on All Devices)
   const W = 900;
-  const headerH = 264;
-  const custBarH = 108;
-  const periodBarH = 44;
-  const sectionHdrH = 34;
-  const rowH = 52;
-  const chargesH = sectionHdrH + Math.max(1, rows.length) * rowH + 14;
-  const paySectionH = periodPayments.length > 0 ? (20 + sectionHdrH + periodPayments.length * 48 + 10) : 0;
-  const summaryH = 44 + summaryLines.length * 38 + 26 + 64;
+  const headerH = 166;
+  const custBarH = 84;
+  const periodBarH = 36;
+  const sectionHdrH = 28;
+  const rowH = 42;
+  const payRowH = 40;
+  const chargesH = sectionHdrH + Math.max(1, rows.length) * rowH + 8;
+  const paySectionH = periodPayments.length > 0 ? (12 + sectionHdrH + periodPayments.length * payRowH + 6) : 0;
+  const summaryH = 34 + summaryLines.length * 32 + 18 + 52;
 
-  const payBlockH = activePayLines.reduce((acc, p) => acc + (p.secondary ? 58 : 38), 0);
-  const msgBlockH = msg ? 96 : 12;
-  const rightFooterH = payBlockH + 46 + msgBlockH;
-  const footerH = Math.max(includeQr ? 228 : 138, rightFooterH + 24);
-  const H = headerH + 28 + custBarH + 12 + periodBarH + 18 + chargesH + paySectionH + 22 + summaryH + 30 + footerH + 28;
+  const shownPayLines = activePayLines.slice(0, 3);
+  const payBlockH = shownPayLines.reduce((acc, p) => acc + (p.secondary ? 48 : 32), 0);
+  const msgBlockH = msg ? 64 : 8;
+  const rightFooterH = payBlockH + 34 + msgBlockH;
+  const footerH = Math.max(includeQr ? 182 : 114, rightFooterH + 14);
+  const H = headerH + 16 + custBarH + 8 + periodBarH + 12 + chargesH + paySectionH + 14 + summaryH + 18 + footerH + 16;
 
   const canvas = document.getElementById('billingCanvas');
   canvas.width = W;
@@ -11815,68 +12894,73 @@ function renderBillingCanvas() {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, W, H);
 
-  // Vibrant Tangerine-to-Coral Gradient Header
-  const hGrad = ctx.createLinearGradient(0, 0, 0, headerH);
+  // Compact Tangerine-to-Coral Gradient Header
+  const hGrad = ctx.createLinearGradient(0, 0, W, headerH);
   hGrad.addColorStop(0, '#ff9424');
   hGrad.addColorStop(1, '#ff5422');
   ctx.fillStyle = hGrad;
   ctx.fillRect(0, 0, W, headerH);
 
-  drawCanvasLogo(ctx, W / 2, 74, 46);
+  const padX = 48;
+  const contentW = W - padX * 2;
+  drawCanvasLogo(ctx, padX + 44, headerH / 2, 38);
 
   const storeName = String(appState.settings.canteenName || 'NICHEL KARENDERYA').toUpperCase();
   ctx.fillStyle = '#ffffff';
-  ctx.font = '800 44px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.textAlign = 'center';
+  ctx.font = '900 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(storeName, W / 2, 162);
+  ctx.fillText(storeName, padX + 104, headerH / 2 - 16, contentW - 350);
 
-  const pillW = 340, pillH = 44;
-  roundRectPath(ctx, (W - pillW) / 2, 198, pillW, pillH, 22);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+  ctx.font = '700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText('ITEMIZED ACCOUNT STATEMENT', padX + 104, headerH / 2 + 20);
+
+  const pillW = 236, pillH = 38;
+  roundRectPath(ctx, W - padX - pillW, (headerH - pillH) / 2, pillW, pillH, 19);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
   ctx.fill();
-  ctx.fillStyle = '#d9480f';
-  ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText('UTANG STATEMENT', W / 2, 221);
+  ctx.fillStyle = '#c2410c';
+  ctx.textAlign = 'center';
+  ctx.font = '900 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText('UTANG STATEMENT', W - padX - pillW / 2, headerH / 2 + 1);
 
   // Customer Slate Banner (Name + ID + Optional Phone + Due Pill)
-  let y = headerH + 28;
-  const padX = 56;
-  const contentW = W - padX * 2;
-  roundRectPath(ctx, padX, y, contentW, custBarH, 20);
+  let y = headerH + 16;
+  roundRectPath(ctx, padX, y, contentW, custBarH, 18);
   ctx.fillStyle = '#1e293b';
   ctx.fill();
 
   const dueStr = 'Due ' + fmtFullDate(getCustomerNextDueDate(cust.id));
-  ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  const dueW = Math.max(260, ctx.measureText(dueStr).width + 44);
-  const maxNameW = contentW - dueW - 68;
-  let nameFontSize = 32;
-  ctx.font = `700 ${nameFontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-  while (ctx.measureText(cust.name).width > maxNameW && nameFontSize > 20) {
+  ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  const dueW = Math.max(230, ctx.measureText(dueStr).width + 36);
+  const maxNameW = contentW - dueW - 56;
+  let nameFontSize = 28;
+  ctx.font = `800 ${nameFontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  while (ctx.measureText(cust.name).width > maxNameW && nameFontSize > 18) {
     nameFontSize -= 2;
-    ctx.font = `700 ${nameFontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+    ctx.font = `800 ${nameFontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
   }
   ctx.textAlign = 'left';
   ctx.fillStyle = '#ffffff';
-  ctx.fillText(cust.name, padX + 26, y + 38, maxNameW);
+  ctx.fillText(cust.name, padX + 22, y + 30, maxNameW);
 
   const custMetaStr = (showPhone && cust.phone) ? `${cust.id}  •  ${cust.phone}` : cust.id;
   ctx.fillStyle = '#cbd5e1';
-  ctx.font = '500 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText(custMetaStr, padX + 26, y + 76, maxNameW);
+  ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText(custMetaStr, padX + 22, y + 60, maxNameW);
 
-  roundRectPath(ctx, W - padX - dueW - 18, y + 25, dueW, 58, 29);
+  roundRectPath(ctx, W - padX - dueW - 14, y + 18, dueW, 48, 24);
   ctx.fillStyle = '#fdb97d';
   ctx.fill();
   ctx.fillStyle = '#9a3412';
   ctx.textAlign = 'center';
-  ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText(dueStr, W - padX - dueW / 2 - 18, y + 55);
+  ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText(dueStr, W - padX - dueW / 2 - 14, y + 43);
 
   // Subtle Statement Period & Issued Date Strip
-  y += custBarH + 12;
-  roundRectPath(ctx, padX, y, contentW, periodBarH, 12);
+  y += custBarH + 8;
+  roundRectPath(ctx, padX, y, contentW, periodBarH, 10);
   ctx.fillStyle = '#f8fafc';
   ctx.fill();
   ctx.strokeStyle = '#e2e8f0';
@@ -11885,54 +12969,54 @@ function renderBillingCanvas() {
 
   ctx.textAlign = 'left';
   ctx.fillStyle = '#334155';
-  ctx.font = '700 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText(periodLabel, padX + 18, y + periodBarH / 2);
+  ctx.font = '700 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText(periodLabel, padX + 16, y + periodBarH / 2);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = '#64748b';
-  ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText('Issued ' + fmtFullDate(todayYMD()), W - padX - 18, y + periodBarH / 2);
+  ctx.font = '600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText('Issued ' + fmtFullDate(todayYMD()), W - padX - 16, y + periodBarH / 2);
 
   // Section 1: UTANG CHARGES
-  y += periodBarH + 18;
+  y += periodBarH + 12;
   ctx.textAlign = 'left';
   ctx.fillStyle = '#ea580c';
-  ctx.font = '800 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText(mode === 'unpaid' ? 'UNPAID CHARGES' : 'CHARGES HISTORY', padX + 8, y + 14);
+  ctx.font = '800 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText(mode === 'unpaid' ? 'UNPAID CHARGES' : 'CHARGES HISTORY', padX + 6, y + 12);
   y += sectionHdrH;
 
   if (rows.length === 0) {
     ctx.textAlign = 'center';
     ctx.fillStyle = '#64748b';
-    ctx.font = '500 23px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('No Utang charges in this period.', W / 2, y + 24);
+    ctx.font = '500 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText('No Utang charges in this period.', W / 2, y + 20);
     y += rowH;
   } else {
     rows.forEach((row, i) => {
-      const cy = y + 23;
+      const cy = y + 20;
       ctx.textAlign = 'left';
       ctx.fillStyle = '#475569';
-      ctx.font = '500 23px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(row.date, padX + 8, cy);
+      ctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(row.date, padX + 6, cy);
 
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText('—', padX + 104, cy);
+      ctx.fillText('—', padX + 94, cy);
 
       ctx.fillStyle = '#0f172a';
-      ctx.font = '500 23px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(row.label, padX + 140, cy);
+      ctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(row.label, padX + 126, cy);
 
       const priceStr = fmtPeso(row.total);
       ctx.textAlign = 'right';
       ctx.fillStyle = (mode === 'all' && row.allPaid) ? '#059669' : '#0f172a';
-      ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(priceStr, W - padX - 8, cy);
+      ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(priceStr, W - padX - 6, cy);
 
-      const lblEnd = padX + 140 + ctx.measureText(row.label).width + 14;
-      const prStart = W - padX - 8 - ctx.measureText(priceStr).width - 14;
-      if (prStart > lblEnd + 16) {
+      const lblEnd = padX + 126 + ctx.measureText(row.label).width + 12;
+      const prStart = W - padX - 6 - ctx.measureText(priceStr).width - 12;
+      if (prStart > lblEnd + 14) {
         ctx.strokeStyle = '#cbd5e1';
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.moveTo(lblEnd, cy);
         ctx.lineTo(prStart, cy);
@@ -11940,7 +13024,7 @@ function renderBillingCanvas() {
       }
       if (i < rows.length - 1) {
         ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(padX, y + rowH);
         ctx.lineTo(W - padX, y + rowH);
@@ -11949,135 +13033,137 @@ function renderBillingCanvas() {
       y += rowH;
     });
   }
-  y += 14;
+  y += 8;
 
   // Section 2: PAYMENT HISTORY (when toggled on and payments exist)
   if (periodPayments.length > 0) {
-    y += 20;
+    y += 12;
     ctx.textAlign = 'left';
     ctx.fillStyle = '#059669';
-    ctx.font = '800 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('PAYMENT HISTORY', padX + 8, y + 14);
+    ctx.font = '800 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText('PAYMENT HISTORY', padX + 6, y + 12);
     y += sectionHdrH;
 
     periodPayments.forEach((p, i) => {
-      const cy = y + 21;
+      const cy = y + 19;
       ctx.textAlign = 'left';
       ctx.fillStyle = '#475569';
-      ctx.font = '500 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(fmtShortDate(p.date), padX + 8, cy);
+      ctx.font = '600 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(fmtShortDate(p.date), padX + 6, cy);
 
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText('—', padX + 104, cy);
+      ctx.fillText('—', padX + 94, cy);
 
       const pLabel = 'Payment Received' + (p.operator ? ` (${p.operator})` : '');
       ctx.fillStyle = '#065f46';
-      ctx.font = '500 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(pLabel, padX + 140, cy);
+      ctx.font = '600 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(pLabel, padX + 126, cy);
 
       const amtStr = '−' + fmtPeso(p.amount);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#059669';
-      ctx.font = '700 23px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(amtStr, W - padX - 8, cy);
+      ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(amtStr, W - padX - 6, cy);
 
       if (i < periodPayments.length - 1) {
         ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(padX, y + 48);
-        ctx.lineTo(W - padX, y + 48);
+        ctx.moveTo(padX, y + payRowH);
+        ctx.lineTo(W - padX, y + payRowH);
         ctx.stroke();
       }
-      y += 48;
+      y += payRowH;
     });
-    y += 10;
+    y += 6;
   }
 
   // Vibrant Warm-Peach Summary Box
-  y += 22;
-  roundRectPath(ctx, padX, y, contentW, summaryH, 20);
+  y += 14;
+  roundRectPath(ctx, padX, y, contentW, summaryH, 16);
   const sGrad = ctx.createLinearGradient(padX, y, padX + contentW, y + summaryH);
   sGrad.addColorStop(0, '#ffd4a6');
   sGrad.addColorStop(1, '#ffbe82');
   ctx.fillStyle = sGrad;
   ctx.fill();
 
-  let sy = y + 36;
+  let sy = y + 28;
   summaryLines.forEach(sl => {
-    ctx.font = '500 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.font = '600 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillStyle = sl.isNeg ? '#065f46' : '#1e293b';
     ctx.textAlign = 'left';
-    ctx.fillText(sl.label, padX + 28, sy);
+    ctx.fillText(sl.label, padX + 24, sy);
     ctx.textAlign = 'right';
-    ctx.fillText(sl.value, W - padX - 28, sy);
-    sy += 38;
+    ctx.fillText(sl.value, W - padX - 24, sy);
+    sy += 32;
   });
 
-  sy -= 8;
+  sy -= 6;
   ctx.strokeStyle = '#ea580c';
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 2.5;
   ctx.beginPath();
-  ctx.moveTo(padX + 24, sy);
-  ctx.lineTo(W - padX - 24, sy);
+  ctx.moveTo(padX + 20, sy);
+  ctx.lineTo(W - padX - 20, sy);
   ctx.stroke();
 
-  sy += 46;
+  sy += 36;
   ctx.fillStyle = '#d9480f';
-  ctx.font = '800 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.font = '800 27px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('TOTAL BALANCE DUE', padX + 28, sy);
+  ctx.fillText('TOTAL BALANCE DUE', padX + 24, sy);
   ctx.textAlign = 'right';
-  ctx.font = '800 40px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText(fmtPeso(cust.balance), W - padX - 28, sy);
+  ctx.font = '900 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText(fmtPeso(cust.balance), W - padX - 24, sy);
 
-  // Airy Footer (Dynamic E-Wallets + Banks + Selected QR + Positive Note)
-  const fy = y + summaryH + 30;
+  // Compact Airy Footer (Dynamic E-Wallets + Banks + Selected QR + Positive Note)
+  const fy = y + summaryH + 18;
   const finalizePreview = () => {
-    const textX = includeQr ? (padX + 206) : padX + 8;
+    const textX = includeQr ? (padX + 168) : padX + 6;
     const textMaxW = W - padX - textX;
-    let ty = fy + 22;
+    let ty = fy + 16;
 
     ctx.textAlign = 'left';
-    activePayLines.forEach(pl => {
+    shownPayLines.forEach(pl => {
       ctx.fillStyle = '#0f172a';
-      ctx.font = '700 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(pl.primary, textX, ty, textMaxW);
       if (pl.secondary) {
-        ty += 26;
+        ty += 22;
         ctx.fillStyle = '#64748b';
-        ctx.font = '500 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
         ctx.fillText(pl.secondary, textX, ty, textMaxW);
-        ty += 32;
+        ty += 26;
       } else {
-        ty += 38;
+        ty += 32;
       }
     });
 
     ctx.fillStyle = '#334155';
-    ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('Ref: ' + cust.id, textX, ty + 4);
-    ty += 42;
+    ctx.font = '700 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText('Ref: ' + cust.id, textX, ty + 2);
+    ty += 30;
 
     if (msg) {
       ctx.fillStyle = '#c2410c';
-      ctx.font = 'italic 500 23px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.font = 'italic 500 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       const lines = wrapTextLines(ctx, msg, textMaxW);
-      lines.slice(0, 3).forEach((ln, idx) => {
-        ctx.fillText(ln, textX, ty + idx * 30);
+      lines.slice(0, 2).forEach((ln, idx) => {
+        ctx.fillText(ln, textX, ty + idx * 25);
       });
     }
 
     document.getElementById('billingPreviewImg').src = canvas.toDataURL('image/png');
+    const _pb = document.getElementById('v175StmtPreviewBox');
+    if (_pb) _pb.scrollTop = 0;
   };
 
   if (includeQr) {
     const qrAcc = (uiState.stmtDraftAccounts || []).find(a => a.id === selectedQrAccId) || (appState.settings.paymentAccounts || []).find(a => a.id === selectedQrAccId);
     const qrSrc = (qrAcc && getAccountQrDataUrl(qrAcc.id)) || getPrimaryQrDataUrl();
     const qrLabel = qrAcc && qrAcc.label ? ('Scan via ' + qrAcc.label) : 'Scan to Pay';
-    const qSize = 172;
-    const qx = padX + 8;
-    const qy = fy + 4;
+    const qSize = 142;
+    const qx = padX + 6;
+    const qy = fy + 2;
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#334155';
@@ -12447,7 +13533,7 @@ async function submitUtangPayment() {
   recomputeCustomerBalancesLocally();
   const remBal = Number(c.balance || 0);
 
-  const res = await enqueueAndAwaitSync('recordDebtPayment', [c.id, amt, op, combinedNote, payId], 8500);
+  const res = await enqueueAndAwaitSync('recordDebtPayment', [c.id, amt, op, combinedNote, payId, nextCutoff], 8500);
   hideSavingLock('btnSubmitUtangPay');
 
   closeModal('payUtangModal');
@@ -12624,7 +13710,7 @@ function populateSettingsUI() {
   const s = appState.settings;
   const authWho = isManagerActive() ? activeOperatorName() : (tempAuthorizedManager || 'Manager');
   document.getElementById('settingsActiveUserMeta').textContent =
-    `${s.canteenName || 'Nichel Karenderya'} • Authorized: 🔑 ${authWho}`;
+    `${s.canteenName || 'Nichel Karenderya'} • Authorized: ${authWho}`;
   const hideAccEl = document.getElementById('setHideAccountNames');
   if (hideAccEl) hideAccEl.checked = s.hideAccountNames !== false;
   syncClockSizeCustomUI(s.clockSize || 'balanced');
@@ -13028,11 +14114,13 @@ function clearSearchField(kind) {
     const hClr = document.getElementById('headerSearchClear');
     if (hClr) hClr.classList.remove('visible');
   }
+  uiState.pullDownSearchActive = false;
   closeAllSuggestMenus();
   if (kind === 'pos') renderPosGrid();
   if (kind === 'ledger') renderLedger();
   if (kind === 'history') renderHistory();
   if (kind === 'settings') filterSettingsView('');
+  updateHeaderScrollState();
 }
 
 function clearActiveSearch() {
@@ -13590,6 +14678,8 @@ function renderQuickPayCanvas(cust, includeQr, showPhone, selectedQrAccId, msg, 
     }
 
     document.getElementById('billingPreviewImg').src = canvas.toDataURL('image/png');
+    const _pb = document.getElementById('v175StmtPreviewBox');
+    if (_pb) _pb.scrollTop = 0;
   };
 
   if (includeQr) {
@@ -15993,7 +17083,7 @@ function renderPendingNewPayQrDropzone() {
       <div style="font-size: 12px;font-weight:800;color:var(--accent-light);margin-top:4px;">Digital QR Ready ✓ (Tap to change)</div>`;
   } else {
     dz.classList.remove('has-qr');
-    slot.innerHTML = `<div style="font-size:24px;line-height:1;margin-bottom:4px;">📷</div>
+    slot.innerHTML = `<div style="color:var(--accent-light);margin-bottom:4px;display:inline-flex;"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div>
       <div style="font-size:12.5px;font-weight:800;color:var(--text);">Tap to upload QR Ph or wallet image</div>
       <div style="font-size: 12px;color:var(--text-muted);margin-top:2px;">Auto-opens Digital Crop &amp; Refine Studio</div>`;
   }
@@ -16239,9 +17329,9 @@ function renderV15StockBanner() {
   const sumEl = document.getElementById('v15StockSummary');
   if (sumEl) {
     const topStr = topSellers.length ? topSellers[0].name : '—';
-    sumEl.textContent = lang === 'tl'
-      ? `⚠️ ${lowItems.length} Paubos na Paninda • 🔥 Mabenta: ${topStr}`
-      : `⚠️ ${lowItems.length} Low-Stock Alert${lowItems.length === 1 ? '' : 's'} • 🔥 Best Seller: ${topStr}`;
+    sumEl.innerHTML = lang === 'tl'
+      ? `<span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ${lowItems.length} Paubos na Paninda • <svg class="sk-ui-ico" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> Mabenta: ${escHtml(topStr)}</span>`
+      : `<span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ${lowItems.length} Low-Stock Alert${lowItems.length === 1 ? '' : 's'} • <svg class="sk-ui-ico" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> Best Seller: ${escHtml(topStr)}</span>`;
   }
 
   const lowList = document.getElementById('v15LowStockList');
@@ -17165,7 +18255,7 @@ renderLedgerSuggestions = function(menuId) {
         <div class="suggest-title">${escHtml(c.name)}</div>
         <div class="suggest-sub">${c.balance > 0 ? 'Owes ' + fmtPeso(c.balance) : 'Settled'} • ${escHtml(c.id)}</div>
       </div>
-      <button type="button" class="v16-row-mini-btn" onclick="event.stopPropagation(); closeAllSuggestMenus(); openBillingCardModal('${escHtml(c.id)}', 'casualqr');">📱 QR Card</button>
+      <button type="button" class="v16-row-mini-btn" style="display:inline-flex;align-items:center;gap:4px;" onclick="event.stopPropagation(); closeAllSuggestMenus(); openBillingCardModal('${escHtml(c.id)}', 'casualqr');"><svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-2"/><path d="M14 20h3"/><path d="M20 20h.01"/></svg> QR Card</button>
       <button type="button" class="suggest-act-pill" onclick="event.stopPropagation(); pickLedgerSuggestion('${escHtml(c.id)}', true)">+ Utang</button>
     </div>
   `).join('');
@@ -17188,7 +18278,7 @@ renderLedger = function() {
     if (right && !right.querySelector('.v16-ledger-card-btn')) {
       const btnWrap = document.createElement('div');
       btnWrap.style.marginTop = '5px';
-      btnWrap.innerHTML = `<button type="button" class="v16-row-mini-btn v16-ledger-card-btn" onclick="event.stopPropagation(); openBillingCardModal('${escHtml(cid)}', 'casualqr');">📱 Card / QR</button>`;
+      btnWrap.innerHTML = `<button type="button" class="v16-row-mini-btn v16-ledger-card-btn" style="display:inline-flex;align-items:center;gap:4px;" onclick="event.stopPropagation(); openBillingCardModal('${escHtml(cid)}', 'casualqr');"><svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-2"/><path d="M14 20h3"/><path d="M20 20h.01"/></svg> Card / QR</button>`;
       right.appendChild(btnWrap);
     }
   });
@@ -17274,10 +18364,10 @@ renderCheckoutMethods = function() {
   const isFullUtang = (m === 'Credit');
 
   const bigBtns = [
-    { key: 'Cash', lbl: '💵 Cash', active: m === 'Cash' },
-    { key: 'Digital', lbl: '📱 QR / E-Wallet', active: isDigital },
-    { key: 'Credit', lbl: '📒 Utang (Full)', active: isFullUtang },
-    { key: 'SplitCredit', lbl: '⚖️ Pay Half / Split', active: isSplit }
+    { key: 'Cash', lbl: '<svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span>Cash</span>', active: m === 'Cash' },
+    { key: 'Digital', lbl: '<svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-2"/><path d="M14 20h3"/><path d="M20 20h.01"/></svg><span>QR / E-Wallet</span>', active: isDigital },
+    { key: 'Credit', lbl: '<svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h5"/></svg><span>Utang (Full)</span>', active: isFullUtang },
+    { key: 'SplitCredit', lbl: '<svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="12" y1="4" x2="12" y2="20"/><path d="M7 10h2"/><path d="M15 14h2"/></svg><span>Pay Half / Split</span>', active: isSplit }
   ];
   document.getElementById('checkoutMethodPills').innerHTML = bigBtns.map(b =>
     `<button type="button" class="v16-chk-big-btn ${b.active ? 'active' : ''}" onclick="selectV16CheckoutMode('${b.key}')">${b.lbl}</button>`
@@ -17519,7 +18609,7 @@ function renderV16QrAccountQuickStrip() {
   if (!accs.length) { strip.innerHTML = ''; return; }
   const curId = sel.value || accs[0].id;
   strip.innerHTML = accs.map(a =>
-    `<button type="button" class="pill ${a.id === curId ? 'active' : ''}" onclick="selectQuickQrAccountOnCard('${escHtml(a.id)}')">📲 ${escHtml(a.label)}</button>`
+    `<button type="button" class="pill ${a.id === curId ? 'active' : ''}" style="display:inline-flex;align-items:center;gap:5px;" onclick="selectQuickQrAccountOnCard('${escHtml(a.id)}')"><svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-2"/><path d="M14 20h3"/><path d="M20 20h.01"/></svg> ${escHtml(a.label)}</button>`
   ).join('');
 }
 
@@ -17534,9 +18624,50 @@ function selectQuickQrAccountOnCard(accId) {
   renderBillingCanvas();
 }
 
+function toggleV175StmtCustomize(forceOpen) {
+  playSound('tap');
+  const acc = document.getElementById('v175StmtCustomizeAcc');
+  if (!acc) return;
+  const open = typeof forceOpen === 'boolean' ? forceOpen : !acc.classList.contains('open');
+  acc.classList.toggle('open', open);
+  const body = acc.closest('.v175-stmt-body');
+  if (body) body.classList.toggle('customize-open', open);
+  const btn = acc.querySelector('.v175-stmt-acc-head');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function syncV175StmtTogglePills() {
+  const map = [
+    ['billShowPayments', 'lblTogPayments'],
+    ['billShowPhone', 'lblTogPhone'],
+    ['billIncludeQr', 'lblTogQr']
+  ];
+  map.forEach(([chkId, lblId]) => {
+    const chk = document.getElementById(chkId);
+    const lbl = document.getElementById(lblId);
+    if (chk && lbl) {
+      lbl.classList.toggle('on', !!chk.checked);
+      const dot = lbl.querySelector('.v175-tog-dot');
+      if (dot) dot.textContent = chk.checked ? '✓' : '';
+    }
+  });
+}
+
 const _v16OrigOpenBillingModal = openBillingCardModal;
 openBillingCardModal = function(customerId, initialMode) {
   _v16OrigOpenBillingModal(customerId, initialMode || 'casualqr');
+  const cust = appState.customers.find(c => c.id === customerId);
+  const custPill = document.getElementById('v175StmtCustPill');
+  if (custPill && cust) {
+    custPill.textContent = `${cust.name} • ${fmtPeso(cust.balance)}`;
+  }
+  const paidBtn = document.getElementById('btnOneTapConfirmPaid');
+  if (paidBtn) {
+    paidBtn.style.display = (cust && Number(cust.balance || 0) > 0.005) ? 'inline-flex' : 'none';
+  }
+  // Start collapsed on mobile for zero-scroll single-screen fit; open on tablet/desktop
+  toggleV175StmtCustomize(window.innerWidth >= 768);
+  syncV175StmtTogglePills();
   setBillingMode(initialMode || 'casualqr');
   renderV16QrAccountQuickStrip();
 };
@@ -17549,8 +18680,8 @@ setBillingMode = function(mode) {
     if (el) el.classList.toggle('active', mode === k.toLowerCase());
   });
   const showDates = (mode === 'unpaid' || mode === 'all');
-  const rangeBar = document.getElementById('billRangeAll') ? document.getElementById('billRangeAll').parentElement : null;
-  if (rangeBar) rangeBar.style.display = showDates ? 'flex' : 'none';
+  const rangeRow = document.getElementById('v175StmtRangeRow');
+  if (rangeRow) rangeRow.style.display = showDates ? 'flex' : 'none';
   if (!showDates) document.getElementById('billCustomDatesWrap').style.display = 'none';
   else syncBillingRangePills();
   renderV16QrAccountQuickStrip();
@@ -17568,6 +18699,8 @@ renderBillingCanvas = function() {
   const cust = appState.customers.find(c => c.id === uiState.billingCustomerId);
   if (!cust) return;
   const selectedQrAccId = document.getElementById('billQrAccountSelect').value;
+  const includeQr = document.getElementById('billIncludeQr') ? document.getElementById('billIncludeQr').checked : true;
+  const showPhone = document.getElementById('billShowPhone') ? document.getElementById('billShowPhone').checked : true;
   const msg = document.getElementById('billMessageInput').value.trim();
   const dueStr = fmtFullDate(getCustomerUrgentDueDate(cust.id));
   const isOver = cust.balance > 0 && getCustomerUrgentDueDate(cust.id) < todayYMD();
@@ -17579,8 +18712,8 @@ renderBillingCanvas = function() {
   const qrSrc = (qrAcc && getAccountQrDataUrl(qrAcc.id)) || getPrimaryQrDataUrl();
 
   const W = 900;
-  const isBigQr = (mode === 'casualqr');
-  const H = isBigQr ? 1160 : 690;
+  const isBigQr = (mode === 'casualqr') && includeQr;
+  const H = isBigQr ? 740 : 475;
   const canvas = document.getElementById('billingCanvas');
   canvas.width = W;
   canvas.height = H;
@@ -17590,120 +18723,210 @@ renderBillingCanvas = function() {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, W, H);
 
-  // Premium Header Band
-  const headerH = 220;
+  // Compact Executive Header Band
+  const headerH = 144;
   const hGrad = ctx.createLinearGradient(0, 0, W, headerH);
   hGrad.addColorStop(0, '#0f172a');
   hGrad.addColorStop(1, '#1e293b');
   ctx.fillStyle = hGrad;
   ctx.fillRect(0, 0, W, headerH);
 
-  // Accent Gold-Tangerine Strip
+  // Accent Strip
   ctx.fillStyle = isOver ? '#ef4444' : '#f97316';
-  ctx.fillRect(0, headerH - 8, W, 8);
+  ctx.fillRect(0, headerH - 6, W, 6);
 
-  drawCanvasLogo(ctx, 110, 108, 46);
+  const padX = 48;
+  const boxW = W - padX * 2;
+  drawCanvasLogo(ctx, padX + 42, headerH / 2 - 2, 36);
   ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
   ctx.fillStyle = '#ffffff';
-  ctx.font = '900 38px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText(String(appState.settings.canteenName || 'NICHEL KARENDERYA').toUpperCase(), 180, 96);
+  ctx.font = '900 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText(String(appState.settings.canteenName || 'NICHEL KARENDERYA').toUpperCase(), padX + 100, headerH / 2 - 16, boxW - 260);
 
   ctx.fillStyle = '#fdba74';
-  ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText(isBigQr ? 'SCAN TO PAY • REMOTE UTANG CARD' : 'COMPACT BALANCE SUMMARY', 180, 138);
+  ctx.font = '700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText(isBigQr ? 'SCAN TO PAY • UTANG CARD' : 'COMPACT BALANCE SUMMARY', padX + 100, headerH / 2 + 18);
 
-  // Customer & Big Balance Hero Card
-  const padX = 52;
-  const boxW = W - padX * 2;
-  let y = headerH + 34;
-  roundRectPath(ctx, padX, y, boxW, 210, 26);
+  // Customer ID Pill in Header Right
+  const idPillW = 148;
+  roundRectPath(ctx, W - padX - idPillW, (headerH - 36) / 2, idPillW, 36, 18);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+  ctx.fill();
+  ctx.fillStyle = '#e2e8f0';
+  ctx.textAlign = 'center';
+  ctx.font = '700 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText(cust.id, W - padX - idPillW / 2, headerH / 2 + 1);
+
+  // Unified Customer & Balance Hero Card (Side-by-Side: Customer + Due on Left, Big Peso on Right)
+  let y = headerH + 20;
+  const heroH = 148;
+  roundRectPath(ctx, padX, y, boxW, heroH, 22);
   ctx.fillStyle = '#fff7ed';
   ctx.fill();
   ctx.strokeStyle = '#fdba74';
-  ctx.lineWidth = 2.5;
+  ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#475569';
-  ctx.font = '700 23px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText(`CUSTOMER: ${cust.name} (${cust.id})`, padX + 30, y + 48);
-
+  // Right-side Amount Due
+  const balStr = fmtPeso(cust.balance);
+  ctx.textAlign = 'right';
   ctx.fillStyle = '#9a3412';
-  ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText('TOTAL AMOUNT TO PAY', padX + 30, y + 92);
+  ctx.font = '800 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText('TOTAL AMOUNT TO PAY', W - padX - 24, y + 40);
 
+  let balFont = 52;
+  ctx.font = `900 ${balFont}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  while (ctx.measureText(balStr).width > 330 && balFont > 34) {
+    balFont -= 2;
+    ctx.font = `900 ${balFont}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  }
   ctx.fillStyle = '#c2410c';
-  ctx.font = '900 68px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText(fmtPeso(cust.balance), padX + 28, y + 162);
+  ctx.fillText(balStr, W - padX - 24, y + 96);
 
-  // Due Date Badge
-  const dueBadgeW = 270;
-  roundRectPath(ctx, W - padX - dueBadgeW - 26, y + 114, dueBadgeW, 56, 28);
+  // Left-side Customer Name + Optional Phone + Due Pill
+  const leftMaxW = boxW - 370;
+  let cNameFont = 28;
+  ctx.textAlign = 'left';
+  ctx.font = `800 ${cNameFont}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  while (ctx.measureText(cust.name).width > leftMaxW && cNameFont > 19) {
+    cNameFont -= 2;
+    ctx.font = `800 ${cNameFont}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  }
+  ctx.fillStyle = '#0f172a';
+  ctx.fillText(cust.name, padX + 24, y + 38, leftMaxW);
+
+  if (showPhone && cust.phone) {
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText(cust.phone, padX + 24, y + 70, leftMaxW);
+  }
+
+  const duePillText = `${isOver ? 'OVERDUE' : 'Due'}: ${dueStr}`;
+  ctx.font = '800 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  const dueBadgeW = Math.min(leftMaxW, Math.max(210, ctx.measureText(duePillText).width + 32));
+  const dueY = (showPhone && cust.phone) ? (y + 92) : (y + 76);
+  roundRectPath(ctx, padX + 24, dueY, dueBadgeW, 38, 19);
   ctx.fillStyle = isOver ? '#fee2e2' : '#ffedd5';
   ctx.fill();
   ctx.fillStyle = isOver ? '#b91c1c' : '#9a3412';
   ctx.textAlign = 'center';
-  ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText(`Due: ${dueStr}`, W - padX - dueBadgeW / 2 - 26, y + 149);
+  ctx.fillText(duePillText, padX + 24 + dueBadgeW / 2, dueY + 20);
 
-  y += 238;
+  y += heroH + 18;
 
-  const finishCard = () => {
-    // Payment Account Text Details
+  const drawFooterMsg = (msgY) => {
+    if (!msg) return;
     ctx.textAlign = 'center';
-    let py = isBigQr ? (y + 420) : (y + 30);
-    accs.slice(0, 3).forEach(a => {
-      if (!a.details) return;
-      ctx.fillStyle = '#0f172a';
-      ctx.font = '800 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(`${a.label}: ${a.details}`, W / 2, py);
-      py += 38;
-    });
-
-    if (msg) {
-      ctx.fillStyle = '#64748b';
-      ctx.font = 'italic 600 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      const lines = wrapTextLines(ctx, msg, boxW - 40);
-      lines.slice(0, 2).forEach((ln, idx) => ctx.fillText(ln, W / 2, py + 16 + idx * 28));
-    }
-    document.getElementById('billingPreviewImg').src = canvas.toDataURL('image/png');
+    ctx.fillStyle = '#64748b';
+    ctx.font = 'italic 600 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    const lines = wrapTextLines(ctx, msg, boxW - 32);
+    lines.slice(0, 2).forEach((ln, idx) => ctx.fillText(ln, W / 2, msgY + idx * 24));
   };
 
   if (isBigQr) {
-    // Center-Stage BIG 360x360 Scannable QR Frame (Zero Separate Downloads Needed!)
-    const qrBoxS = 380;
-    const qx = (W - qrBoxS) / 2;
-    const qy = y;
-    roundRectPath(ctx, qx, qy, qrBoxS, qrBoxS, 28);
+    // Side-by-Side QR Frame (Left) + Payment Accounts & Instructions (Right)
+    const panelH = 310;
+    roundRectPath(ctx, padX, y, boxW, panelH, 22);
+    ctx.fillStyle = '#f8fafc';
+    ctx.fill();
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+
+    const qrBoxS = 254;
+    const qx = padX + 24;
+    const qy = y + 16;
+    roundRectPath(ctx, qx, qy, qrBoxS, qrBoxS, 18);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
     ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 2;
     ctx.stroke();
 
     const qrTitle = qrAcc && qrAcc.label ? `SCAN VIA ${qrAcc.label.toUpperCase()}` : 'SCAN QR TO PAY';
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ea580c';
-    ctx.font = '900 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText(qrTitle, W / 2, qy + qrBoxS + 32);
+    ctx.font = '900 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText(qrTitle, qx + qrBoxS / 2, qy + qrBoxS + 22);
 
+    const rx = qx + qrBoxS + 30;
+    const rMaxW = W - padX - rx - 18;
+    let ry = y + 36;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#64748b';
+    ctx.font = '800 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText('PAYMENT CHANNELS', rx, ry);
+    ry += 34;
+
+    const visibleAccs = accs.filter(a => a.details).slice(0, 3);
+    if (!visibleAccs.length) {
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(String(appState.settings.epayAccount || 'GCash • 09956000359'), rx, ry, rMaxW);
+      ry += 42;
+    } else {
+      visibleAccs.forEach(a => {
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 23px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(`${a.label}: ${a.details}`, rx, ry, rMaxW);
+        ry += 25;
+        const holder = appState.settings.hideAccountNames === false ? String(a.accountName || '').trim() : '';
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(holder ? `${a.type || 'Account'} • ${holder}` : (a.type || 'E-Wallet / Bank'), rx, ry, rMaxW);
+        ry += 34;
+      });
+    }
+
+    ctx.fillStyle = '#334155';
+    ctx.font = '600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText(`Issued ${fmtFullDate(todayYMD())} • Ref ${cust.id}`, rx, y + panelH - 24, rMaxW);
+
+    drawFooterMsg(y + panelH + 34);
+
+    const finishQr = () => {
+      document.getElementById('billingPreviewImg').src = canvas.toDataURL('image/png');
+    const _pb = document.getElementById('v175StmtPreviewBox');
+    if (_pb) _pb.scrollTop = 0;
+    };
     if (qrSrc) {
       const img = new Image();
       img.onload = () => {
-        ctx.drawImage(img, qx + 18, qy + 18, qrBoxS - 36, qrBoxS - 36);
-        finishCard();
+        ctx.drawImage(img, qx + 14, qy + 14, qrBoxS - 28, qrBoxS - 28);
+        finishQr();
       };
       img.onerror = () => {
-        drawFallbackQrBox(ctx, qx + 24, qy + 24, qrBoxS - 48);
-        finishCard();
+        drawFallbackQrBox(ctx, qx + 20, qy + 20, qrBoxS - 40);
+        finishQr();
       };
       img.src = qrSrc;
     } else {
-      drawFallbackQrBox(ctx, qx + 24, qy + 24, qrBoxS - 48);
-      finishCard();
+      drawFallbackQrBox(ctx, qx + 20, qy + 20, qrBoxS - 40);
+      finishQr();
     }
   } else {
-    finishCard();
+    // Compact Balance Card (No QR)
+    ctx.textAlign = 'center';
+    let py = y + 20;
+    const visibleAccs = accs.filter(a => a.details).slice(0, 2);
+    if (!visibleAccs.length) {
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(String(appState.settings.epayAccount || 'GCash • 09956000359'), W / 2, py);
+      py += 34;
+    } else {
+      visibleAccs.forEach(a => {
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(`${a.label}: ${a.details}`, W / 2, py);
+        py += 32;
+      });
+    }
+    drawFooterMsg(py + 12);
+    document.getElementById('billingPreviewImg').src = canvas.toDataURL('image/png');
+    const _pb = document.getElementById('v175StmtPreviewBox');
+    if (_pb) _pb.scrollTop = 0;
   }
 };
 
@@ -17835,9 +19058,9 @@ submitUtangPayment = async function() {
 function getStaffBadgeHtml(opName) {
   const clean = String(opName || '').trim();
   if (!clean || clean.toLowerCase() === 'unassigned' || clean.toLowerCase() === 'unknown') {
-    return `<span class="v16-staff-duty-pill unassigned">⚠️ Unassigned</span>`;
+    return `<span class="v16-staff-duty-pill unassigned"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Unassigned</span>`;
   }
-  return `<span class="v16-staff-duty-pill">👤 ${escHtml(clean)}</span>`;
+  return `<span class="v16-staff-duty-pill"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${escHtml(clean)}</span>`;
 }
 
 function setHistoryStaffFilter(staffKey) {
@@ -17875,9 +19098,9 @@ renderHistory = function() {
     const sf = uiState.historyStaffFilter || 'ALL';
     const pills = [
       `<button type="button" class="v15-subpill ${sf === 'ALL' ? 'active' : ''}" onclick="setHistoryStaffFilter('ALL')">All Staff</button>`,
-      `<button type="button" class="v15-subpill ${sf === '__UNASSIGNED__' ? 'active' : ''}" onclick="setHistoryStaffFilter('__UNASSIGNED__')">⚠️ Unassigned</button>`,
+      `<button type="button" class="v15-subpill ${sf === '__UNASSIGNED__' ? 'active' : ''}" onclick="setHistoryStaffFilter('__UNASSIGNED__')"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Unassigned</button>`,
       ...Array.from(staffNames).map(nm =>
-        `<button type="button" class="v15-subpill ${sf === nm ? 'active' : ''}" onclick="setHistoryStaffFilter('${escHtml(nm)}')">👤 ${escHtml(nm)}</button>`
+        `<button type="button" class="v15-subpill ${sf === nm ? 'active' : ''}" onclick="setHistoryStaffFilter('${escHtml(nm)}')"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${escHtml(nm)}</button>`
       )
     ];
     staffStrip.innerHTML = pills.join('');
@@ -18002,7 +19225,7 @@ function openHistoryEditModal(recType, recId) {
 
   const roster = (appState.settings.staffList || []).map(s => s.name).filter(Boolean);
   document.getElementById('heStaffQuickChips').innerHTML = roster.map(nm =>
-    `<button type="button" class="v16-adj-chip" onclick="document.getElementById('heOperatorInput').value='${escHtml(nm)}'">👤 ${escHtml(nm)}</button>`
+    `<button type="button" class="v16-adj-chip" onclick="document.getElementById('heOperatorInput').value='${escHtml(nm)}'"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${escHtml(nm)}</button>`
   ).join('');
 
   const mWrap = document.getElementById('heMethodFieldWrap');
@@ -19518,10 +20741,10 @@ function renderV17SplitSidebar() {
   const methodGrid = document.getElementById('v17SbMethodGrid');
   if (methodGrid) {
     const btns = [
-      { key: 'Cash', lbl: '💵 Cash', active: m === 'Cash' },
-      { key: 'Digital', lbl: '📱 QR / Wallet', active: isDigital },
-      { key: 'Credit', lbl: '📒 Utang', active: isFullUtang },
-      { key: 'SplitCredit', lbl: '⚖️ Split', active: isSplit }
+      { key: 'Cash', lbl: '<svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span>Cash</span>', active: m === 'Cash' },
+      { key: 'Digital', lbl: '<svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-2"/><path d="M14 20h3"/><path d="M20 20h.01"/></svg><span>QR</span>', active: isDigital },
+      { key: 'Credit', lbl: '<svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h5"/></svg><span>Utang</span>', active: isFullUtang },
+      { key: 'SplitCredit', lbl: '<svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="12" y1="4" x2="12" y2="20"/><path d="M7 10h2"/><path d="M15 14h2"/></svg><span>Split</span>', active: isSplit }
     ];
     methodGrid.innerHTML = btns.map(b =>
       `<button type="button" class="v17-sb-method-btn ${b.active ? 'active' : ''}" onclick="selectSidebarPayMode('${b.key}')">${b.lbl}</button>`
@@ -19621,23 +20844,128 @@ function syncV17SplitViewportLock() {
   const hasNotif = !!(notifBar && notifBar.classList.contains('visible'));
   document.body.classList.toggle('v17-has-notif', shouldLock && hasNotif);
   if (shouldLock) {
-    const hdr = document.getElementById('topHeader');
-    if (hdr) hdr.classList.remove('search-joined', 'search-active');
-    if (window.scrollY > 0) window.scrollTo(0, 0);
+    if (getUnifiedScrollY() > 0) window.scrollTo(0, 0);
   }
+  updateHeaderScrollState();
 }
 
-// Guard updateHeaderScrollState so top search capsule NEVER overlaps Current Order on Split-View POS
+// Option 1: Scroll-to-Join & Pull-Down Search works inside Split-View Left Capsule + All Mobile/Tablet Views!
 const _v173OrigHeaderScroll = updateHeaderScrollState;
 updateHeaderScrollState = function() {
   if (window.innerWidth >= 900 && uiState.tab === 'pos') {
     const hdr = document.getElementById('topHeader');
-    if (hdr) hdr.classList.remove('scrolled', 'search-joined', 'search-active');
+    const stayRow = document.getElementById('posToolbarRow');
+    const leftScroll = document.getElementById('v17PosLeftScroll');
+    const posInp = document.getElementById('posSearch');
+    const hdrInp = document.getElementById('headerSearchInput');
+    const hasQuery = !!((posInp && posInp.value.trim()) || (hdrInp && hdrInp.value.trim()));
+    const scrolledDown = !!(leftScroll && leftScroll.scrollTop > 24);
+    const shouldJoin = (appState.settings.unifiedHeaderSearch !== false) && (scrolledDown || uiState.pullDownSearchActive || hasQuery || document.activeElement === hdrInp);
+
+    if (hdr) {
+      hdr.classList.remove('scrolled');
+      hdr.classList.toggle('search-joined', shouldJoin);
+      if (!shouldJoin && document.activeElement !== hdrInp) {
+        hdr.classList.remove('search-active');
+      }
+    }
+    if (stayRow) {
+      stayRow.classList.toggle('v171-row-tucked', shouldJoin);
+    }
     syncSearchBlurBackdrop();
     return;
   }
+  const stayRow = document.getElementById('posToolbarRow');
+  if (stayRow) stayRow.classList.remove('v171-row-tucked');
   _v173OrigHeaderScroll();
 };
+
+// Pull-Down / Drag-Down Gesture at Top of Screen to Reveal Unified Capsule Search
+(function initPullDownSearchGesture() {
+  let startY = 0;
+  let startX = 0;
+  let tracking = false;
+  let startedAtTop = false;
+
+  function canUseSearchOnCurrentTab() {
+    if (appState.settings.unifiedHeaderSearch === false) return false;
+    const t = uiState.tab;
+    return (t === 'pos' || t === 'ledger' || t === 'history' || t === 'settings');
+  }
+
+  function hasBlockingOverlayOpen() {
+    if (document.querySelector('.modal-backdrop.open')) return true;
+    const auth = document.getElementById('authOverlay');
+    if (auth && auth.classList.contains('open')) return true;
+    const navDd = document.getElementById('navDropdownMenu');
+    if (navDd && navDd.classList.contains('open')) return true;
+    const staffDd = document.getElementById('v171StaffDropdownMenu');
+    if (staffDd && staffDd.classList.contains('open')) return true;
+    const splash = document.getElementById('bootSplash');
+    if (splash && !splash.classList.contains('hidden')) return true;
+    return false;
+  }
+
+  function getActiveScrollTop() {
+    if (window.innerWidth >= 900 && uiState.tab === 'pos') {
+      const leftScroll = document.getElementById('v17PosLeftScroll');
+      return leftScroll ? leftScroll.scrollTop : 0;
+    }
+    return getUnifiedScrollY();
+  }
+
+  document.addEventListener('touchstart', (ev) => {
+    if (!ev.touches || ev.touches.length !== 1) return;
+    if (!canUseSearchOnCurrentTab() || hasBlockingOverlayOpen()) {
+      tracking = false;
+      return;
+    }
+    if (ev.target && ev.target.closest('input, textarea, select, .pill-strip, .v17-pos-sidebar')) {
+      tracking = false;
+      return;
+    }
+    startY = ev.touches[0].clientY;
+    startX = ev.touches[0].clientX;
+    startedAtTop = getActiveScrollTop() <= 2;
+    tracking = true;
+  }, { passive: true });
+
+  document.addEventListener('touchmove', (ev) => {
+    if (!tracking || !ev.touches || ev.touches.length !== 1) return;
+    const dy = ev.touches[0].clientY - startY;
+    const dx = ev.touches[0].clientX - startX;
+
+    // Pull down at top -> reveal unified capsule search bar
+    if (startedAtTop && dy > 36 && Math.abs(dy) > Math.abs(dx) * 1.25) {
+      tracking = false;
+      uiState.pullDownSearchActive = true;
+      updateHeaderScrollState();
+      const hdr = document.getElementById('topHeader');
+      const hInp = document.getElementById('headerSearchInput');
+      if (hdr) hdr.classList.add('search-active');
+      if (hInp) {
+        setTimeout(() => {
+          try { hInp.focus({ preventScroll: true }); } catch (e) { hInp.focus(); }
+          onHeaderSearchFocus();
+        }, 40);
+      }
+      return;
+    }
+
+    // Drag upward when pull-down search was opened empty -> close cleanly
+    if (uiState.pullDownSearchActive && dy < -32 && Math.abs(dy) > Math.abs(dx) * 1.25) {
+      const hInp = document.getElementById('headerSearchInput');
+      if (!hInp || !hInp.value.trim()) {
+        tracking = false;
+        dismissUnifiedSearchBackdrop();
+      }
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchend', () => {
+    tracking = false;
+  }, { passive: true });
+})();
 
 // Keep Place Order button permanently pinned below & synced in both idle (0 items) and active states
 const _v173OrigRenderSidebar = renderV17SplitSidebar;
@@ -19653,10 +20981,10 @@ renderV17SplitSidebar = function() {
     const m = uiState.checkoutMethod || 'Cash';
     const isDigital = (m === 'GCash' || m === 'Maya' || m === 'QR Ph' || m === 'Bank Transfer');
     const btns = [
-      { key: 'Cash', lbl: '💵 Cash', active: m === 'Cash' },
-      { key: 'Digital', lbl: '📱 QR', active: isDigital },
-      { key: 'Credit', lbl: '📒 Utang', active: m === 'Credit' },
-      { key: 'SplitCredit', lbl: '⚖️ Split', active: m === 'SplitCredit' }
+      { key: 'Cash', lbl: '<svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span>Cash</span>', active: m === 'Cash' },
+      { key: 'Digital', lbl: '<svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-2"/><path d="M14 20h3"/><path d="M20 20h.01"/></svg><span>QR</span>', active: isDigital },
+      { key: 'Credit', lbl: '<svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h5"/></svg><span>Utang</span>', active: m === 'Credit' },
+      { key: 'SplitCredit', lbl: '<svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="12" y1="4" x2="12" y2="20"/><path d="M7 10h2"/><path d="M15 14h2"/></svg><span>Split</span>', active: m === 'SplitCredit' }
     ];
     methodGrid.innerHTML = btns.map(b =>
       `<button type="button" class="v17-sb-method-btn ${b.active ? 'active' : ''}" onclick="selectSidebarPayMode('${b.key}')">${b.lbl}</button>`
@@ -19678,6 +21006,7 @@ renderV17SplitSidebar = function() {
 
 const _v173OrigApplyTab = applyTabSwitch;
 applyTabSwitch = function(tabName) {
+  uiState.pullDownSearchActive = false;
   _v173OrigApplyTab(tabName);
   syncV17SplitViewportLock();
 };
@@ -19713,8 +21042,597 @@ document.addEventListener('DOMContentLoaded', () => {
   if (leftScroll && stayRow) {
     leftScroll.addEventListener('scroll', () => {
       stayRow.classList.toggle('is-scrolled', leftScroll.scrollTop > 6);
+      updateHeaderScrollState();
     }, { passive: true });
   }
+});
+
+
+/* ============================================================================
+   v17.1 — SEARCHABLE STAFF FILTER IN HISTORY + ORDER DISH SWAP & CHANGE LOG
+   ============================================================================ */
+uiState.heOrderOrigItems = [];
+uiState.heOrderDraftItems = [];
+
+function getCleanHistoryStaffList() {
+  // Build customer name blacklist so Suki names never pollute the Staff filter
+  const customerBlacklist = new Set(['walk-in customer', 'walk-in', 'unassigned']);
+  (appState.customers || []).forEach(c => {
+    if (c.name) customerBlacklist.add(String(c.name).trim().toLowerCase());
+  });
+
+  const staffMap = new Map();
+  const addCandidate = (raw) => {
+    const clean = String(raw || '').trim();
+    if (!clean) return;
+    const low = clean.toLowerCase();
+    if (customerBlacklist.has(low)) return;
+    if (!staffMap.has(low)) staffMap.set(low, clean);
+  };
+
+  (appState.settings.staffList || []).forEach(s => addCandidate(s.name));
+  (appState.orders || []).forEach(o => addCandidate(o.operator));
+  (appState.payments || []).forEach(p => addCandidate(p.operator));
+  (appState.expenses || []).forEach(e => addCandidate(e.operator));
+  (appState.auditLogs || []).forEach(l => addCandidate(l.verifiedBy));
+
+  return Array.from(staffMap.values());
+}
+
+function syncV171StaffFilterButton() {
+  const btn = document.getElementById('v171StaffFilterBtn');
+  const lbl = document.getElementById('v171StaffFilterLabel');
+  const rst = document.getElementById('v171StaffFilterReset');
+  const sf = uiState.historyStaffFilter || 'ALL';
+  if (!btn || !lbl) return;
+
+  if (sf === 'ALL') {
+    lbl.innerHTML = '<svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>All Staff</span>';
+    btn.classList.remove('filtered');
+    if (rst) rst.style.display = 'none';
+  } else if (sf === '__UNASSIGNED__') {
+    lbl.innerHTML = '<svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Unassigned</span>';
+    btn.classList.add('filtered');
+    if (rst) rst.style.display = 'inline-flex';
+  } else {
+    lbl.innerHTML = '<svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>' + escHtml(sf) + '</span>';
+    btn.classList.add('filtered');
+    if (rst) rst.style.display = 'inline-flex';
+  }
+}
+
+function toggleV171StaffDropdown(ev) {
+  if (ev) ev.stopPropagation();
+  playSound('tap');
+  const dd = document.getElementById('v171StaffDropdownMenu');
+  const btn = document.getElementById('v171StaffFilterBtn');
+  if (!dd) return;
+  const opening = !dd.classList.contains('open');
+  if (opening) {
+    const inp = document.getElementById('v171StaffSearchInp');
+    if (inp) inp.value = '';
+    renderV171StaffDropdownList();
+    dd.classList.add('open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    setTimeout(() => { if (inp) inp.focus(); }, 40);
+  } else {
+    dd.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+}
+
+function closeV171StaffDropdown() {
+  const dd = document.getElementById('v171StaffDropdownMenu');
+  const btn = document.getElementById('v171StaffFilterBtn');
+  if (dd) dd.classList.remove('open');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function renderV171StaffDropdownList() {
+  const listEl = document.getElementById('v171StaffDropdownList');
+  if (!listEl) return;
+  const q = ((document.getElementById('v171StaffSearchInp') || {}).value || '').trim().toLowerCase();
+  const sf = uiState.historyStaffFilter || 'ALL';
+  const staffNames = getCleanHistoryStaffList();
+
+  const items = [];
+  if (!q || 'all staff'.includes(q)) {
+    items.push({ key: 'ALL', html: '<svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>All Staff</span>' });
+  }
+  if (!q || 'unassigned'.includes(q)) {
+    items.push({ key: '__UNASSIGNED__', html: '<svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Unassigned</span>' });
+  }
+  staffNames.forEach(nm => {
+    if (!q || nm.toLowerCase().includes(q)) {
+      items.push({ key: nm, html: '<svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>' + escHtml(nm) + '</span>' });
+    }
+  });
+
+  if (!items.length) {
+    listEl.innerHTML = `<div style="padding:10px;text-align:center;font-size:12px;color:var(--text-muted);">No matching staff</div>`;
+    return;
+  }
+
+  listEl.innerHTML = items.map(it => {
+    const active = sf.toLowerCase() === it.key.toLowerCase();
+    return `<button type="button" class="v171-staff-dd-opt ${active ? 'active' : ''}" onclick="pickV171StaffFilter('${escHtml(it.key)}')">
+      <span style="display:inline-flex;align-items:center;gap:7px;min-width:0;">${it.html}</span>
+      ${active ? '<span>✓</span>' : ''}
+    </button>`;
+  }).join('');
+}
+
+function pickV171StaffFilter(staffKey) {
+  closeV171StaffDropdown();
+  setHistoryStaffFilter(staffKey);
+  syncV171StaffFilterButton();
+}
+
+document.addEventListener('click', (ev) => {
+  if (!ev.target.closest('#v171StaffFilterWrap')) {
+    closeV171StaffDropdown();
+  }
+});
+
+// Override renderHistory to use the compact Searchable Staff Filter + show Edited badge on swapped orders
+const _v171OrigRenderHistory = renderHistory;
+renderHistory = function() {
+  syncV171StaffFilterButton();
+  _v171OrigRenderHistory();
+
+  // Enhance order cards with subtle "Edited" badge if order had an Item Swap / Edit audit log
+  if (uiState.historyFilter === 'orders') {
+    const editedMap = {};
+    (appState.auditLogs || []).forEach(l => {
+      if (l.refId && (l.badge === 'ITEM SWAP' || l.badge === 'RECORD EDIT')) {
+        editedMap[l.refId] = l.details || l.title || 'Edited';
+      }
+    });
+    const listEl = document.getElementById('historyList');
+    if (listEl && Object.keys(editedMap).length > 0) {
+      listEl.querySelectorAll('.list-item').forEach(card => {
+        const onclickStr = card.getAttribute('onclick') || '';
+        const m = onclickStr.match(/openOrderReceiptModal\('([^']+)'\)/);
+        if (m && editedMap[m[1]]) {
+          const titleRow = card.querySelector('.list-item-title');
+          if (titleRow && !titleRow.querySelector('.v171-edited-pill')) {
+            const pill = document.createElement('span');
+            pill.className = 'v171-edited-pill';
+            pill.title = editedMap[m[1]];
+            pill.textContent = '✎ Edited';
+            titleRow.appendChild(pill);
+          }
+        }
+      });
+    }
+  }
+};
+
+// --- Order Item Swap & Qty Editor inside #historyEditModal ---
+function resolveOrderLinesForEdit(orderObj) {
+  const prodMap = {};
+  (appState.products || []).forEach(p => { prodMap[p.id] = p; });
+  const dets = (appState.orderDetails || []).filter(d => d.orderId === orderObj.id);
+
+  if (!dets.length) {
+    const fallbackProd = (appState.products || [])[0];
+    return [{
+      detailId: makeId('DET', 5),
+      productId: fallbackProd ? fallbackProd.id : 'CUSTOM',
+      name: fallbackProd ? fallbackProd.name : 'Order Item',
+      qty: 1,
+      unitPrice: Number(orderObj.total || (fallbackProd ? fallbackProd.price : 0))
+    }];
+  }
+
+  return dets.map(d => {
+    const raw = String(d.productId || '').trim();
+    const qty = Math.max(1, Number(d.qty || 1));
+    const lineTot = Number(d.lineTotal || 0);
+    const prod = prodMap[raw];
+    if (prod) {
+      const unitP = lineTot > 0 ? Math.round(((lineTot / qty) + Number.EPSILON) * 100) / 100 : Number(prod.price || 0);
+      return {
+        detailId: d.id || makeId('DET', 5),
+        productId: prod.id,
+        name: prod.name,
+        qty: qty,
+        unitPrice: unitP
+      };
+    }
+    const cleanName = /^(PAST|UTANG):/i.test(raw) ? raw.replace(/^(PAST|UTANG):\s*/i, '') : raw;
+    const unitP = lineTot > 0 ? Math.round(((lineTot / qty) + Number.EPSILON) * 100) / 100 : 0;
+    return {
+      detailId: d.id || makeId('DET', 5),
+      productId: raw,
+      name: cleanName || 'Item',
+      qty: qty,
+      unitPrice: unitP
+    };
+  });
+}
+
+function renderHistoryEditOrderItems() {
+  const listEl = document.getElementById('heOrderItemsList');
+  const totValEl = document.getElementById('heOrderNewTotalVal');
+  const totLblEl = document.getElementById('heOrderTotalDiffLabel');
+  if (!listEl) return;
+
+  const prods = appState.products || [];
+  const items = uiState.heOrderDraftItems || [];
+
+  listEl.innerHTML = items.map((it, idx) => {
+    const inCatalog = prods.some(p => p.id === it.productId);
+    const opts = [];
+    if (!inCatalog) {
+      opts.push(`<option value="${escHtml(it.productId)}" selected>${escHtml(it.name)} (${fmtPeso(it.unitPrice)})</option>`);
+    }
+    prods.forEach(p => {
+      const sel = (p.id === it.productId) ? 'selected' : '';
+      opts.push(`<option value="${escHtml(p.id)}" ${sel}>${escHtml(p.name)} • ${fmtPeso(p.price)} (${Number(p.stock || 0)} left)</option>`);
+    });
+
+    const lineSub = Math.round((it.qty * it.unitPrice + Number.EPSILON) * 100) / 100;
+    return `<div class="v171-he-item-row">
+      <div class="v171-he-item-top">
+        <select class="v171-he-dish-select" onchange="onHistoryEditSelectDish(${idx}, this.value)" aria-label="Select dish">
+          ${opts.join('')}
+        </select>
+        ${items.length > 1 ? `<button type="button" class="mini-icon-btn del" onclick="removeHistoryEditItemRow(${idx})" title="Remove dish" aria-label="Remove dish">×</button>` : ''}
+      </div>
+      <div class="v171-he-item-bot">
+        <div style="display:inline-flex;align-items:center;gap:6px;">
+          <button type="button" class="mini-icon-btn" onclick="changeHistoryEditItemQty(${idx}, -1)" aria-label="Decrease qty">−</button>
+          <strong style="min-width:20px;text-align:center;font-size:13px;">${it.qty}</strong>
+          <button type="button" class="mini-icon-btn" onclick="changeHistoryEditItemQty(${idx}, 1)" aria-label="Increase qty">+</button>
+          <span style="color:var(--text-muted);">× ${fmtPeso(it.unitPrice)}</span>
+        </div>
+        <strong style="color:var(--accent-light);font-size:13px;font-variant-numeric:tabular-nums;">${fmtPeso(lineSub)}</strong>
+      </div>
+    </div>`;
+  }).join('');
+
+  const origTotal = Math.round(((uiState.heOrderOrigItems || []).reduce((s, x) => s + x.qty * x.unitPrice, 0) + Number.EPSILON) * 100) / 100;
+  const newTotal = Math.round((items.reduce((s, x) => s + x.qty * x.unitPrice, 0) + Number.EPSILON) * 100) / 100;
+
+  if (totValEl) totValEl.textContent = fmtPeso(newTotal);
+  if (totLblEl) {
+    if (Math.abs(newTotal - origTotal) > 0.005) {
+      totLblEl.innerHTML = `Updated Total <span style="color:var(--text-muted);font-weight:700;">(Was ${fmtPeso(origTotal)})</span>`;
+    } else {
+      totLblEl.textContent = 'Order Total';
+    }
+  }
+}
+
+function onHistoryEditSelectDish(idx, newProdId) {
+  playSound('tap');
+  const items = uiState.heOrderDraftItems || [];
+  if (!items[idx]) return;
+  const prod = (appState.products || []).find(p => p.id === newProdId);
+  if (prod) {
+    items[idx].productId = prod.id;
+    items[idx].name = prod.name;
+    items[idx].unitPrice = Number(prod.price || 0);
+  }
+  renderHistoryEditOrderItems();
+}
+
+function changeHistoryEditItemQty(idx, delta) {
+  playSound('tap');
+  const items = uiState.heOrderDraftItems || [];
+  if (!items[idx]) return;
+  const nextQty = items[idx].qty + delta;
+  if (nextQty <= 0) {
+    if (items.length > 1) items.splice(idx, 1);
+  } else {
+    items[idx].qty = nextQty;
+  }
+  renderHistoryEditOrderItems();
+}
+
+function addHistoryEditItemRow() {
+  playSound('tap');
+  const firstProd = (appState.products || [])[0];
+  if (!firstProd) { showToast('No menu items available'); return; }
+  uiState.heOrderDraftItems.push({
+    detailId: makeId('DET', 5),
+    productId: firstProd.id,
+    name: firstProd.name,
+    qty: 1,
+    unitPrice: Number(firstProd.price || 0)
+  });
+  renderHistoryEditOrderItems();
+}
+
+function removeHistoryEditItemRow(idx) {
+  playSound('tap');
+  if ((uiState.heOrderDraftItems || []).length <= 1) return;
+  uiState.heOrderDraftItems.splice(idx, 1);
+  renderHistoryEditOrderItems();
+}
+
+const _v171OrigOpenHistoryEdit = openHistoryEditModal;
+openHistoryEditModal = function(recType, recId) {
+  _v171OrigOpenHistoryEdit(recType, recId);
+  const itemsBox = document.getElementById('heOrderItemsSection');
+  if (!itemsBox) return;
+
+  if (recType === 'order') {
+    const o = appState.orders.find(x => x.id === recId);
+    if (!o) return;
+    const isVoid = String(o.status || '').toLowerCase() === 'voided';
+    const resolved = resolveOrderLinesForEdit(o);
+    uiState.heOrderOrigItems = resolved.map(x => Object.assign({}, x));
+    uiState.heOrderDraftItems = resolved.map(x => Object.assign({}, x));
+    itemsBox.style.display = isVoid ? 'none' : 'block';
+    if (!isVoid) renderHistoryEditOrderItems();
+  } else {
+    uiState.heOrderOrigItems = [];
+    uiState.heOrderDraftItems = [];
+    itemsBox.style.display = 'none';
+  }
+};
+
+saveHistoryRecordEdit = async function() {
+  const recType = document.getElementById('heRecordType').value;
+  const recId = document.getElementById('heRecordId').value;
+  const newOp = document.getElementById('heOperatorInput').value.trim() || activeOperatorName();
+  const newMethod = document.getElementById('heMethodSelect').value;
+  const newNote = document.getElementById('heNoteInput').value.trim();
+  const editor = activeOperatorName();
+
+  if (recType === 'order') {
+    const o = appState.orders.find(x => x.id === recId);
+    if (!o) return;
+    const isVoid = String(o.status || '').toLowerCase() === 'voided';
+    const prevOp = o.operator || 'Unassigned';
+    const prevMethod = o.method || 'Cash';
+    const prevTotal = Number(o.total || 0);
+
+    const origItems = uiState.heOrderOrigItems || [];
+    const draftItems = isVoid ? origItems : (uiState.heOrderDraftItems || []);
+
+    const origSummary = origItems.map(x => `${x.qty}× ${x.name}`).join(', ');
+    const newSummary = draftItems.map(x => `${x.qty}× ${x.name}`).join(', ');
+    const itemsChanged = !isVoid && (
+      origItems.length !== draftItems.length ||
+      origItems.some((it, i) => !draftItems[i] || it.productId !== draftItems[i].productId || it.name !== draftItems[i].name || it.qty !== draftItems[i].qty)
+    );
+
+    const newTotal = isVoid
+      ? 0
+      : Math.round((draftItems.reduce((s, x) => s + x.qty * x.unitPrice, 0) + Number.EPSILON) * 100) / 100;
+
+    // Compute exact kitchen stock deltas (+restore old items, -deduct new items)
+    const stockDeltas = {};
+    if (!isVoid && itemsChanged) {
+      origItems.forEach(it => {
+        if ((appState.products || []).some(p => p.id === it.productId)) {
+          stockDeltas[it.productId] = (stockDeltas[it.productId] || 0) + Number(it.qty || 0);
+        }
+      });
+      draftItems.forEach(it => {
+        if ((appState.products || []).some(p => p.id === it.productId)) {
+          stockDeltas[it.productId] = (stockDeltas[it.productId] || 0) - Number(it.qty || 0);
+        }
+      });
+      Object.keys(stockDeltas).forEach(pid => {
+        const prod = (appState.products || []).find(p => p.id === pid);
+        if (prod && stockDeltas[pid] !== 0) {
+          prod.stock = Math.max(0, Math.round(Number(prod.stock || 0) + stockDeltas[pid]));
+        }
+      });
+
+      // Replace orderDetails rows for this order
+      appState.orderDetails = (appState.orderDetails || []).filter(d => d.orderId !== o.id);
+      draftItems.forEach(it => {
+        appState.orderDetails.push({
+          id: it.detailId || makeId('DET', 5),
+          orderId: o.id,
+          productId: it.productId,
+          qty: it.qty,
+          lineTotal: Math.round((it.qty * it.unitPrice + Number.EPSILON) * 100) / 100
+        });
+      });
+    }
+
+    o.operator = newOp;
+    o.method = newMethod;
+    if (!isVoid) {
+      o.total = newTotal;
+      o.status = newMethod === 'Credit' ? 'Unpaid' : 'Paid';
+    }
+    o.paymentRef = newNote;
+    recomputeCustomerBalancesLocally();
+
+    // Build clear Before -> After Audit Log entry
+    const detailParts = [];
+    if (itemsChanged) {
+      detailParts.push(`Items: ${origSummary} → ${newSummary}`);
+      detailParts.push(`Total: ${fmtPeso(prevTotal)} → ${fmtPeso(newTotal)}`);
+    }
+    if (prevOp !== newOp) detailParts.push(`Staff: ${prevOp} → ${newOp}`);
+    if (prevMethod !== newMethod) detailParts.push(`Method: ${prevMethod} → ${newMethod}`);
+    if (newNote) detailParts.push(`Ref: ${newNote}`);
+
+    const audit = {
+      id: makeId('LOG', 5),
+      timestamp: nowStamp(),
+      category: 'edit',
+      badge: itemsChanged ? 'ITEM SWAP' : 'RECORD EDIT',
+      title: itemsChanged
+        ? `Order ${o.id} changed: ${origSummary} → ${newSummary}`
+        : `Order ${o.id} updated by ${editor}`,
+      details: `${detailParts.join(' • ')} • Edited by ${editor}`,
+      reason: itemsChanged ? 'POS Item Swap / Correction' : 'History Inline Edit',
+      verifiedBy: editor,
+      refId: o.id,
+      customerId: o.customerId || ''
+    };
+    appState.auditLogs.push(audit);
+
+    const itemsPayload = draftItems.map(it => ({
+      detailId: it.detailId || makeId('DET', 5),
+      orderId: o.id,
+      productId: it.productId,
+      qty: it.qty,
+      lineTotal: Math.round((it.qty * it.unitPrice + Number.EPSILON) * 100) / 100
+    }));
+
+    enqueueAndSync('updateOrderRecord', [{
+      order: Object.assign({}, o),
+      items: itemsPayload,
+      itemsChanged: itemsChanged,
+      stockDeltas: stockDeltas,
+      audit: audit
+    }]);
+
+  } else if (recType === 'payment') {
+    const p = appState.payments.find(x => x.id === recId);
+    if (!p) return;
+    const prevOp = p.operator || 'Unassigned';
+    p.operator = newOp;
+    p.method = newMethod;
+    p.note = newNote;
+    const audit = {
+      id: makeId('LOG', 5),
+      timestamp: nowStamp(),
+      category: 'edit',
+      badge: 'PAYMENT EDIT',
+      title: `Payment ${p.id} updated by ${editor}`,
+      details: `Staff on duty: ${prevOp} → ${newOp} • Method: ${newMethod}${newNote ? ' • Note: ' + newNote : ''}`,
+      reason: 'History Inline Edit',
+      verifiedBy: editor,
+      refId: p.id,
+      customerId: p.customerId || ''
+    };
+    appState.auditLogs.push(audit);
+    enqueueAndSync('updatePaymentRecord', [{
+      payment: Object.assign({}, p),
+      audit: audit
+    }]);
+
+  } else if (recType === 'expense') {
+    const e = appState.expenses.find(x => x.id === recId);
+    if (!e) return;
+    const prevOp = e.operator || 'Unassigned';
+    e.operator = newOp;
+    if (newNote) e.description = newNote;
+    const audit = {
+      id: makeId('LOG', 5),
+      timestamp: nowStamp(),
+      category: 'edit',
+      badge: 'EXPENSE EDIT',
+      title: `Expense ${e.id} updated by ${editor}`,
+      details: `Staff on duty: ${prevOp} → ${newOp} • Desc: ${e.description}`,
+      reason: 'History Inline Edit',
+      verifiedBy: editor,
+      refId: e.id,
+      customerId: ''
+    };
+    appState.auditLogs.push(audit);
+    enqueueAndSync('updateExpenseRecord', [{
+      expense: Object.assign({}, e),
+      audit: audit
+    }]);
+  }
+
+  await persistLocalState();
+  closeModal('historyEditModal');
+  renderAllViews();
+  playSound('success');
+  showToast('Changes saved, logged & synced!');
+};
+
+
+/* ============================================================================
+   v17.5 — CLICK-TO-ENLARGE FULL-SCREEN CUSTOMER LIGHTBOX
+   ============================================================================ */
+let _skLightboxContext = { canvasId: 'billingCanvas', title: 'Utang Statement', shareFn: null };
+
+function openImageLightbox(imgSrc, title, canvasId, shareFn) {
+  if (!imgSrc) return;
+  playSound('tap');
+  _skLightboxContext = {
+    canvasId: canvasId || 'billingCanvas',
+    title: title || 'Utang Statement',
+    shareFn: typeof shareFn === 'function' ? shareFn : null
+  };
+  const modal = document.getElementById('skImageLightboxModal');
+  const stage = document.getElementById('skLightboxStage');
+  const img = document.getElementById('skLightboxImg');
+  const titleEl = document.getElementById('skLightboxTitle');
+  const zoomBtn = document.getElementById('btnLightboxZoom');
+  if (!modal || !img) return;
+
+  img.src = imgSrc;
+  if (titleEl) titleEl.textContent = _skLightboxContext.title;
+  if (stage) {
+    stage.classList.remove('is-zoomed');
+    stage.scrollTop = 0;
+    stage.scrollLeft = 0;
+  }
+  if (zoomBtn) zoomBtn.textContent = '🔍 1.45× Zoom';
+  modal.classList.add('open');
+}
+
+function openStatementLightbox() {
+  const imgEl = document.getElementById('billingPreviewImg');
+  const cust = appState.customers.find(c => c.id === uiState.billingCustomerId);
+  const title = cust ? `${cust.name} • Utang Statement` : 'Utang Statement';
+  openImageLightbox(imgEl ? imgEl.src : '', title, 'billingCanvas', shareBillingImage);
+}
+
+function closeImageLightbox() {
+  const modal = document.getElementById('skImageLightboxModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function toggleImageLightboxZoom() {
+  playSound('tap');
+  const stage = document.getElementById('skLightboxStage');
+  const zoomBtn = document.getElementById('btnLightboxZoom');
+  if (!stage) return;
+  const zoomed = stage.classList.toggle('is-zoomed');
+  if (zoomBtn) zoomBtn.textContent = zoomed ? '🔍 Fit Screen' : '🔍 1.45× Zoom';
+}
+
+function shareFromImageLightbox() {
+  if (_skLightboxContext.shareFn) {
+    _skLightboxContext.shareFn();
+  }
+}
+
+function printFromImageLightbox() {
+  if (_skLightboxContext.canvasId && typeof v15PrintCanvas === 'function') {
+    v15PrintCanvas(_skLightboxContext.canvasId, _skLightboxContext.title);
+  }
+}
+
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape') {
+    const lb = document.getElementById('skImageLightboxModal');
+    if (lb && lb.classList.contains('open')) {
+      closeImageLightbox();
+    }
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const extraPreviews = [
+    ['paymentReceiptImg', 'Payment Receipt', 'paymentReceiptCanvas', () => typeof sharePaymentReceipt === 'function' && sharePaymentReceipt()],
+    ['orderReceiptImg', 'Order Receipt', 'orderReceiptCanvas', () => typeof shareOrderReceipt === 'function' && shareOrderReceipt()],
+    ['smPosterImg', "Today's Menu Poster", 'smPosterCanvas', () => typeof shareMenuPosterImage === 'function' && shareMenuPosterImage('poster')],
+    ['smQrSignImg', 'Counter QR Sign', 'smQrSignCanvas', () => typeof shareMenuPosterImage === 'function' && shareMenuPosterImage('qr')]
+  ];
+  extraPreviews.forEach(([imgId, label, cId, fn]) => {
+    const el = document.getElementById(imgId);
+    if (el) {
+      el.title = 'Tap to view larger';
+      el.addEventListener('click', () => openImageLightbox(el.src, label, cId, fn));
+    }
+  });
 });
 
 </script>

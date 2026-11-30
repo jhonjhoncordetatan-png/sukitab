@@ -1,5 +1,5 @@
-/* SukiTab v17 Service Worker — Offline Shell & Instant v17 Cache Upgrade */
-const CACHE_NAME = 'sukitab-pos-v17-final';
+/* SukiTab v17.5 Service Worker — Offline Shell & Instant Cache Upgrade */
+const CACHE_NAME = 'sukitab-pos-v17.5-final';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -28,12 +28,10 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Always go straight to network for Google Apps Script API calls
   if (url.hostname.includes('script.google.com') || url.hostname.includes('googleusercontent.com')) {
     return;
   }
 
-  // Network-first for HTML navigation so v17 updates show immediately
   if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(req)
@@ -49,7 +47,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first with background refresh for static assets (icons, manifest, fonts)
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req).then((res) => {
