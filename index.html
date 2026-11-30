@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#D97706" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SukiTab v18.8 — Nichel Karenderya POS</title>
+  <title>SukiTab v18.9 — Nichel Karenderya POS</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -673,7 +673,7 @@
       display: flex;
       align-items: center;
     }
-    .search-box svg {
+    .search-box > svg {
       position: absolute;
       left: 12px;
       width: 16px;
@@ -4256,7 +4256,7 @@
       padding: 0 32px 0 34px !important;
       font-size: 13.5px !important;
     }
-    .header-search-slot .search-box svg {
+    .header-search-slot .search-box > svg {
       left: 10px !important;
     }
     .header-search-slot .search-clear-btn {
@@ -5647,7 +5647,7 @@
     body.ledger-bright-active .sk-dock-capsule .top-icon-btn {
       color: #0f172a !important;
     }
-    body.ledger-bright-active .sk-brand-capsule .search-box svg {
+    body.ledger-bright-active .sk-brand-capsule .search-box > svg {
       stroke: #475569 !important;
     }
     body.ledger-bright-active .sk-dock-capsule .top-switcher-btn {
@@ -8522,7 +8522,7 @@
     html[data-theme="warm-alabaster"] .sk-dock-capsule .top-icon-btn {
       color: #1F2933 !important;
     }
-    html[data-theme="warm-alabaster"] .sk-brand-capsule .search-box svg {
+    html[data-theme="warm-alabaster"] .sk-brand-capsule .search-box > svg {
       stroke: #52606D !important;
     }
 
@@ -9264,6 +9264,192 @@
       display: block;
     }
 
+  
+    /* =====================================================================
+       v18.9 — SEPARATED BIG QR DISPLAY, READABLE PAYMENT CHANNELS &
+       HISTORY DATE SORT (UP/DOWN ARROWS) + ZERO-CUTOFF MOBILE ROWS
+       ===================================================================== */
+    .v189-hist-date-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+    .v189-date-sort-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent-light);
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 130ms var(--ease-spring), background-color 150ms;
+    }
+    .v189-date-sort-btn:active {
+      transform: scale(0.94);
+    }
+    .v189-sort-arrows {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v189-sort-arrows svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .v189-date-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+    .v189-date-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms, color 140ms, border-color 140ms;
+    }
+    .v189-date-pill.active {
+      background: linear-gradient(135deg, #ffa43b, #ea580c);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    html[data-theme="warm-alabaster"] .v189-date-pill.active {
+      background: #D97706 !important;
+      color: #FFFFFF !important;
+      border-color: #D97706 !important;
+    }
+    html[data-theme="warm-alabaster"] .v189-date-sort-btn {
+      background: #FEF3C7 !important;
+      color: #B45309 !important;
+      border-color: #D97706 !important;
+    }
+    .v189-date-inp {
+      padding: 5px 9px;
+      border-radius: 10px;
+      border: 1.5px solid var(--accent-light);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    /* Mobile Zero-Cutoff 2-Line History Cards (< 768px) */
+    .v189-hist-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .v189-hist-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 120ms ease, border-color 140ms;
+    }
+    .v189-hist-card:active {
+      transform: scale(0.988);
+    }
+    .v189-hist-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .v189-hist-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+    .v189-hist-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      word-break: break-word;
+    }
+    .v189-hist-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .v189-hist-amt {
+      font-size: 16px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .v189-hist-bot {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+      line-height: 1.32;
+      word-break: break-word;
+    }
+
+    /* Mobile Ledger Fit (Zero Clipping on 360px-430px Phones) */
+    @media (max-width: 639px) {
+      .v15-ledger-grid-4 {
+        gap: 4px !important;
+      }
+      .v15-duotone-btn {
+        padding: 6px 2px !important;
+        font-size: 10.5px !important;
+        gap: 3px !important;
+      }
+      .v15-duotone-btn .dt-ico {
+        width: 13px !important;
+        height: 13px !important;
+      }
+      .v15-ledger-subfilters .v15-subpill {
+        padding: 4px 8px !important;
+        font-size: 11px !important;
+      }
+      #view-ledger .v182-excel-table th,
+      #view-ledger .v182-excel-table td {
+        padding: 5px 4px !important;
+        font-size: 11.5px !important;
+      }
+      #view-ledger .v182-excel-table td:first-child {
+        max-width: 108px !important;
+      }
+      #view-ledger .badge {
+        font-size: 9px !important;
+        padding: 1.5px 5px !important;
+      }
+    }
+
   </style>
 
 
@@ -9368,6 +9554,10 @@
           <span class="switcher-chev-dot" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
           </span>
+        </button>
+
+        <button id="btnTopDirectQr" type="button" class="top-icon-btn v16-crystal-circle" onclick="openDirectCounterQrDisplay()" aria-label="Show Customer QR Display" title="Show Customer QR">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-2"/><path d="M14 20h3"/><path d="M20 20h.01"/></svg>
         </button>
 
         <button id="btnTopSync" class="top-icon-btn v16-crystal-circle" onclick="manualSyncNow()" aria-label="Sync with Google Sheets" title="Sync">
@@ -9879,7 +10069,22 @@
           </div>
         </div>
       </div>
-      <div id="historySubPills" class="pill-strip" style="margin-bottom:8px;"></div>
+      <div id="historySubPills" class="pill-strip" style="margin-bottom:6px;"></div>
+      <div id="v189HistoryDateBar" class="v189-hist-date-bar" role="group" aria-label="History Date Sort and Filter">
+        <button type="button" id="btnHistoryDateSort" class="v189-date-sort-btn active" onclick="toggleHistoryDateSort()" title="Toggle Date Sort Order (Newest / Oldest)">
+          <span>DATE</span>
+          <span id="historyDateSortArrows" class="v189-sort-arrows" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </span>
+        </button>
+        <div id="historyDateFilterPills" class="v189-date-pills">
+          <button type="button" class="v189-date-pill active" data-df="all" onclick="setHistoryDateFilter('all')">All Dates</button>
+          <button type="button" class="v189-date-pill" data-df="today" onclick="setHistoryDateFilter('today')">Today</button>
+          <button type="button" class="v189-date-pill" data-df="payday" onclick="setHistoryDateFilter('payday')">Payday</button>
+          <button type="button" class="v189-date-pill" data-df="custom" onclick="setHistoryDateFilter('custom')">Pick Date</button>
+        </div>
+        <input id="historyCustomDateInp" type="date" class="v189-date-inp" style="display:none;" onchange="onHistoryCustomDateChange()" aria-label="Pick History Date" />
+      </div>
       <div id="historyList" class="list-stack"></div>
     </section>
 
@@ -11512,30 +11717,33 @@
     </div>
   </div>
 
-  <!-- ===================== v18.8 CUSTOMER SCAN-TO-PAY QR MODAL ===================== -->
-  <div id="scanQrCustomerModal" class="modal-backdrop" style="z-index:155;" role="dialog" aria-modal="true" aria-label="Scan QR to Pay">
-    <div class="modal-card" style="max-width:400px;text-align:center;">
+  <!-- ===================== v18.9 SEPARATED CUSTOMER SCAN-TO-PAY QR DISPLAY ===================== -->
+  <div id="scanQrCustomerModal" class="modal-backdrop" style="z-index:158;" role="dialog" aria-modal="true" aria-label="Customer Scan-to-Pay QR Display">
+    <div class="modal-card" style="max-width:430px;text-align:center;">
       <div class="modal-head" style="margin-bottom:8px;">
-        <div style="text-align:left;">
-          <span id="scanQrWalletBadge" class="badge badge-info" style="margin-bottom:3px;">GCASH QR</span>
-          <h3 id="scanQrStoreTitle" class="modal-title">Scan QR to Pay</h3>
+        <div style="text-align:left;min-width:0;">
+          <span id="scanQrWalletBadge" class="badge badge-info" style="margin-bottom:3px;">CUSTOMER PAYMENT DISPLAY</span>
+          <h3 id="scanQrStoreTitle" class="modal-title">Nichel Karenderya</h3>
         </div>
         <button type="button" class="icon-close" onclick="closeModal('scanQrCustomerModal')" aria-label="Close">×</button>
       </div>
 
-      <div id="scanQrAmountBanner" style="display:none;padding:8px 12px;border-radius:12px;background:var(--accent-soft);border:1px solid rgba(249,115,22,0.35);margin-bottom:8px;">
-        <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--text-muted);">Amount to Pay</div>
-        <div id="scanQrAmountVal" style="font-size:22px;font-weight:900;color:var(--accent-light);font-variant-numeric:tabular-nums;">₱0.00</div>
+      <!-- Channel / Wallet Switcher Pills -->
+      <div id="scanQrWalletPills" class="pill-strip" style="justify-content:center;margin-bottom:8px;"></div>
+
+      <div id="scanQrAmountBanner" style="display:none;padding:9px 12px;border-radius:14px;background:var(--accent-soft);border:1.5px solid rgba(249,115,22,0.42);margin-bottom:10px;">
+        <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.04em;">Amount to Pay</div>
+        <div id="scanQrAmountVal" style="font-size:26px;font-weight:900;color:var(--accent-light);font-variant-numeric:tabular-nums;line-height:1.15;">₱0.00</div>
       </div>
 
-      <div class="v188-scan-qr-box">
+      <div id="scanQrFrameBox" class="v188-scan-qr-box">
         <img id="scanQrCustomerImg" alt="Scan QR Code to Pay" />
       </div>
 
       <div id="scanQrAccountBox" class="v187-pay-num-row" style="margin-bottom:12px;text-align:left;">
         <div style="min-width:0;">
-          <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--text-muted);">Account / Mobile Number</div>
-          <div id="scanQrAccountNum" class="v187-pay-num-val">09956000359</div>
+          <div id="scanQrAccountLbl" style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--text-muted);">Send Payment To</div>
+          <div id="scanQrAccountNum" class="v187-pay-num-val" style="font-size:21px;">09956000359</div>
         </div>
         <button type="button" id="btnScanQrCopyNum" class="v187-copy-num-btn" onclick="copyScanQrModalNumber()">Copy #</button>
       </div>
@@ -11545,7 +11753,7 @@
           <svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
           <span>Share QR</span>
         </button>
-        <button type="button" class="btn btn-primary" onclick="closeModal('scanQrCustomerModal')">✓ Done</button>
+        <button type="button" class="btn btn-primary" style="font-weight:900;" onclick="confirmScanQrPaymentReceived()">✓ Payment Received</button>
       </div>
     </div>
   </div>
@@ -26755,6 +26963,678 @@ applyCroppedQrPhoto = function() {
   }
   if (document.getElementById('payUtangModal') && document.getElementById('payUtangModal').classList.contains('open')) {
     renderPayUtangQrPreview();
+  }
+};
+
+
+/* ============================================================================
+   v18.9 — SEPARATED BIG QR DISPLAY, READABLE PAYMENT CHANNELS ON SLIPS &
+   HISTORY DATE SORT (UP/DOWN ARROWS) + ZERO-CUTOFF MOBILE ROWS
+   ============================================================================ */
+
+uiState.historyDateSort = uiState.historyDateSort || 'desc'; // 'desc' (Newest ↓) | 'asc' (Oldest ↑)
+uiState.historyDateFilter = uiState.historyDateFilter || 'all'; // 'all' | 'today' | 'payday' | 'custom'
+
+function openDirectCounterQrDisplay(preferredMethod, amountOverride) {
+  ensurePaymentAccountsNormalized();
+  const accs = getActivePaymentAccounts();
+  const method = preferredMethod || uiState.digitalSubMethod || (accs[0] ? accs[0].label : 'GCash');
+  const acc = resolveDigitalAccountForMethod(method, '');
+  let amt = 0;
+  if (typeof amountOverride === 'number' && amountOverride > 0) {
+    amt = amountOverride;
+  } else if (uiState.tab === 'pos' && Array.isArray(uiState.cart) && uiState.cart.length > 0) {
+    amt = Math.round((uiState.cart.reduce((s, c) => s + c.qty * c.price, 0) + Number.EPSILON) * 100) / 100;
+  }
+  openScanQrCustomerModal(method, acc ? acc.id : '', amt);
+}
+
+function renderScanQrWalletPills(activeAccId, amountToCollect) {
+  const strip = document.getElementById('scanQrWalletPills');
+  if (!strip) return;
+  const accs = getActivePaymentAccounts();
+  if (!accs.length) {
+    strip.innerHTML = '';
+    return;
+  }
+  strip.innerHTML = accs.map(a => {
+    const isAct = a.id === activeAccId;
+    return `<button type="button" class="pill ${isAct ? 'active' : ''}" onclick="openScanQrCustomerModal('${escHtml(a.label)}', '${escHtml(a.id)}', ${Number(amountToCollect || 0)})">${escHtml(a.label)}</button>`;
+  }).join('');
+}
+
+// Upgrade openScanQrCustomerModal so it supports both QR-present AND No-QR accounts cleanly with wallet switcher pills
+openScanQrCustomerModal = function(methodLabel, preferredAccountId, amountToCollect) {
+  const acc = resolveDigitalAccountForMethod(methodLabel, preferredAccountId);
+  const accId = acc ? acc.id : '';
+  const label = (acc && acc.label) ? acc.label : (methodLabel || 'GCash');
+  const number = (acc && acc.details) ? String(acc.details).trim() : '';
+  const holder = (acc && acc.accountName && appState.settings.hideAccountNames === false) ? String(acc.accountName).trim() : '';
+  const qrSrc = accId ? getAccountQrDataUrl(accId) : getPrimaryQrDataUrl();
+
+  playSound('tap');
+  const amt = (typeof amountToCollect === 'number' && amountToCollect > 0) ? amountToCollect : 0;
+  _scanQrModalState = { qrSrc: qrSrc, label: label, number: number, amount: amt, accountId: accId };
+
+  document.getElementById('scanQrWalletBadge').textContent = `${label.toUpperCase()} • CUSTOMER PAYMENT DISPLAY`;
+  document.getElementById('scanQrStoreTitle').textContent = appState.settings.canteenName || 'Nichel Karenderya';
+
+  renderScanQrWalletPills(accId, amt);
+
+  const amtBanner = document.getElementById('scanQrAmountBanner');
+  const amtVal = document.getElementById('scanQrAmountVal');
+  if (amt > 0) {
+    amtBanner.style.display = 'block';
+    amtVal.textContent = fmtPeso(amt);
+  } else {
+    amtBanner.style.display = 'none';
+  }
+
+  const frameBox = document.getElementById('scanQrFrameBox');
+  const imgEl = document.getElementById('scanQrCustomerImg');
+  if (qrSrc) {
+    frameBox.style.display = 'flex';
+    imgEl.src = qrSrc;
+  } else {
+    // Hide empty QR placeholder when no QR image is uploaded yet!
+    frameBox.style.display = 'none';
+    imgEl.removeAttribute('src');
+  }
+
+  const accBox = document.getElementById('scanQrAccountBox');
+  const lblEl = document.getElementById('scanQrAccountLbl');
+  const numEl = document.getElementById('scanQrAccountNum');
+  if (number) {
+    accBox.style.display = 'flex';
+    if (lblEl) lblEl.textContent = `Send ${label} Payment To${holder ? ' (' + holder + ')' : ''}`;
+    numEl.textContent = `${label}: ${number}`;
+  } else {
+    accBox.style.display = 'flex';
+    if (lblEl) lblEl.textContent = `${label} Account`;
+    numEl.textContent = 'Add number in Settings → QR Ph & E-Wallets';
+  }
+
+  openModal('scanQrCustomerModal');
+};
+
+function confirmScanQrPaymentReceived() {
+  playSound('success');
+  closeModal('scanQrCustomerModal');
+  showToast('Customer payment display closed — verify & complete sale');
+}
+
+// Add 1-tap "Show Separated Customer QR" action inside buildDigitalPaymentCardHtml
+const _v189OrigBuildDigitalCard = buildDigitalPaymentCardHtml;
+buildDigitalPaymentCardHtml = function(methodLabel, preferredAccountId, amountToCollect, refText) {
+  const baseHtml = _v189OrigBuildDigitalCard(methodLabel, preferredAccountId, amountToCollect, refText);
+  const acc = resolveDigitalAccountForMethod(methodLabel, preferredAccountId);
+  const accId = acc ? acc.id : '';
+  const label = (acc && acc.label) ? acc.label : (methodLabel || 'GCash');
+  const qrSrc = accId ? getAccountQrDataUrl(accId) : '';
+  const amtNum = (typeof amountToCollect === 'number' && amountToCollect > 0) ? Number(amountToCollect) : 0;
+
+  if (!qrSrc) return baseHtml;
+  const popBtn = `<button type="button" class="btn btn-primary btn-sm" style="width:100%;margin-top:2px;font-weight:900;" onclick="openScanQrCustomerModal('${escHtml(label)}', '${escHtml(accId)}', ${amtNum})">
+    <svg class="sk-ui-ico" style="width:15px;height:15px;" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-2"/><path d="M14 20h3"/><path d="M20 20h.01"/></svg>
+    <span>Show Big Customer QR Display</span>
+  </button>`;
+  return baseHtml.replace('</div>', '') + popBtn + '</div>';
+};
+
+// Upgrade Official Utang Balance Slip (createExecutiveBulkCardDataUrl) so GCash/Bank numbers are BIG & readable and empty QR box is hidden when no QR exists
+createExecutiveBulkCardDataUrl = function(cust, bucket, styleMode) {
+  const c = document.createElement('canvas');
+  c.width = 680;
+  c.height = 420;
+  const ctx = c.getContext('2d');
+  const isNavy = styleMode !== 'light';
+  const due = getCustomerUrgentDueDate(cust.id);
+  const store = String(appState.settings.canteenName || 'NICHEL KARENDERYA').toUpperCase();
+  const qrSrc = getPrimaryQrDataUrl();
+  const hasQr = !!qrSrc;
+
+  ctx.fillStyle = isNavy ? '#0f172a' : '#ffffff';
+  ctx.fillRect(0, 0, 680, 420);
+  ctx.strokeStyle = isNavy ? '#f97316' : '#cbd5e1';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(10, 10, 660, 400);
+
+  // Header strip
+  ctx.fillStyle = isNavy ? '#1e293b' : '#fff7ed';
+  ctx.fillRect(12, 12, 656, 84);
+  drawCanvasLogo(ctx, 56, 54, 25);
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = isNavy ? '#ffffff' : '#0f172a';
+  ctx.font = '900 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText(store, 96, 49);
+
+  ctx.fillStyle = '#f97316';
+  ctx.font = '800 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText('OFFICIAL UTANG BALANCE SLIP', 96, 74);
+
+  // Customer & Balance
+  const leftMaxW = hasQr ? 420 : 608;
+  ctx.fillStyle = isNavy ? '#e2e8f0' : '#334155';
+  ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText(`${cust.name} (${cust.id})`, 34, 136, leftMaxW);
+
+  ctx.fillStyle = isNavy ? '#ffad4d' : '#c2410c';
+  ctx.font = '900 50px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText(fmtPeso(cust.balance), 34, 196, leftMaxW);
+
+  ctx.fillStyle = isNavy ? '#fda4af' : '#b91c1c';
+  ctx.font = '800 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText(`Payday Due: ${due ? fmtFullDate(due) : 'Next Cutoff'} • ${bucket.label}`, 34, 232, leftMaxW);
+
+  // High-Contrast Enlarged Payment Channels Card (Full-width when No QR, Left-aligned when QR exists)
+  const activeAccs = getActivePaymentAccounts().filter(a => a.details);
+  const payBoxX = 34;
+  const payBoxY = 248;
+  const payBoxW = hasQr ? 424 : 612;
+  const payBoxH = 104;
+
+  roundRectPath(ctx, payBoxX, payBoxY, payBoxW, payBoxH, 14);
+  ctx.fillStyle = isNavy ? 'rgba(30, 41, 59, 0.95)' : '#fff7ed';
+  ctx.fill();
+  ctx.strokeStyle = isNavy ? 'rgba(255, 173, 77, 0.55)' : '#fdba74';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = isNavy ? '#ffad4d' : '#c2410c';
+  ctx.font = '900 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText('PAYMENT CHANNELS', payBoxX + 16, payBoxY + 24);
+
+  if (!activeAccs.length) {
+    const fallbackTxt = String(appState.settings.epayAccount || 'GCash: 09956000359').replace(/\s*-\s*/, ': ');
+    ctx.fillStyle = isNavy ? '#ffffff' : '#0f172a';
+    ctx.font = `900 ${hasQr ? 22 : 28}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+    ctx.fillText(fallbackTxt, payBoxX + 16, payBoxY + 66, payBoxW - 32);
+  } else {
+    const shown = activeAccs.slice(0, 2);
+    shown.forEach((a, idx) => {
+      ctx.fillStyle = isNavy ? '#ffffff' : '#0f172a';
+      const fSize = shown.length === 1 ? (hasQr ? 23 : 29) : (hasQr ? 19 : 23);
+      const yPos = shown.length === 1 ? (payBoxY + 68) : (payBoxY + 54 + idx * 32);
+      ctx.font = `900 ${fSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+      ctx.fillText(`${a.label}: ${a.details}`, payBoxX + 16, yPos, payBoxW - 32);
+    });
+  }
+
+  ctx.fillStyle = isNavy ? '#94a3b8' : '#64748b';
+  ctx.font = 'italic 600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText('Salamat po sa patuloy na suporta!', 34, 384);
+
+  // Only draw QR box on the right when a QR image actually exists!
+  if (hasQr) {
+    roundRectPath(ctx, 480, 122, 166, 166, 16);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.strokeStyle = '#f97316';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    const img = new Image();
+    img.src = qrSrc;
+    if (img.complete && img.naturalWidth > 0) {
+      ctx.drawImage(img, 490, 132, 146, 146);
+    }
+    ctx.textAlign = 'center';
+    ctx.fillStyle = isNavy ? '#ffad4d' : '#c2410c';
+    ctx.font = '900 13px sans-serif';
+    ctx.fillText('SCAN TO PAY', 563, 310);
+  }
+
+  return c.toDataURL('image/png');
+};
+
+// Also hide the empty "Upload QR in Settings" box on Utang Statement Canvas when no QR exists, and enlarge GCash/Bank numbers!
+const _v189OrigRenderBillingCanvas = renderBillingCanvas;
+renderBillingCanvas = function() {
+  const mode = uiState.billingMode;
+  const cust = appState.customers.find(c => c.id === uiState.billingCustomerId);
+  if (!cust) return;
+
+  const selectedQrAccId = document.getElementById('billQrAccountSelect').value;
+  const accs = (uiState.stmtDraftAccounts && uiState.stmtDraftAccounts.length)
+    ? uiState.stmtDraftAccounts.filter(a => uiState.stmtSelectedIds[a.id] || a.id === selectedQrAccId)
+    : getActivePaymentAccounts();
+  const qrAcc = accs.find(a => a.id === selectedQrAccId) || accs[0] || (appState.settings.paymentAccounts || [])[0];
+  const qrSrc = (qrAcc && getAccountQrDataUrl(qrAcc.id)) || getPrimaryQrDataUrl();
+
+  // If in QR Card mode and NO QR is uploaded yet, render compact high-contrast payment channel card without empty QR box
+  if (mode === 'casualqr' && !qrSrc) {
+    uiState.billingMode = 'compact';
+    _v189OrigRenderBillingCanvas();
+    uiState.billingMode = 'casualqr';
+    return;
+  }
+  _v189OrigRenderBillingCanvas();
+};
+
+// --- History Date Sort (Up/Down Arrows) & Date Filter Controls ---
+function toggleHistoryDateSort() {
+  playSound('tap');
+  uiState.historyDateSort = (uiState.historyDateSort === 'asc') ? 'desc' : 'asc';
+  syncHistoryDateControlsUI();
+  renderHistory();
+}
+
+function setHistoryDateFilter(df) {
+  playSound('tap');
+  uiState.historyDateFilter = df || 'all';
+  const inp = document.getElementById('historyCustomDateInp');
+  if (inp) {
+    inp.style.display = (df === 'custom') ? 'inline-block' : 'none';
+    if (df === 'custom' && !inp.value) inp.value = todayYMD();
+  }
+  syncHistoryDateControlsUI();
+  renderHistory();
+}
+
+function onHistoryCustomDateChange() {
+  uiState.historyDateFilter = 'custom';
+  syncHistoryDateControlsUI();
+  renderHistory();
+}
+
+function syncHistoryDateControlsUI() {
+  const sortDir = uiState.historyDateSort || 'desc';
+  const arrowSlot = document.getElementById('historyDateSortArrows');
+  const sortBtn = document.getElementById('btnHistoryDateSort');
+  if (arrowSlot) {
+    arrowSlot.innerHTML = sortDir === 'asc'
+      ? '<svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>'
+      : '<svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>';
+  }
+  if (sortBtn) {
+    sortBtn.title = sortDir === 'asc' ? 'Sorted: Oldest First (↑) — Tap for Newest First' : 'Sorted: Newest First (↓) — Tap for Oldest First';
+  }
+
+  const df = uiState.historyDateFilter || 'all';
+  document.querySelectorAll('#historyDateFilterPills .v189-date-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-df') === df);
+  });
+}
+
+function matchesHistoryDateFilter(ymdStr) {
+  const df = uiState.historyDateFilter || 'all';
+  if (df === 'all') return true;
+  const clean = String(ymdStr || '').slice(0, 10);
+  if (!clean) return false;
+  const today = todayYMD();
+  if (df === 'today') return clean === today;
+  if (df === 'custom') {
+    const target = (document.getElementById('historyCustomDateInp') || {}).value || today;
+    return clean === target;
+  }
+  if (df === 'payday') {
+    const parts = today.split('-');
+    if (parts.length !== 3) return true;
+    const ym = parts[0] + '-' + parts[1];
+    const day = parseInt(parts[2], 10);
+    const start = day <= 15 ? (ym + '-01') : (ym + '-16');
+    const end = day <= 15 ? (ym + '-15') : (ym + '-31');
+    return clean >= start && clean <= end;
+  }
+  return true;
+}
+
+function parseTime12Minutes(tmStr) {
+  const m = String(tmStr || '').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (!m) return -1;
+  let h = parseInt(m[1], 10) % 12;
+  if (m[3].toUpperCase() === 'PM') h += 12;
+  return h * 60 + parseInt(m[2], 10);
+}
+
+function compareHistoryDateTime(dateA, timeA, dateB, timeB, sortDir) {
+  const dA = String(dateA || '');
+  const dB = String(dateB || '');
+  let cmp = dA.localeCompare(dB);
+  if (cmp === 0) {
+    const tA = parseTime12Minutes(timeA);
+    const tB = parseTime12Minutes(timeB);
+    cmp = tA - tB;
+  }
+  return sortDir === 'asc' ? cmp : -cmp;
+}
+
+// Redesigned History Renderer: Date Sort (Up/Down Arrows) + Date Filter + Zero-Cutoff Mobile 2-Line Cards
+renderHistory = function() {
+  syncV171StaffFilterButton();
+  syncHistoryDateControlsUI();
+
+  const tYmd = todayYMD();
+  const todayValid = appState.orders.filter(o => o.date === tYmd && String(o.status || '').toLowerCase() !== 'voided');
+  const todayTotal = todayValid.reduce((s, o) => s + Number(o.total || 0), 0);
+  const todayCredit = todayValid.filter(o => String(o.method || '').toLowerCase() === 'credit').reduce((s, o) => s + Number(o.total || 0), 0);
+  const todayCashDig = Math.max(0, todayTotal - todayCredit);
+  document.getElementById('kpiSalesToday').textContent = fmtPeso(todayTotal);
+  document.getElementById('kpiSalesCashDig').textContent = fmtPeso(todayCashDig);
+  document.getElementById('kpiSalesCredit').textContent = fmtPeso(todayCredit);
+
+  const tabs = [
+    { id: 'orders', label: 'Recent Sales (' + appState.orders.length + ')' },
+    { id: 'payments', label: 'Payments (' + appState.payments.length + ')' },
+    { id: 'voids', label: 'Voids (' + appState.voidLogs.length + ')' },
+    { id: 'audit', label: 'Audit (' + appState.auditLogs.length + ')' }
+  ];
+  document.getElementById('historySubPills').innerHTML = tabs.map(t =>
+    `<button class="pill ${uiState.historyFilter === t.id ? 'active' : ''}" onclick="setHistoryFilter('${t.id}')">${t.label}</button>`
+  ).join('');
+
+  const matchesStaff = (opRaw) => {
+    const sf = uiState.historyStaffFilter || 'ALL';
+    if (sf === 'ALL') return true;
+    const clean = String(opRaw || '').trim();
+    if (sf === '__UNASSIGNED__') return !clean || clean.toLowerCase() === 'unassigned' || clean.toLowerCase() === 'staff';
+    return clean.toLowerCase() === sf.toLowerCase();
+  };
+
+  const editedMap = {};
+  (appState.auditLogs || []).forEach(l => {
+    if (l.refId && (l.badge === 'ITEM SWAP' || l.badge === 'RECORD EDIT')) {
+      editedMap[l.refId] = l.details || l.title || 'Edited';
+    }
+  });
+
+  const q = (document.getElementById('historySearch').value || '').trim().toLowerCase();
+  const listEl = document.getElementById('historyList');
+  const sortDir = uiState.historyDateSort || 'desc';
+  const sortArrowIco = sortDir === 'asc' ? '↑' : '↓';
+  const isMobile = window.innerWidth < 768;
+
+  if (uiState.historyFilter === 'orders') {
+    const ords = [...appState.orders].filter(o => {
+      const desc = describeOrderItems(o.id);
+      return matchesStaff(o.operator)
+        && matchesHistoryDateFilter(o.date)
+        && (!q || o.id.toLowerCase().includes(q) || String(o.customerName || '').toLowerCase().includes(q) || String(o.method || '').toLowerCase().includes(q) || String(o.operator || '').toLowerCase().includes(q) || String(desc).toLowerCase().includes(q));
+    }).sort((a, b) => compareHistoryDateTime(a.date, resolveRecordTime12(a, a.id), b.date, resolveRecordTime12(b, b.id), sortDir)).slice(0, 150);
+
+    if (!ords.length) {
+      listEl.innerHTML = `<div class="empty-state">No sales match this date or search filter.</div>`;
+      return;
+    }
+
+    if (isMobile) {
+      listEl.innerHTML = `<div class="v189-hist-card-list">
+        ${ords.map(o => {
+          const isVoid = String(o.status || '').toLowerCase() === 'voided';
+          const isPaid = String(o.status || '').toLowerCase() === 'paid';
+          const isCredit = String(o.method || '').toLowerCase() === 'credit';
+          const desc = describeOrderItems(o.id);
+          const tm = resolveRecordTime12(o, o.id);
+          const badgeCls = isVoid ? 'badge-void' : (isPaid ? 'badge-paid' : 'badge-unpaid');
+          const badgeTxt = isVoid ? 'VOID' : (isCredit && !isPaid ? 'UTANG' : String(o.method || o.status || 'PAID').toUpperCase());
+          const editedTag = editedMap[o.id] ? `<span class="v171-edited-pill" style="font-size:9.5px;padding:1px 5px;">✎</span>` : '';
+          return `<div class="v189-hist-card" onclick="openOrderReceiptModal('${escHtml(o.id)}')">
+            <div class="v189-hist-top">
+              <div class="v189-hist-left">
+                <span class="v189-hist-name">${escHtml(o.customerName || o.customerId)}</span>
+                <span class="badge ${badgeCls}" style="font-size:9.5px;padding:2px 6px;">${escHtml(badgeTxt)}</span>
+                ${editedTag}
+              </div>
+              <div class="v189-hist-right">
+                <span class="v189-hist-amt amount-main ${isVoid ? 'voided' : (isPaid ? 'paid' : 'unpaid')}">${fmtPeso(o.total)}</span>
+                <button type="button" class="v182-ico-btn edit" onclick="event.stopPropagation(); openHistoryEditModal('order', '${escHtml(o.id)}')" aria-label="Edit Order">${V182_ICONS.edit}</button>
+              </div>
+            </div>
+            <div class="v189-hist-bot">
+              <strong>${fmtShortDate(o.date)}${tm ? ' • ' + escHtml(tm) : ''}</strong>${desc ? ' • ' + escHtml(desc) : ''}${o.operator ? ' • Taken by: <strong>' + escHtml(o.operator) + '</strong>' : ''}
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`;
+      return;
+    }
+
+    listEl.innerHTML = `<div class="v182-excel-wrap">
+      <table class="v182-excel-table">
+        <thead>
+          <tr>
+            <th style="cursor:pointer;" onclick="toggleHistoryDateSort()">Date &amp; Time ${sortArrowIco}</th>
+            <th>Customer</th>
+            <th>Items &amp; Method</th>
+            <th>Taken By</th>
+            <th>Status</th>
+            <th style="text-align:right;">Total</th>
+            <th style="text-align:right;">Edit</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${ords.map(o => {
+            const isVoid = String(o.status || '').toLowerCase() === 'voided';
+            const isPaid = String(o.status || '').toLowerCase() === 'paid';
+            const desc = describeOrderItems(o.id);
+            const tm = resolveRecordTime12(o, o.id);
+            const editedTag = editedMap[o.id] ? `<span class="v171-edited-pill" style="font-size:9px;padding:1px 5px;margin-left:4px;" title="${escHtml(editedMap[o.id])}">✎</span>` : '';
+            return `<tr onclick="openOrderReceiptModal('${escHtml(o.id)}')">
+              <td style="color:var(--text-muted);font-size:11.5px;">${fmtShortDate(o.date)}${tm ? ' • <strong style="color:var(--text);">' + escHtml(tm) + '</strong>' : ''}</td>
+              <td style="font-weight:800;color:var(--text);">${escHtml(o.customerName || o.customerId)}${editedTag}</td>
+              <td class="wrap-cell" style="color:var(--text-soft);">${desc ? '<strong>' + escHtml(desc) + '</strong> • ' : ''}${escHtml(o.method)}${o.paymentRef ? ' (' + escHtml(o.paymentRef) + ')' : ''} <span style="color:var(--text-muted);font-size:11px;">• ${escHtml(o.id)}</span></td>
+              <td>${getStaffBadgeHtml(o.operator, 'Taken by')}</td>
+              <td><span class="badge ${isVoid ? 'badge-void' : (isPaid ? 'badge-paid' : 'badge-unpaid')}" style="font-size:9.5px;padding:1.5px 6px;">${escHtml(o.status)}</span></td>
+              <td class="v182-excel-num amount-main ${isVoid ? 'voided' : (isPaid ? 'paid' : 'unpaid')}" style="font-size:13px;">${fmtPeso(o.total)}</td>
+              <td style="text-align:right;" onclick="event.stopPropagation();">
+                <button type="button" class="v182-ico-btn edit" onclick="openHistoryEditModal('order', '${escHtml(o.id)}')" title="Edit Order &amp; Staff on Duty" aria-label="Edit Order">${V182_ICONS.edit}</button>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  } else if (uiState.historyFilter === 'payments') {
+    const custMap = {};
+    appState.customers.forEach(c => { custMap[c.id] = c.name; });
+    const pays = [...appState.payments].filter(p => {
+      const cname = custMap[p.customerId] || p.customerId;
+      return matchesStaff(p.operator)
+        && matchesHistoryDateFilter(p.date)
+        && (!q || p.id.toLowerCase().includes(q) || String(cname).toLowerCase().includes(q) || String(p.note || '').toLowerCase().includes(q) || String(p.operator || '').toLowerCase().includes(q));
+    }).sort((a, b) => compareHistoryDateTime(a.date, resolveRecordTime12(a, a.id), b.date, resolveRecordTime12(b, b.id), sortDir));
+
+    if (!pays.length) {
+      listEl.innerHTML = `<div class="empty-state">No payment records match this date or search filter.</div>`;
+      return;
+    }
+
+    if (isMobile) {
+      listEl.innerHTML = `<div class="v189-hist-card-list">
+        ${pays.map(p => {
+          const cname = custMap[p.customerId] || p.customerId;
+          const tm = resolveRecordTime12(p, p.id);
+          return `<div class="v189-hist-card" onclick="openPaymentReceiptById('${escHtml(p.id)}')">
+            <div class="v189-hist-top">
+              <div class="v189-hist-left">
+                <span class="v189-hist-name">${escHtml(cname)}</span>
+                <span class="badge badge-paid" style="font-size:9.5px;padding:2px 6px;">${escHtml(String(p.method || 'CASH').toUpperCase())}</span>
+              </div>
+              <div class="v189-hist-right">
+                <span class="v189-hist-amt amount-main paid">${fmtPeso(p.amount)}</span>
+                <button type="button" class="v182-ico-btn edit" onclick="event.stopPropagation(); openHistoryEditModal('payment', '${escHtml(p.id)}')" aria-label="Edit Payment">${V182_ICONS.edit}</button>
+              </div>
+            </div>
+            <div class="v189-hist-bot">
+              <strong>${fmtShortDate(p.date)}${tm ? ' • ' + escHtml(tm) : ''}</strong> • ${escHtml(p.note || p.method || 'Cash')}${p.operator ? ' • Taken by: <strong>' + escHtml(p.operator) + '</strong>' : ''}
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`;
+      return;
+    }
+
+    listEl.innerHTML = `<div class="v182-excel-wrap">
+      <table class="v182-excel-table">
+        <thead>
+          <tr>
+            <th style="cursor:pointer;" onclick="toggleHistoryDateSort()">Date &amp; Time ${sortArrowIco}</th>
+            <th>Customer</th>
+            <th>Method / Note</th>
+            <th>Taken By</th>
+            <th>ID</th>
+            <th style="text-align:right;">Paid</th>
+            <th style="text-align:right;">Edit</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${pays.map(p => {
+            const cname = custMap[p.customerId] || p.customerId;
+            const tm = resolveRecordTime12(p, p.id);
+            return `<tr onclick="openPaymentReceiptById('${escHtml(p.id)}')">
+              <td style="color:var(--text-muted);font-size:11.5px;">${fmtShortDate(p.date)}${tm ? ' • <strong style="color:var(--text);">' + escHtml(tm) + '</strong>' : ''}</td>
+              <td style="font-weight:800;color:var(--text);">${escHtml(cname)}</td>
+              <td class="wrap-cell" style="color:var(--text-soft);">${escHtml(p.note || p.method || 'Cash')}</td>
+              <td>${getStaffBadgeHtml(p.operator, 'Taken by')}</td>
+              <td style="color:var(--text-muted);font-size:11px;">${escHtml(p.id)}</td>
+              <td class="v182-excel-num amount-main paid" style="font-size:13px;">${fmtPeso(p.amount)}</td>
+              <td style="text-align:right;" onclick="event.stopPropagation();">
+                <button type="button" class="v182-ico-btn edit" onclick="openHistoryEditModal('payment', '${escHtml(p.id)}')" title="Edit Payment Record" aria-label="Edit Payment">${V182_ICONS.edit}</button>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  } else if (uiState.historyFilter === 'voids') {
+    const vds = [...appState.voidLogs].filter(v => {
+      const dtPart = String(v.date || String(v.voidedAt || '').slice(0, 10));
+      return matchesStaff(v.voidedBy || v.operator)
+        && matchesHistoryDateFilter(dtPart)
+        && (!q || String(v.orderId || '').toLowerCase().includes(q) || String(v.reason || '').toLowerCase().includes(q));
+    }).sort((a, b) => compareHistoryDateTime(
+      String(a.date || String(a.voidedAt || '').slice(0, 10)),
+      formatTime12FromAny(a.voidedAt || a.timestamp),
+      String(b.date || String(b.voidedAt || '').slice(0, 10)),
+      formatTime12FromAny(b.voidedAt || b.timestamp),
+      sortDir
+    ));
+
+    if (!vds.length) {
+      listEl.innerHTML = `<div class="empty-state">No voided orders match this filter.</div>`;
+      return;
+    }
+
+    if (isMobile) {
+      listEl.innerHTML = `<div class="v189-hist-card-list">
+        ${vds.map(v => {
+          const tm = formatTime12FromAny(v.voidedAt || v.timestamp);
+          const dtPart = String(v.date || String(v.voidedAt || '').slice(0, 10));
+          return `<div class="v189-hist-card">
+            <div class="v189-hist-top">
+              <div class="v189-hist-left">
+                <span class="v189-hist-name">${escHtml(v.customerName || v.orderId || v.id)}</span>
+                <span class="badge badge-void" style="font-size:9.5px;padding:2px 6px;">VOID</span>
+              </div>
+              <div class="v189-hist-right">
+                <span class="v189-hist-amt amount-main voided">${fmtPeso(v.originalTotal || 0)}</span>
+              </div>
+            </div>
+            <div class="v189-hist-bot">
+              <strong>${dtPart ? fmtShortDate(dtPart) : ''}${tm ? ' • ' + escHtml(tm) : ''}</strong> • ${escHtml(v.reason || 'Voided')} • By: <strong>${escHtml(v.voidedBy || v.operator || 'Manager')}</strong>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`;
+      return;
+    }
+
+    listEl.innerHTML = `<div class="v182-excel-wrap">
+      <table class="v182-excel-table">
+        <thead>
+          <tr>
+            <th style="cursor:pointer;" onclick="toggleHistoryDateSort()">Date &amp; Time ${sortArrowIco}</th>
+            <th>Order ID</th>
+            <th>Reason</th>
+            <th>Voided By</th>
+            <th style="text-align:right;">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${vds.map(v => {
+            const tm = formatTime12FromAny(v.voidedAt || v.timestamp);
+            const dtPart = String(v.date || String(v.voidedAt || '').slice(0, 10));
+            return `<tr>
+              <td style="color:var(--text-muted);font-size:11.5px;">${dtPart ? fmtShortDate(dtPart) : ''}${tm ? ' • <strong>' + escHtml(tm) + '</strong>' : ''}</td>
+              <td style="font-weight:800;">${escHtml(v.orderId || v.id)}</td>
+              <td class="wrap-cell" style="color:var(--text-soft);">${escHtml(v.reason || 'Voided')}</td>
+              <td>${getStaffBadgeHtml(v.voidedBy || v.operator, 'Voided by')}</td>
+              <td style="text-align:right;"><span class="badge badge-void" style="font-size:9.5px;padding:1.5px 6px;">VOID</span></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  } else {
+    const logs = [...appState.auditLogs].filter(l => {
+      const dtPart = String(l.timestamp || '').slice(0, 10);
+      return matchesStaff(l.verifiedBy)
+        && matchesHistoryDateFilter(dtPart)
+        && (!q || String(l.title || '').toLowerCase().includes(q) || String(l.details || '').toLowerCase().includes(q) || String(l.verifiedBy || '').toLowerCase().includes(q));
+    }).sort((a, b) => compareHistoryDateTime(
+      String(a.timestamp || '').slice(0, 10),
+      formatTime12FromAny(a.timestamp),
+      String(b.timestamp || '').slice(0, 10),
+      formatTime12FromAny(b.timestamp),
+      sortDir
+    )).slice(0, 120);
+
+    if (!logs.length) {
+      listEl.innerHTML = `<div class="empty-state">No audit logs match this filter.</div>`;
+      return;
+    }
+
+    if (isMobile) {
+      listEl.innerHTML = `<div class="v189-hist-card-list">
+        ${logs.map(l => {
+          const tm = formatTime12FromAny(l.timestamp);
+          const dtPart = String(l.timestamp || '').slice(0, 10);
+          return `<div class="v189-hist-card">
+            <div class="v189-hist-top">
+              <div class="v189-hist-left">
+                <span class="v189-hist-name">${escHtml(l.title || l.badge || 'Log')}</span>
+              </div>
+              <div class="v189-hist-right">
+                <span class="badge badge-info" style="font-size:9.5px;padding:2px 6px;">${escHtml(l.badge || 'LOG')}</span>
+              </div>
+            </div>
+            <div class="v189-hist-bot">
+              <strong>${dtPart ? fmtShortDate(dtPart) : ''}${tm ? ' • ' + escHtml(tm) : ''}</strong>${l.details ? ' • ' + escHtml(l.details) : ''} • By: <strong>${escHtml(l.verifiedBy || 'Staff')}</strong>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`;
+      return;
+    }
+
+    listEl.innerHTML = `<div class="v182-excel-wrap">
+      <table class="v182-excel-table">
+        <thead>
+          <tr>
+            <th style="cursor:pointer;" onclick="toggleHistoryDateSort()">Date &amp; Time ${sortArrowIco}</th>
+            <th>Event</th>
+            <th>Details</th>
+            <th>By</th>
+            <th style="text-align:right;">Tag</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${logs.map(l => {
+            const tm = formatTime12FromAny(l.timestamp);
+            const dtPart = String(l.timestamp || '').slice(0, 10);
+            return `<tr>
+              <td style="color:var(--text-muted);font-size:11.5px;">${dtPart ? fmtShortDate(dtPart) : ''}${tm ? ' • <strong>' + escHtml(tm) + '</strong>' : ''}</td>
+              <td class="wrap-cell" style="font-weight:800;">${escHtml(l.title || l.badge || 'Log')}</td>
+              <td class="wrap-cell" style="color:var(--text-muted);font-size:11.5px;">${escHtml(l.details || '')}</td>
+              <td>${getStaffBadgeHtml(l.verifiedBy, 'By')}</td>
+              <td style="text-align:right;"><span class="badge badge-info" style="font-size:9.5px;padding:1.5px 6px;">${escHtml(l.badge || 'LOG')}</span></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
   }
 };
 

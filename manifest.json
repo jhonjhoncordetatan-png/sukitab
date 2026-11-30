@@ -1,7 +1,7 @@
 {
-  "name": "SukiTab v18.8 \u2014 Nichel Karenderya POS",
+  "name": "SukiTab v18.9 \u2014 Nichel Karenderya POS",
   "short_name": "SukiTab",
-  "description": "Fast Canteen POS & Utang Ledger synced with Google Sheets (Full QR Support + Complete Sale Confirmation Gate + Warm Alabaster Canteen Theme)",
+  "description": "Fast Canteen POS & Utang Ledger synced with Google Sheets (Separated Big Customer QR Display + History Date Sort & Mobile Cards + Warm Alabaster Canteen Theme)",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
