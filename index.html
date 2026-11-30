@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ea580c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SukiTab v17.6 — Nichel Karenderya POS</title>
+  <title>SukiTab v18.0 — Nichel Karenderya POS</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -7868,6 +7868,140 @@
       .v175-stmt-footer { padding: 7px 12px 8px; gap: 5px; }
     }
 
+  
+    /* =====================================================================
+       v17.7 — EDITABLE PORTION ON CUSTOMER UTANG STATEMENT
+       ===================================================================== */
+    .v177-edit-stmt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(249, 115, 22, 0.45);
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 140ms var(--ease-spring), background-color 150ms, border-color 150ms;
+    }
+    .v177-edit-stmt-btn:active { transform: scale(0.94); }
+    .v177-edit-stmt-btn.active {
+      background: linear-gradient(135deg, #ffa43b, #ea580c);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.28);
+    }
+    html[data-theme="minimal-white"] .v177-edit-stmt-btn.active {
+      background: #c2410c !important;
+    }
+
+    .v177-stmt-edit-box {
+      background: var(--bg-elev);
+      border: 1.5px solid rgba(249, 115, 22, 0.36);
+      border-radius: 13px;
+      padding: 9px 10px;
+      margin-bottom: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .v177-stmt-edit-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .v177-stmt-edit-title {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .v177-portion-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .v177-portion-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text-soft);
+      border-radius: 9px;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 140ms, background-color 140ms, color 140ms;
+    }
+    .v177-portion-btn.active {
+      border-color: var(--accent-light);
+      background: var(--accent-soft);
+      color: var(--accent-light);
+    }
+    .v177-stmt-rows-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 155px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .v177-stmt-line-row {
+      display: grid;
+      grid-template-columns: auto 66px 1fr 68px auto;
+      gap: 4px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 6px;
+    }
+    .v177-stmt-line-row.unchecked {
+      opacity: 0.50;
+    }
+    .v177-stmt-line-row input[type="text"],
+    .v177-stmt-line-row input[type="number"] {
+      width: 100%;
+      min-width: 0;
+      padding: 4px 6px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      outline: none;
+    }
+    .v177-stmt-line-row input:focus {
+      border-color: var(--accent-light);
+    }
+    .v177-stmt-line-chk {
+      width: 15px;
+      height: 15px;
+      accent-color: #ea580c;
+      cursor: pointer;
+    }
+
+  
+    /* v17.8 — Decluttered One-Glance Statement Editor & No-X Tap Rows */
+    .v178-hint-chips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .v177-stmt-line-row {
+      grid-template-columns: auto 62px 1fr 68px !important;
+      cursor: pointer;
+    }
+
   </style>
 
 
@@ -8221,9 +8355,10 @@
         <aside id="v17PosSidebar" class="v17-pos-sidebar" aria-label="Live Order and Payment Summary">
           <!-- 1. Branded Header Strip (Never Overlapped by Top Bar) -->
           <div class="v17-sb-head">
-            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;">
               <h3 class="v17-sb-title">Current Order</h3>
               <span id="v17SbCountBadge" class="badge badge-info">0 items</span>
+              <span class="v16-staff-duty-pill v18-taken-by-pill" onclick="lockCashierSession(false)" style="cursor:pointer;" title="Tap to switch cashier taking orders"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Taken by: <strong class="v18-active-taker-name">Staff</strong></span>
             </div>
             <div class="v17-sb-head-actions">
               <button type="button" id="v17BtnHoldOrder" class="v17-sb-mini-btn hold" style="display:none;" onclick="holdCurrentOrder()" title="Park this tray for a moment">⏸ Hold</button>
@@ -8452,6 +8587,11 @@
           <button id="historySearchClear" type="button" class="search-clear-btn" onclick="clearSearchField('history')" aria-label="Clear">×</button>
           <div id="historySuggestMenu" class="smart-suggest-menu"></div>
         </div>
+
+        <button type="button" class="btn btn-soft-orange btn-sm" style="height:38px;border-radius:999px;padding:0 11px;font-weight:800;" onclick="exportHistoryExcelCsv()" title="Export Sales &amp; Payments CSV for Excel" aria-label="Export History CSV">
+          <svg class="sk-ui-ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8"/><path d="m8.5 12.5 3.5 3.5 3.5-3.5"/></svg>
+          <span>CSV</span>
+        </button>
 
         <!-- v17.1 Compact Searchable Staff Filter Dropdown -->
         <div id="v171StaffFilterWrap" class="v171-staff-filter-wrap">
@@ -8984,9 +9124,10 @@
   <div id="checkoutModal" class="modal-backdrop">
     <div class="modal-card v17-chk-card">
       <div class="modal-head v17-chk-head">
-        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <div style="display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;">
           <h3 class="modal-title">Checkout Order</h3>
           <span id="v17ChkItemBadge" class="badge badge-info">0 items</span>
+          <span class="v16-staff-duty-pill v18-taken-by-pill"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Taken by: <strong class="v18-active-taker-name">Staff</strong></span>
         </div>
         <button class="icon-close" onclick="closeModal('checkoutModal')" aria-label="Close">×</button>
       </div>
@@ -9286,15 +9427,16 @@
     </div>
   </div>
 
-  <!-- ===================== COMPACT RESPONSIVE UTANG STATEMENT MODAL (v17.5) ===================== -->
+  <!-- ===================== DECLUTTERED ONE-GLANCE UTANG STATEMENT MODAL (v17.8) ===================== -->
   <div id="billingCardModal" class="modal-backdrop">
     <div class="modal-card v175-stmt-card">
-      <!-- Pinned Compact Header -->
+      <!-- Pinned Clean Header -->
       <div class="v175-stmt-head">
         <div class="v175-stmt-head-top">
-          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-            <h3 class="modal-title" style="font-size:16px;">Utang Statement</h3>
+          <div style="display:flex;align-items:center;gap:6px;min-width:0;flex:1;">
+            <h3 class="modal-title" style="font-size:15.5px;white-space:nowrap;">Utang Statement</h3>
             <span id="v175StmtCustPill" class="v175-stmt-cust-pill">Customer • ₱0.00</span>
+            <span id="v178PortionSavedBadge" class="badge badge-paid" style="display:none;font-size:10px;padding:2px 7px;">✓ Saved</span>
           </div>
           <button class="icon-close" style="width:30px;height:30px;font-size:17px;" onclick="closeModal('billingCardModal')" aria-label="Close">×</button>
         </div>
@@ -9334,11 +9476,11 @@
         </div>
       </div>
 
-      <!-- Responsive Body: Single-Screen Compact on Mobile / 2-Column Split on Tablet & Desktop -->
-      <div class="v175-stmt-body">
-        <!-- Live Preview Pane (Full-Width Crisp Card Frame + Click to View Bigger) -->
+      <!-- Responsive Body: One-Glance Preview + Always-Ready Portion Editor -->
+      <div class="v175-stmt-body customize-open">
+        <!-- Live Preview Pane -->
         <div class="v175-stmt-preview-stage">
-          <div id="v175StmtPreviewBox" class="v175-stmt-preview-box" onclick="openStatementLightbox()" title="Click or tap to view larger for customer" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openStatementLightbox()">
+          <div id="v175StmtPreviewBox" class="v175-stmt-preview-box" onclick="openStatementLightbox()" title="Tap to view larger for customer" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openStatementLightbox()">
             <img id="billingPreviewImg" class="v175-stmt-preview-img" alt="Statement preview — tap to enlarge" />
             <canvas id="billingCanvas" style="display:none;"></canvas>
           </div>
@@ -9348,20 +9490,66 @@
           </button>
         </div>
 
-        <!-- Controls Pane (Collapsible on Mobile, Always Open on Bigger Screens) -->
+        <!-- One-Glance Decluttered Editor (Zero Buried Accordions, No Clutter X Buttons) -->
         <div class="v175-stmt-controls-col">
-          <div id="v175StmtCustomizeAcc" class="v175-stmt-acc">
-            <button type="button" class="v175-stmt-acc-head" onclick="toggleV175StmtCustomize()" aria-expanded="false">
-              <span class="v175-stmt-acc-title">
-                <svg class="sk-ui-ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                <span>Customize Card, Banks &amp; Note</span>
-              </span>
-              <svg class="v175-stmt-acc-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
+          <div id="v175StmtCustomizeAcc" class="v175-stmt-acc open">
+            <div class="v175-stmt-acc-body" style="display:block;border-top:none;padding:9px 10px;">
+              <!-- 1. One-Click Portion Hints + Live Amount -->
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">
+                <span class="v177-stmt-edit-title">
+                  <svg class="sk-ui-ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  <span>1-Click Portion Hints</span>
+                </span>
+                <span id="stmtEditFullBalHint" style="font-size:11px;font-weight:800;color:var(--text-muted);">Full: ₱0.00</span>
+              </div>
 
-            <div class="v175-stmt-acc-body">
-              <!-- Compact 3-Column Display Toggles -->
-              <div class="v175-stmt-toggles-3">
+              <div class="v178-hint-chips-grid" style="margin-bottom:7px;">
+                <button type="button" id="btnStmtPortionFull" class="v177-portion-btn active" onclick="setStmtPortionMode('full')">Full Balance</button>
+                <button type="button" id="btnStmtPortionHalf" class="v177-portion-btn" onclick="setStmtPortionMode('half')">50% Half</button>
+                <button type="button" id="btnStmtHint100" class="v177-portion-btn" onclick="applyStmtQuickPortionHint(100)">₱100</button>
+                <button type="button" id="btnStmtHint200" class="v177-portion-btn" onclick="applyStmtQuickPortionHint(200)">₱200</button>
+                <button type="button" id="btnStmtHint500" class="v177-portion-btn" onclick="applyStmtQuickPortionHint(500)">₱500</button>
+                <button type="button" id="btnStmtPortionCustom" class="v177-portion-btn" onclick="setStmtPortionMode('custom')">Custom ₱</button>
+              </div>
+
+              <div id="stmtCustomAmountWrap" style="margin-bottom:8px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <input id="stmtEditCustomAmount" type="number" step="0.50" min="0" style="padding:7px 9px;font-size:13.5px;font-weight:800;flex:1;" placeholder="Portion amount ₱" oninput="onV177CustomAmountInput()" />
+                  <span id="stmtEditRemHint" style="font-size:11.5px;font-weight:800;color:var(--accent-light);white-space:nowrap;">Full balance</span>
+                </div>
+              </div>
+
+              <!-- 2. One-Glance Name & Due Date Row -->
+              <div class="grid-2" style="gap:6px;margin-bottom:7px;">
+                <div class="field" style="margin-bottom:0;">
+                  <label style="font-size:10px;margin-bottom:2px;">Customer Name</label>
+                  <input id="stmtEditCustName" type="text" style="padding:6px 8px;font-size:12.5px;font-weight:700;" oninput="onV177StmtFieldEdit()" placeholder="Customer Name" />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label style="font-size:10px;margin-bottom:2px;">Due Date (5th / 20th)</label>
+                  <div style="display:flex;gap:4px;align-items:center;">
+                    <input id="stmtEditDueDate" type="date" style="padding:5px 7px;font-size:12px;flex:1;min-width:0;" onchange="onV177StmtFieldEdit()" />
+                    <button type="button" class="v16-adj-chip" style="padding:4px 7px;font-size:10.5px;" onclick="setStmtQuickCutoff(5)" title="Set to Next 5th">5th</button>
+                    <button type="button" class="v16-adj-chip" style="padding:4px 7px;font-size:10.5px;" onclick="setStmtQuickCutoff(20)" title="Set to Next 20th">20th</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Tap-to-Select Line Items (No Clutter X Buttons — Tap Any Line to Toggle Portion) -->
+              <div id="stmtItemizedEditorWrap" style="display:none;border-top:1px dashed var(--border);padding-top:7px;margin-bottom:7px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+                  <span style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--text-muted);">Tap Items to Include in Portion</span>
+                  <div style="display:inline-flex;gap:4px;">
+                    <button type="button" class="v16-adj-chip" style="padding:2px 7px;font-size:10.5px;" onclick="toggleAllV177StmtRows(true)">All</button>
+                    <button type="button" class="v16-adj-chip" style="padding:2px 7px;font-size:10.5px;" onclick="addV177StmtCustomRow()">+ Line</button>
+                  </div>
+                </div>
+                <div id="v177StmtRowsList" class="v177-stmt-rows-list"></div>
+                <input id="stmtSyncTotalFromRows" type="checkbox" checked style="display:none;" />
+              </div>
+
+              <!-- 4. Compact Display & QR Toggles -->
+              <div class="v175-stmt-toggles-3" style="margin-bottom:7px;">
                 <label id="lblTogPayments" class="v175-tog-pill on">
                   <input id="billShowPayments" type="checkbox" checked onchange="syncV175StmtTogglePills(); renderBillingCanvas();" />
                   <span class="v175-tog-dot">✓</span>
@@ -9379,12 +9567,12 @@
                 </label>
               </div>
 
-              <!-- Payment Accounts Selection & Inline Edit -->
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">
-                <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);">Payment Accounts Shown</span>
-                <button type="button" class="btn btn-soft-orange btn-sm" style="padding:3px 9px;font-size:11.5px;" onclick="toggleStmtAddAccountForm()">+ Add Bank</button>
+              <!-- 5. Payment Accounts & QR -->
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+                <span style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);">Payment Accounts</span>
+                <button type="button" class="btn btn-soft-orange btn-sm" style="padding:2px 8px;font-size:11px;" onclick="toggleStmtAddAccountForm()">+ Add Bank</button>
               </div>
-              <div id="stmtAccountsList" class="stmt-acc-list" style="max-height:132px;overflow-y:auto;margin:0 0 6px;"></div>
+              <div id="stmtAccountsList" class="stmt-acc-list" style="max-height:110px;overflow-y:auto;margin:0 0 6px;"></div>
 
               <div id="stmtAddAccountBox" style="display:none;background:var(--bg-elev);border:1.5px dashed var(--accent-light);border-radius:11px;padding:8px;margin:6px 0;">
                 <div id="stmtBankPresets" class="bank-preset-strip" style="margin-bottom:6px;"></div>
@@ -9409,29 +9597,43 @@
                 </div>
               </div>
 
-              <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--text-muted);margin:4px 0 8px;cursor:pointer;">
+              <label style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--text-muted);margin:3px 0 6px;cursor:pointer;">
                 <input id="stmtSaveToDefaults" type="checkbox" style="width:14px;height:14px;accent-color:#ea580c;" />
                 <span>Save bank edits to store defaults</span>
               </label>
 
-              <div class="field" id="billQrAccWrap" style="margin-bottom:7px;">
-                <label style="font-size:10.5px;">Active QR Code</label>
-                <select id="billQrAccountSelect" style="padding:7px 10px;font-size:12.5px;" onchange="renderV16QrAccountQuickStrip(); renderBillingCanvas();"></select>
+              <div class="grid-2" style="gap:6px;">
+                <div class="field" id="billQrAccWrap" style="margin-bottom:0;">
+                  <label style="font-size:10px;margin-bottom:2px;">Active QR Code</label>
+                  <select id="billQrAccountSelect" style="padding:6px 9px;font-size:12px;" onchange="renderV16QrAccountQuickStrip(); renderBillingCanvas();"></select>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label style="font-size:10px;margin-bottom:2px;">Card Subtitle</label>
+                  <input id="stmtEditSubtitle" type="text" style="padding:6px 8px;font-size:12px;font-weight:700;" oninput="onV177StmtFieldEdit()" placeholder="SCAN TO PAY" />
+                </div>
               </div>
 
-              <div class="field" style="margin-bottom:0;">
-                <label style="font-size:10.5px;">Closing Note</label>
-                <textarea id="billMessageInput" rows="2" style="padding:7px 10px;font-size:12.5px;line-height:1.35;resize:none;" oninput="renderBillingCanvas()"></textarea>
+              <div class="field" style="margin-top:6px;margin-bottom:0;">
+                <label style="font-size:10px;margin-bottom:2px;">Closing Note</label>
+                <input id="billMessageInput" type="text" style="padding:6px 9px;font-size:12px;" oninput="renderBillingCanvas()" />
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Pinned Bottom Action Footer (Zero-Scroll!) -->
+      <!-- Pinned Bottom Action Footer: Save Portion + Share/Print/PNG + Record Payment -->
       <div class="v175-stmt-footer">
+        <div class="grid-2" style="gap:6px;">
+          <button id="btnSaveStatementPortion" type="button" class="btn btn-primary btn-sm" style="font-weight:900;padding:9px 10px;" onclick="saveStatementPortionAndSync()">
+            ✓ Save &amp; Sync Portion
+          </button>
+          <button id="btnOneTapConfirmPaid" type="button" class="btn btn-soft-green btn-sm" style="font-weight:800;padding:9px 10px;" onclick="openConfirmPaidFromCard()">
+            ₱ Record Portion Paid
+          </button>
+        </div>
         <div class="grid-3-eq" style="gap:6px;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="shareBillingImage()">
+          <button type="button" class="btn btn-soft-blue btn-sm" onclick="shareBillingImage()">
             <svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
             <span>Send / Share</span>
           </button>
@@ -9441,9 +9643,6 @@
           </button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="downloadBillingImage()">⬇ PNG</button>
         </div>
-        <button id="btnOneTapConfirmPaid" type="button" class="btn btn-soft-green btn-sm" style="width:100%;font-weight:800;padding:8px 12px;" onclick="openConfirmPaidFromCard()">
-          ✓ Customer Paid? Confirm &amp; Record
-        </button>
       </div>
     </div>
   </div>
@@ -9577,13 +9776,23 @@
   <div id="payUtangModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 class="modal-title">Record Utang Payment</h3>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <h3 class="modal-title">Record Utang Payment</h3>
+          <span class="v16-staff-duty-pill v18-taken-by-pill"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Taken by: <strong class="v18-active-taker-name">Staff</strong></span>
+        </div>
         <button class="icon-close" onclick="closeModal('payUtangModal')">×</button>
       </div>
       <div id="payCustBanner" style="font-size:13px;margin-bottom:10px;color:var(--text-soft);"></div>
       <div class="field">
         <label>Payment Method</label>
         <div id="payMethodPills" class="pill-strip" style="margin-bottom:0;"></div>
+      </div>
+      <div id="payUtangQrExtra" style="display:none;background:var(--card);border:1.5px dashed rgba(249,115,22,0.45);border-radius:14px;padding:10px;margin-bottom:10px;text-align:center;">
+        <div id="payUtangAccWrap" style="margin-bottom:6px;text-align:left;">
+          <label style="display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--text-muted);margin-bottom:3px;">Receiving Wallet / Bank QR</label>
+          <select id="payUtangAccountSelect" style="width:100%;padding:7px 10px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev);font-size:12.5px;font-weight:700;" onchange="renderPayUtangQrPreview()"></select>
+        </div>
+        <div id="payUtangQrPreview"></div>
       </div>
       <div class="field">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
@@ -13215,8 +13424,10 @@ function downloadBillingImage() {
 
 async function shareBillingImage() {
   const cust = appState.customers.find(c => c.id === uiState.billingCustomerId);
+  const effName = typeof getV177EffectiveCustomerName === 'function' ? getV177EffectiveCustomerName(cust) : (cust ? cust.name : 'Customer');
+  const effAmt = typeof getV177EffectiveBilledAmount === 'function' ? getV177EffectiveBilledAmount(cust) : (cust ? cust.balance : 0);
   const canvas = document.getElementById('billingCanvas');
-  const safeName = (cust ? cust.name : 'Customer').replace(/[^a-z0-9]+/gi, '_');
+  const safeName = (effName || 'Customer').replace(/[^a-z0-9]+/gi, '_');
   const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
   const file = new File([blob], `NichelKarenderya_${safeName}_Statement.png`, { type: 'image/png' });
 
@@ -13224,7 +13435,7 @@ async function shareBillingImage() {
     try {
       await navigator.share({
         title: `${appState.settings.canteenName} — ${uiState.billingMode === 'quickpay' ? 'Quick Pay Reminder' : 'Utang Statement'}`,
-        text: `Hi ${cust ? cust.name : ''}! Here is your ${uiState.billingMode === 'quickpay' ? 'payday payment card' : 'updated statement'} (${fmtPeso(cust ? cust.balance : 0)}).`,
+        text: `Hi ${effName}! Here is your ${uiState.billingMode === 'quickpay' ? 'payday payment card' : 'updated statement'} (${fmtPeso(effAmt)}).`,
         files: [file]
       });
       if (cust) markCustomerRemindedToday(cust.id);
@@ -19029,7 +19240,17 @@ submitUtangPayment = async function() {
   });
   recomputeCustomerBalancesLocally();
 
-  const res = await enqueueAndAwaitSync('recordDebtPayment', [c.id, amt, op, combinedNote, payId], 8500);
+  if (appState.settings && appState.settings.statementPortions && appState.settings.statementPortions[c.id]) {
+    if (remAfter <= 0.005) {
+      delete appState.settings.statementPortions[c.id];
+    } else {
+      appState.settings.statementPortions[c.id].billedAmount = remAfter;
+      appState.settings.statementPortions[c.id].fullBalance = remAfter;
+      appState.settings.statementPortions[c.id].portionMode = 'full';
+      if (nextCutoff) appState.settings.statementPortions[c.id].dueDate = nextCutoff;
+    }
+  }
+  const res = await enqueueAndAwaitSync('recordDebtPayment', [c.id, amt, op, combinedNote, payId, nextCutoff], 8500);
   hideSavingLock('btnSubmitUtangPay');
 
   closeModal('payUtangModal');
@@ -21634,6 +21855,1792 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+
+/* ============================================================================
+   v17.7 — EDITABLE PORTION ON CUSTOMER UTANG STATEMENT
+   - Live editing of Customer Name on Card, Due Date (with 5th/20th shortcuts),
+     Card Subtitle, Partial/Custom Amount Portion, and Itemized Charge Rows.
+   - Pre-fills the edited partial portion into "Customer Paid? Confirm & Record".
+   ============================================================================ */
+uiState.stmtPortionMode = 'full'; // 'full' | 'half' | 'custom'
+uiState.stmtCustomRows = [];
+uiState.stmtRowsInitializedFor = '';
+
+function getV177DefaultSubtitle(mode) {
+  if (mode === 'casualqr') return 'SCAN TO PAY • UTANG CARD';
+  if (mode === 'compact') return 'COMPACT BALANCE SUMMARY';
+  if (mode === 'quickpay') return 'FRIENDLY PAYDAY REMINDER';
+  return 'ITEMIZED ACCOUNT STATEMENT';
+}
+
+function buildV177ItemizedRowsFromLedger(cust) {
+  if (!cust) return [];
+  const mode = uiState.billingMode;
+  const range = uiState.billingRange;
+  const dateFrom = range === 'all' ? '' : ((document.getElementById('billDateFrom') || {}).value || '');
+  const dateTo = range === 'all' ? '' : ((document.getElementById('billDateTo') || {}).value || '');
+
+  const allCustOrders = appState.orders
+    .filter(o => o.customerId === cust.id && String(o.method || '').toLowerCase() === 'credit' && String(o.status || '').toLowerCase() !== 'voided')
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+  const inRange = dt => {
+    if (dateFrom && dt && dt < dateFrom) return false;
+    if (dateTo && dt && dt > dateTo) return false;
+    return true;
+  };
+
+  const rawOrders = allCustOrders
+    .filter(o => inRange(o.date))
+    .filter(o => mode === 'unpaid' ? String(o.status || '').toLowerCase() !== 'paid' : true);
+
+  const grouped = [];
+  const byDate = {};
+  rawOrders.forEach(o => {
+    const dKey = o.date || todayYMD();
+    const baseDesc = describeOrderItems(o.id) || o.paymentRef || 'Canteen Order';
+    const isPrevU = String(o.paymentRef || '').toLowerCase().includes('previous utang');
+    const desc = isPrevU && !baseDesc.toLowerCase().includes('prev') ? ('[Prev] ' + baseDesc) : baseDesc;
+    if (!byDate[dKey]) {
+      byDate[dKey] = { date: dKey, parts: [], total: 0, allPaid: true };
+      grouped.push(byDate[dKey]);
+    }
+    byDate[dKey].parts.push(desc);
+    byDate[dKey].total += Number(o.total || 0);
+    if (String(o.status || '').toLowerCase() !== 'paid') byDate[dKey].allPaid = false;
+  });
+
+  return grouped.map(g => ({
+    uid: makeId('SROW', 4),
+    included: true,
+    date: fmtShortDate(g.date),
+    label: g.parts.join(', '),
+    total: Math.round((g.total + Number.EPSILON) * 100) / 100,
+    allPaid: g.allPaid
+  }));
+}
+
+function renderV177StmtRowsEditor() {
+  const listEl = document.getElementById('v177StmtRowsList');
+  if (!listEl) return;
+  const rows = uiState.stmtCustomRows || [];
+  if (!rows.length) {
+    listEl.innerHTML = `<div style="font-size:11.5px;color:var(--text-muted);text-align:center;padding:8px;">No lines in this filter. Tap <strong>+ Add Line</strong> to add one.</div>`;
+    return;
+  }
+  listEl.innerHTML = rows.map((r, idx) => `
+    <div class="v177-stmt-line-row ${r.included ? '' : 'unchecked'}">
+      <input type="checkbox" class="v177-stmt-line-chk" ${r.included ? 'checked' : ''} onchange="toggleV177StmtRow(${idx}, this.checked)" title="Include line on statement" />
+      <input type="text" value="${escHtml(r.date)}" placeholder="Date" oninput="editV177StmtRow(${idx}, 'date', this.value)" />
+      <input type="text" value="${escHtml(r.label)}" placeholder="Dish / Description" oninput="editV177StmtRow(${idx}, 'label', this.value)" />
+      <input type="number" step="0.5" min="0" value="${escHtml(r.total)}" placeholder="0" oninput="editV177StmtRow(${idx}, 'total', this.value)" />
+      <button type="button" class="mini-icon-btn del" style="width:22px;height:22px;" onclick="removeV177StmtRow(${idx})" title="Remove line">×</button>
+    </div>
+  `).join('');
+}
+
+function toggleV177StmtRow(idx, checked) {
+  if (!uiState.stmtCustomRows[idx]) return;
+  uiState.stmtCustomRows[idx].included = !!checked;
+  renderV177StmtRowsEditor();
+  onV177StmtRowsChanged();
+}
+
+function editV177StmtRow(idx, field, val) {
+  if (!uiState.stmtCustomRows[idx]) return;
+  uiState.stmtCustomRows[idx][field] = field === 'total' ? Math.max(0, Number(val || 0)) : val;
+  onV177StmtRowsChanged();
+}
+
+function addV177StmtCustomRow() {
+  playSound('tap');
+  uiState.stmtCustomRows.push({
+    uid: makeId('SROW', 4),
+    included: true,
+    date: fmtShortDate(todayYMD()),
+    label: 'Custom Item / Adjustment',
+    total: 0,
+    allPaid: false
+  });
+  renderV177StmtRowsEditor();
+  onV177StmtRowsChanged();
+}
+
+function removeV177StmtRow(idx) {
+  playSound('tap');
+  uiState.stmtCustomRows.splice(idx, 1);
+  renderV177StmtRowsEditor();
+  onV177StmtRowsChanged();
+}
+
+function onV177StmtRowsChanged() {
+  const syncChk = document.getElementById('stmtSyncTotalFromRows');
+  if (syncChk && syncChk.checked && (uiState.billingMode === 'unpaid' || uiState.billingMode === 'all')) {
+    const checkedSum = (uiState.stmtCustomRows || [])
+      .filter(r => r.included)
+      .reduce((s, r) => s + Number(r.total || 0), 0);
+    const cust = appState.customers.find(c => c.id === uiState.billingCustomerId);
+    const paidDeduction = (uiState.billingMode === 'all' && cust) ? Number(cust.totalPaid || 0) : 0;
+    const netPortion = Math.max(0, Math.round(((checkedSum - paidDeduction) + Number.EPSILON) * 100) / 100);
+    uiState.stmtPortionMode = 'custom';
+    const amtInp = document.getElementById('stmtEditCustomAmount');
+    if (amtInp) amtInp.value = netPortion;
+    syncV177PortionButtons();
+  }
+  renderBillingCanvas();
+}
+
+function syncV177PortionButtons() {
+  const pm = uiState.stmtPortionMode || 'full';
+  const bFull = document.getElementById('btnStmtPortionFull');
+  const bHalf = document.getElementById('btnStmtPortionHalf');
+  const bCust = document.getElementById('btnStmtPortionCustom');
+  const wrap = document.getElementById('stmtCustomAmountWrap');
+  if (bFull) bFull.classList.toggle('active', pm === 'full');
+  if (bHalf) bHalf.classList.toggle('active', pm === 'half');
+  if (bCust) bCust.classList.toggle('active', pm === 'custom');
+  if (wrap) wrap.style.display = (pm === 'half' || pm === 'custom') ? 'block' : 'none';
+  updateV177PortionHints();
+}
+
+function updateV177PortionHints() {
+  const cust = appState.customers.find(c => c.id === uiState.billingCustomerId);
+  if (!cust) return;
+  const fullBal = Math.max(0, Number(cust.balance || 0));
+  const billed = getV177EffectiveBilledAmount(cust);
+  const rem = Math.max(0, Math.round(((fullBal - billed) + Number.EPSILON) * 100) / 100);
+  const fullHint = document.getElementById('stmtEditFullBalHint');
+  const remHint = document.getElementById('stmtEditRemHint');
+  if (fullHint) fullHint.textContent = `Full: ${fmtPeso(fullBal)}`;
+  if (remHint) remHint.textContent = rem > 0.005 ? `Rem: ${fmtPeso(rem)}` : 'Full settled';
+
+  const custPill = document.getElementById('v175StmtCustPill');
+  const dispName = ((document.getElementById('stmtEditCustName') || {}).value || '').trim() || cust.name;
+  if (custPill) {
+    custPill.textContent = `${dispName} • ${fmtPeso(billed)}`;
+  }
+}
+
+function setStmtPortionMode(pm) {
+  playSound('tap');
+  const cust = appState.customers.find(c => c.id === uiState.billingCustomerId);
+  const fullBal = cust ? Math.max(0, Number(cust.balance || 0)) : 0;
+  uiState.stmtPortionMode = pm;
+  const amtInp = document.getElementById('stmtEditCustomAmount');
+  if (pm === 'half' && amtInp) {
+    amtInp.value = Math.round(((fullBal / 2) + Number.EPSILON) * 100) / 100;
+  } else if (pm === 'custom' && amtInp && !amtInp.value) {
+    amtInp.value = fullBal;
+  }
+  syncV177PortionButtons();
+  renderBillingCanvas();
+}
+
+function onV177CustomAmountInput() {
+  uiState.stmtPortionMode = 'custom';
+  syncV177PortionButtons();
+  renderBillingCanvas();
+}
+
+function setStmtQuickCutoff(dayNum) {
+  playSound('tap');
+  setQuickCutoffDate('stmtEditDueDate', dayNum);
+  onV177StmtFieldEdit();
+}
+
+function onV177StmtFieldEdit() {
+  updateV177PortionHints();
+  renderBillingCanvas();
+}
+
+function toggleV177EditPortionFocus() {
+  playSound('tap');
+  const acc = document.getElementById('v175StmtCustomizeAcc');
+  const btn = document.getElementById('btnV177ToggleStmtEdit');
+  if (!acc) return;
+  const isOpen = acc.classList.contains('open');
+  if (!isOpen) {
+    toggleV175StmtCustomize(true);
+    if (btn) btn.classList.add('active');
+    setTimeout(() => {
+      const inp = document.getElementById('stmtEditCustName');
+      if (inp) { inp.focus(); inp.select(); }
+    }, 60);
+  } else {
+    if (window.innerWidth < 768) {
+      toggleV175StmtCustomize(false);
+      if (btn) btn.classList.remove('active');
+    } else {
+      const inp = document.getElementById('stmtEditCustName');
+      if (inp) { inp.focus(); inp.select(); }
+    }
+  }
+}
+
+function getV177EffectiveBilledAmount(cust) {
+  const fullBal = cust ? Math.max(0, Number(cust.balance || 0)) : 0;
+  const pm = uiState.stmtPortionMode || 'full';
+  if (pm === 'full') return fullBal;
+  const amtInp = document.getElementById('stmtEditCustomAmount');
+  const val = amtInp ? Number(amtInp.value || 0) : fullBal;
+  return Math.max(0, Math.round((val + Number.EPSILON) * 100) / 100);
+}
+
+function getV177EffectiveCustomerName(cust) {
+  const el = document.getElementById('stmtEditCustName');
+  const v = el ? el.value.trim() : '';
+  return v || (cust ? cust.name : 'Customer');
+}
+
+function getV177EffectiveDueYMD(cust) {
+  const el = document.getElementById('stmtEditDueDate');
+  const v = el ? el.value.trim() : '';
+  return v || (cust ? getCustomerUrgentDueDate(cust.id) : todayYMD());
+}
+
+function getV177EffectiveSubtitle(mode) {
+  const el = document.getElementById('stmtEditSubtitle');
+  const v = el ? el.value.trim() : '';
+  return v || getV177DefaultSubtitle(mode);
+}
+
+function resetV177StatementEdits() {
+  playSound('tap');
+  const cust = appState.customers.find(c => c.id === uiState.billingCustomerId);
+  if (!cust) return;
+  uiState.stmtPortionMode = 'full';
+  const nameInp = document.getElementById('stmtEditCustName');
+  const dueInp = document.getElementById('stmtEditDueDate');
+  const subInp = document.getElementById('stmtEditSubtitle');
+  const amtInp = document.getElementById('stmtEditCustomAmount');
+  if (nameInp) nameInp.value = cust.name || '';
+  if (dueInp) dueInp.value = getCustomerUrgentDueDate(cust.id) || '';
+  if (subInp) subInp.value = getV177DefaultSubtitle(uiState.billingMode);
+  if (amtInp) amtInp.value = Math.max(0, Number(cust.balance || 0));
+  uiState.stmtCustomRows = buildV177ItemizedRowsFromLedger(cust);
+  renderV177StmtRowsEditor();
+  syncV177PortionButtons();
+  renderBillingCanvas();
+  showToast('Statement reset to ledger defaults');
+}
+
+// Hook into openBillingCardModal & setBillingMode so editable fields stay initialized
+const _v177OrigOpenBilling = openBillingCardModal;
+openBillingCardModal = function(customerId, initialMode) {
+  const startMode = initialMode || 'casualqr';
+  uiState.stmtPortionMode = 'full';
+  const cust = appState.customers.find(c => c.id === customerId);
+  const nameInp = document.getElementById('stmtEditCustName');
+  const dueInp = document.getElementById('stmtEditDueDate');
+  const subInp = document.getElementById('stmtEditSubtitle');
+  const amtInp = document.getElementById('stmtEditCustomAmount');
+  if (nameInp) nameInp.value = cust ? (cust.name || '') : '';
+  if (dueInp) dueInp.value = cust ? (getCustomerUrgentDueDate(cust.id) || '') : '';
+  if (subInp) subInp.value = getV177DefaultSubtitle(startMode);
+  if (amtInp) amtInp.value = cust ? Math.max(0, Number(cust.balance || 0)) : 0;
+
+  _v177OrigOpenBilling(customerId, startMode);
+
+  if (cust) {
+    uiState.stmtCustomRows = buildV177ItemizedRowsFromLedger(cust);
+    renderV177StmtRowsEditor();
+  }
+  syncV177PortionButtons();
+  const editBtn = document.getElementById('btnV177ToggleStmtEdit');
+  if (editBtn) editBtn.classList.toggle('active', window.innerWidth >= 768);
+};
+
+const _v177OrigSetBillingMode = setBillingMode;
+setBillingMode = function(mode) {
+  const prevSub = ((document.getElementById('stmtEditSubtitle') || {}).value || '').trim();
+  const wasDefaultSub = !prevSub || [
+    'SCAN TO PAY • UTANG CARD',
+    'COMPACT BALANCE SUMMARY',
+    'FRIENDLY PAYDAY REMINDER',
+    'ITEMIZED ACCOUNT STATEMENT'
+  ].includes(prevSub);
+
+  _v177OrigSetBillingMode(mode);
+
+  const subInp = document.getElementById('stmtEditSubtitle');
+  if (subInp && wasDefaultSub) {
+    subInp.value = getV177DefaultSubtitle(mode);
+  }
+  const itemWrap = document.getElementById('stmtItemizedEditorWrap');
+  const isItemized = (mode === 'unpaid' || mode === 'all');
+  if (itemWrap) itemWrap.style.display = isItemized ? 'block' : 'none';
+  if (isItemized) {
+    const cust = appState.customers.find(c => c.id === uiState.billingCustomerId);
+    if (cust) {
+      uiState.stmtCustomRows = buildV177ItemizedRowsFromLedger(cust);
+      renderV177StmtRowsEditor();
+    }
+  }
+  renderBillingCanvas();
+};
+
+const _v177OrigSetBillingRange = setBillingRange;
+setBillingRange = function(range) {
+  _v177OrigSetBillingRange(range);
+  const cust = appState.customers.find(c => c.id === uiState.billingCustomerId);
+  if (cust && (uiState.billingMode === 'unpaid' || uiState.billingMode === 'all')) {
+    uiState.stmtCustomRows = buildV177ItemizedRowsFromLedger(cust);
+    renderV177StmtRowsEditor();
+    renderBillingCanvas();
+  }
+};
+
+// Unified v17.7 Statement Renderer supporting Editable Name, Due Date, Subtitle, Portion & Line Items
+renderBillingCanvas = function() {
+  const cust = appState.customers.find(c => c.id === uiState.billingCustomerId);
+  if (!cust) return;
+
+  const mode = uiState.billingMode;
+  const includeQr = document.getElementById('billIncludeQr') ? document.getElementById('billIncludeQr').checked : true;
+  const showPayments = document.getElementById('billShowPayments') ? document.getElementById('billShowPayments').checked : true;
+  const showPhone = document.getElementById('billShowPhone') ? document.getElementById('billShowPhone').checked : true;
+  const selectedQrAccId = document.getElementById('billQrAccountSelect').value;
+  const msg = document.getElementById('billMessageInput').value.trim();
+
+  const effName = getV177EffectiveCustomerName(cust);
+  const effDueYmd = getV177EffectiveDueYMD(cust);
+  const dueStr = fmtFullDate(effDueYmd);
+  const fullBal = Math.max(0, Number(cust.balance || 0));
+  const billedAmt = getV177EffectiveBilledAmount(cust);
+  const isPartialPortion = (uiState.stmtPortionMode !== 'full') && Math.abs(billedAmt - fullBal) > 0.005;
+  const isOver = billedAmt > 0 && effDueYmd < todayYMD();
+  const subtitleTxt = getV177EffectiveSubtitle(mode).toUpperCase();
+
+  document.getElementById('billQrAccWrap').style.display = includeQr ? 'block' : 'none';
+
+  const stmtPool = (uiState.stmtDraftAccounts && uiState.stmtDraftAccounts.length)
+    ? uiState.stmtDraftAccounts.filter(a => uiState.stmtSelectedIds[a.id] && String(a.details || '').trim() !== '')
+    : getActivePaymentAccounts().filter(a => String(a.details || '').trim() !== '');
+  const activePayLines = stmtPool.map(a => {
+    const holder = appState.settings.hideAccountNames === false ? String(a.accountName || '').trim() : '';
+    return {
+      primary: `${a.label} • ${a.details}`,
+      secondary: holder ? `${a.type || 'Account'} • ${holder}` : ''
+    };
+  });
+  if (activePayLines.length === 0) {
+    const ep = String(appState.settings.epayAccount || 'GCash • 0995 600 0359').replace(/\s*-\s*/, ' • ');
+    activePayLines.push({ primary: ep, secondary: '' });
+  }
+
+  // MODE A: QR CARD & COMPACT BALANCE CARD
+  if (mode === 'casualqr' || mode === 'compact') {
+    const accs = (uiState.stmtDraftAccounts && uiState.stmtDraftAccounts.length)
+      ? uiState.stmtDraftAccounts.filter(a => uiState.stmtSelectedIds[a.id] || a.id === selectedQrAccId)
+      : getActivePaymentAccounts();
+    const qrAcc = accs.find(a => a.id === selectedQrAccId) || accs[0] || (appState.settings.paymentAccounts || [])[0];
+    const qrSrc = (qrAcc && getAccountQrDataUrl(qrAcc.id)) || getPrimaryQrDataUrl();
+
+    const W = 900;
+    const isBigQr = (mode === 'casualqr') && includeQr;
+    const H = isBigQr ? 740 : 475;
+    const canvas = document.getElementById('billingCanvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    const headerH = 144;
+    const hGrad = ctx.createLinearGradient(0, 0, W, headerH);
+    hGrad.addColorStop(0, '#0f172a');
+    hGrad.addColorStop(1, '#1e293b');
+    ctx.fillStyle = hGrad;
+    ctx.fillRect(0, 0, W, headerH);
+
+    ctx.fillStyle = isOver ? '#ef4444' : '#f97316';
+    ctx.fillRect(0, headerH - 6, W, 6);
+
+    const padX = 48;
+    const boxW = W - padX * 2;
+    drawCanvasLogo(ctx, padX + 42, headerH / 2 - 2, 36);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText(String(appState.settings.canteenName || 'NICHEL KARENDERYA').toUpperCase(), padX + 100, headerH / 2 - 16, boxW - 260);
+
+    ctx.fillStyle = '#fdba74';
+    ctx.font = '700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText(subtitleTxt, padX + 100, headerH / 2 + 18, boxW - 260);
+
+    const idPillW = 148;
+    roundRectPath(ctx, W - padX - idPillW, (headerH - 36) / 2, idPillW, 36, 18);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+    ctx.fill();
+    ctx.fillStyle = '#e2e8f0';
+    ctx.textAlign = 'center';
+    ctx.font = '700 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText(cust.id, W - padX - idPillW / 2, headerH / 2 + 1);
+
+    let y = headerH + 20;
+    const heroH = 148;
+    roundRectPath(ctx, padX, y, boxW, heroH, 22);
+    ctx.fillStyle = '#fff7ed';
+    ctx.fill();
+    ctx.strokeStyle = '#fdba74';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    const balStr = fmtPeso(billedAmt);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#9a3412';
+    ctx.font = '800 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText(isPartialPortion ? 'PORTION TO PAY TODAY' : 'TOTAL AMOUNT TO PAY', W - padX - 24, y + 36);
+
+    let balFont = 52;
+    ctx.font = `900 ${balFont}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+    while (ctx.measureText(balStr).width > 330 && balFont > 34) {
+      balFont -= 2;
+      ctx.font = `900 ${balFont}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+    }
+    ctx.fillStyle = '#c2410c';
+    ctx.fillText(balStr, W - padX - 24, y + (isPartialPortion ? 84 : 96));
+
+    if (isPartialPortion) {
+      const remAfter = Math.max(0, Math.round(((fullBal - billedAmt) + Number.EPSILON) * 100) / 100);
+      ctx.fillStyle = '#7c2d12';
+      ctx.font = '700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`Full: ${fmtPeso(fullBal)} • Rem: ${fmtPeso(remAfter)}`, W - padX - 24, y + 124);
+    }
+
+    const leftMaxW = boxW - 370;
+    let cNameFont = 28;
+    ctx.textAlign = 'left';
+    ctx.font = `800 ${cNameFont}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+    while (ctx.measureText(effName).width > leftMaxW && cNameFont > 19) {
+      cNameFont -= 2;
+      ctx.font = `800 ${cNameFont}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+    }
+    ctx.fillStyle = '#0f172a';
+    ctx.fillText(effName, padX + 24, y + 38, leftMaxW);
+
+    if (showPhone && cust.phone) {
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(cust.phone, padX + 24, y + 70, leftMaxW);
+    }
+
+    const duePillText = `${isOver ? 'OVERDUE' : 'Due'}: ${dueStr}`;
+    ctx.font = '800 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    const dueBadgeW = Math.min(leftMaxW, Math.max(210, ctx.measureText(duePillText).width + 32));
+    const dueY = (showPhone && cust.phone) ? (y + 92) : (y + 76);
+    roundRectPath(ctx, padX + 24, dueY, dueBadgeW, 38, 19);
+    ctx.fillStyle = isOver ? '#fee2e2' : '#ffedd5';
+    ctx.fill();
+    ctx.fillStyle = isOver ? '#b91c1c' : '#9a3412';
+    ctx.textAlign = 'center';
+    ctx.fillText(duePillText, padX + 24 + dueBadgeW / 2, dueY + 20);
+
+    y += heroH + 18;
+
+    const drawFooterMsg = (msgY) => {
+      if (!msg) return;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#64748b';
+      ctx.font = 'italic 600 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      const lines = wrapTextLines(ctx, msg, boxW - 32);
+      lines.slice(0, 2).forEach((ln, idx) => ctx.fillText(ln, W / 2, msgY + idx * 24));
+    };
+
+    if (isBigQr) {
+      const panelH = 310;
+      roundRectPath(ctx, padX, y, boxW, panelH, 22);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fill();
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      const qrBoxS = 254;
+      const qx = padX + 24;
+      const qy = y + 16;
+      roundRectPath(ctx, qx, qy, qrBoxS, qrBoxS, 18);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const qrTitle = qrAcc && qrAcc.label ? `SCAN VIA ${qrAcc.label.toUpperCase()}` : 'SCAN QR TO PAY';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ea580c';
+      ctx.font = '900 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(qrTitle, qx + qrBoxS / 2, qy + qrBoxS + 22);
+
+      const rx = qx + qrBoxS + 30;
+      const rMaxW = W - padX - rx - 18;
+      let ry = y + 36;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#64748b';
+      ctx.font = '800 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('PAYMENT CHANNELS', rx, ry);
+      ry += 34;
+
+      const visibleAccs = accs.filter(a => a.details).slice(0, 3);
+      if (!visibleAccs.length) {
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(String(appState.settings.epayAccount || 'GCash • 09956000359'), rx, ry, rMaxW);
+        ry += 42;
+      } else {
+        visibleAccs.forEach(a => {
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 23px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.fillText(`${a.label}: ${a.details}`, rx, ry, rMaxW);
+          ry += 25;
+          const holder = appState.settings.hideAccountNames === false ? String(a.accountName || '').trim() : '';
+          ctx.fillStyle = '#64748b';
+          ctx.font = '600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.fillText(holder ? `${a.type || 'Account'} • ${holder}` : (a.type || 'E-Wallet / Bank'), rx, ry, rMaxW);
+          ry += 34;
+        });
+      }
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`Issued ${fmtFullDate(todayYMD())} • Ref ${cust.id}`, rx, y + panelH - 24, rMaxW);
+
+      drawFooterMsg(y + panelH + 34);
+
+      const finishQr = () => {
+        document.getElementById('billingPreviewImg').src = canvas.toDataURL('image/png');
+        const _pb = document.getElementById('v175StmtPreviewBox');
+        if (_pb) _pb.scrollTop = 0;
+      };
+      if (qrSrc) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, qx + 14, qy + 14, qrBoxS - 28, qrBoxS - 28);
+          finishQr();
+        };
+        img.onerror = () => {
+          drawFallbackQrBox(ctx, qx + 20, qy + 20, qrBoxS - 40);
+          finishQr();
+        };
+        img.src = qrSrc;
+      } else {
+        drawFallbackQrBox(ctx, qx + 20, qy + 20, qrBoxS - 40);
+        finishQr();
+      }
+    } else {
+      ctx.textAlign = 'center';
+      let py = y + 20;
+      const visibleAccs = accs.filter(a => a.details).slice(0, 2);
+      if (!visibleAccs.length) {
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(String(appState.settings.epayAccount || 'GCash • 09956000359'), W / 2, py);
+        py += 34;
+      } else {
+        visibleAccs.forEach(a => {
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.fillText(`${a.label}: ${a.details}`, W / 2, py);
+          py += 32;
+        });
+      }
+      drawFooterMsg(py + 12);
+      document.getElementById('billingPreviewImg').src = canvas.toDataURL('image/png');
+      const _pb = document.getElementById('v175StmtPreviewBox');
+      if (_pb) _pb.scrollTop = 0;
+    }
+    return;
+  }
+
+  // MODE B: QUICK PAY
+  if (mode === 'quickpay') {
+    const proxyCust = Object.assign({}, cust, { name: effName, balance: billedAmt });
+    renderQuickPayCanvas(proxyCust, includeQr, showPhone, selectedQrAccId, msg, activePayLines);
+    return;
+  }
+
+  // MODE C: ITEMIZED PAST DUE & HISTORY (Uses Editable Statement Rows)
+  const range = uiState.billingRange;
+  const dateFrom = range === 'all' ? '' : (document.getElementById('billDateFrom').value || '');
+  const dateTo = range === 'all' ? '' : (document.getElementById('billDateTo').value || '');
+
+  const allCustOrders = appState.orders
+    .filter(o => o.customerId === cust.id && String(o.method || '').toLowerCase() === 'credit' && String(o.status || '').toLowerCase() !== 'voided')
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+  const allCustPayments = appState.payments
+    .filter(p => p.customerId === cust.id)
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+  let priorBalance = 0;
+  if (dateFrom) {
+    const priorCharges = allCustOrders.filter(o => o.date && o.date < dateFrom).reduce((s, o) => s + Number(o.total || 0), 0);
+    const priorPaid = allCustPayments.filter(p => p.date && p.date < dateFrom).reduce((s, p) => s + Number(p.amount || 0), 0);
+    priorBalance = Math.max(0, Math.round(((priorCharges - priorPaid) + Number.EPSILON) * 100) / 100);
+  }
+
+  const inRange = dt => {
+    if (dateFrom && dt && dt < dateFrom) return false;
+    if (dateTo && dt && dt > dateTo) return false;
+    return true;
+  };
+
+  const periodPayments = (showPayments && mode === 'all')
+    ? allCustPayments.filter(p => inRange(p.date))
+    : [];
+
+  const rows = (uiState.stmtCustomRows || [])
+    .filter(r => r.included)
+    .map(r => {
+      let label = String(r.label || 'Item').trim();
+      if (label.length > 36) label = label.slice(0, 34) + '…';
+      return {
+        date: String(r.date || '').trim() || fmtShortDate(todayYMD()),
+        label: label,
+        total: Number(r.total || 0),
+        allPaid: !!r.allPaid
+      };
+    });
+
+  let periodLabel = 'All-Time Account History';
+  if (dateFrom && dateTo) periodLabel = `Period: ${fmtShortDate(dateFrom)} – ${fmtFullDate(dateTo)}`;
+  else if (dateFrom) periodLabel = `From: ${fmtFullDate(dateFrom)}`;
+  else if (dateTo) periodLabel = `Up to: ${fmtFullDate(dateTo)}`;
+  if (mode === 'unpaid') periodLabel += ' • Unpaid Only';
+
+  const checkedChargesSum = Math.round((rows.reduce((s, r) => s + Number(r.total || 0), 0) + Number.EPSILON) * 100) / 100;
+  const periodPaidSum = Math.round((allCustPayments.filter(p => inRange(p.date)).reduce((s, p) => s + Number(p.amount || 0), 0) + Number.EPSILON) * 100) / 100;
+
+  const summaryLines = [];
+  if (dateFrom && priorBalance > 0.005) {
+    summaryLines.push({ label: `Previous Balance (before ${fmtShortDate(dateFrom)})`, value: fmtPeso(priorBalance), isNeg: false });
+  }
+  summaryLines.push({
+    label: mode === 'unpaid' ? 'Selected Unpaid Charges' : (dateFrom || dateTo ? 'Charges (This Period)' : 'Total Charges'),
+    value: fmtPeso(checkedChargesSum),
+    isNeg: false
+  });
+  const shownPaidVal = (dateFrom || dateTo) ? periodPaidSum : cust.totalPaid;
+  if (mode === 'all' && shownPaidVal > 0.005) {
+    summaryLines.push({
+      label: (dateFrom || dateTo) ? 'Payments (This Period)' : 'Total Payments',
+      value: '−' + fmtPeso(shownPaidVal),
+      isNeg: true
+    });
+  }
+  if (isPartialPortion) {
+    summaryLines.push({
+      label: 'Full Account Balance',
+      value: fmtPeso(fullBal),
+      isNeg: false
+    });
+  }
+
+  const W = 900;
+  const headerH = 166;
+  const custBarH = 84;
+  const periodBarH = 36;
+  const sectionHdrH = 28;
+  const rowH = 42;
+  const payRowH = 40;
+  const chargesH = sectionHdrH + Math.max(1, rows.length) * rowH + 8;
+  const paySectionH = periodPayments.length > 0 ? (12 + sectionHdrH + periodPayments.length * payRowH + 6) : 0;
+  const summaryH = 34 + summaryLines.length * 32 + 18 + 52;
+
+  const shownPayLines = activePayLines.slice(0, 3);
+  const payBlockH = shownPayLines.reduce((acc, p) => acc + (p.secondary ? 48 : 32), 0);
+  const msgBlockH = msg ? 64 : 8;
+  const rightFooterH = payBlockH + 34 + msgBlockH;
+  const footerH = Math.max(includeQr ? 182 : 114, rightFooterH + 14);
+  const H = headerH + 16 + custBarH + 8 + periodBarH + 12 + chargesH + paySectionH + 14 + summaryH + 18 + footerH + 16;
+
+  const canvas = document.getElementById('billingCanvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  const hGrad = ctx.createLinearGradient(0, 0, W, headerH);
+  hGrad.addColorStop(0, '#ff9424');
+  hGrad.addColorStop(1, '#ff5422');
+  ctx.fillStyle = hGrad;
+  ctx.fillRect(0, 0, W, headerH);
+
+  const padX = 48;
+  const contentW = W - padX * 2;
+  drawCanvasLogo(ctx, padX + 44, headerH / 2, 38);
+
+  const storeName = String(appState.settings.canteenName || 'NICHEL KARENDERYA').toUpperCase();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(storeName, padX + 104, headerH / 2 - 16, contentW - 350);
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+  ctx.font = '700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText(subtitleTxt, padX + 104, headerH / 2 + 20, contentW - 350);
+
+  const pillW = 236, pillH = 38;
+  roundRectPath(ctx, W - padX - pillW, (headerH - pillH) / 2, pillW, pillH, 19);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
+  ctx.fill();
+  ctx.fillStyle = '#c2410c';
+  ctx.textAlign = 'center';
+  ctx.font = '900 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText('UTANG STATEMENT', W - padX - pillW / 2, headerH / 2 + 1);
+
+  let y = headerH + 16;
+  roundRectPath(ctx, padX, y, contentW, custBarH, 18);
+  ctx.fillStyle = '#1e293b';
+  ctx.fill();
+
+  const duePillStr = 'Due ' + dueStr;
+  ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  const dueW = Math.max(230, ctx.measureText(duePillStr).width + 36);
+  const maxNameW = contentW - dueW - 56;
+  let nameFontSize = 28;
+  ctx.font = `800 ${nameFontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  while (ctx.measureText(effName).width > maxNameW && nameFontSize > 18) {
+    nameFontSize -= 2;
+    ctx.font = `800 ${nameFontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  }
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(effName, padX + 22, y + 30, maxNameW);
+
+  const custMetaStr = (showPhone && cust.phone) ? `${cust.id}  •  ${cust.phone}` : cust.id;
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText(custMetaStr, padX + 22, y + 60, maxNameW);
+
+  roundRectPath(ctx, W - padX - dueW - 14, y + 18, dueW, 48, 24);
+  ctx.fillStyle = isOver ? '#fecaca' : '#fdb97d';
+  ctx.fill();
+  ctx.fillStyle = isOver ? '#991b1b' : '#9a3412';
+  ctx.textAlign = 'center';
+  ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText(duePillStr, W - padX - dueW / 2 - 14, y + 43);
+
+  y += custBarH + 8;
+  roundRectPath(ctx, padX, y, contentW, periodBarH, 10);
+  ctx.fillStyle = '#f8fafc';
+  ctx.fill();
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#334155';
+  ctx.font = '700 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText(periodLabel, padX + 16, y + periodBarH / 2);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#64748b';
+  ctx.font = '600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText('Issued ' + fmtFullDate(todayYMD()), W - padX - 16, y + periodBarH / 2);
+
+  y += periodBarH + 12;
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#ea580c';
+  ctx.font = '800 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText(mode === 'unpaid' ? 'UNPAID CHARGES' : 'CHARGES HISTORY', padX + 6, y + 12);
+  y += sectionHdrH;
+
+  if (rows.length === 0) {
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#64748b';
+    ctx.font = '500 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText('No Utang charges selected for this statement.', W / 2, y + 20);
+    y += rowH;
+  } else {
+    rows.forEach((row, i) => {
+      const cy = y + 20;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(row.date, padX + 6, cy);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('—', padX + 94, cy);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(row.label, padX + 126, cy);
+
+      const priceStr = fmtPeso(row.total);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = (mode === 'all' && row.allPaid) ? '#059669' : '#0f172a';
+      ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(priceStr, W - padX - 6, cy);
+
+      const lblEnd = padX + 126 + ctx.measureText(row.label).width + 12;
+      const prStart = W - padX - 6 - ctx.measureText(priceStr).width - 12;
+      if (prStart > lblEnd + 14) {
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(lblEnd, cy);
+        ctx.lineTo(prStart, cy);
+        ctx.stroke();
+      }
+      if (i < rows.length - 1) {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX, y + rowH);
+        ctx.lineTo(W - padX, y + rowH);
+        ctx.stroke();
+      }
+      y += rowH;
+    });
+  }
+  y += 8;
+
+  if (periodPayments.length > 0) {
+    y += 12;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#059669';
+    ctx.font = '800 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText('PAYMENT HISTORY', padX + 6, y + 12);
+    y += sectionHdrH;
+
+    periodPayments.forEach((p, i) => {
+      const cy = y + 19;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(fmtShortDate(p.date), padX + 6, cy);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('—', padX + 94, cy);
+
+      const pLabel = 'Payment Received' + (p.operator ? ` (${p.operator})` : '');
+      ctx.fillStyle = '#065f46';
+      ctx.font = '600 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(pLabel, padX + 126, cy);
+
+      const amtStr = '−' + fmtPeso(p.amount);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#059669';
+      ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(amtStr, W - padX - 6, cy);
+
+      if (i < periodPayments.length - 1) {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX, y + payRowH);
+        ctx.lineTo(W - padX, y + payRowH);
+        ctx.stroke();
+      }
+      y += payRowH;
+    });
+    y += 6;
+  }
+
+  y += 14;
+  roundRectPath(ctx, padX, y, contentW, summaryH, 16);
+  const sGrad = ctx.createLinearGradient(padX, y, padX + contentW, y + summaryH);
+  sGrad.addColorStop(0, '#ffd4a6');
+  sGrad.addColorStop(1, '#ffbe82');
+  ctx.fillStyle = sGrad;
+  ctx.fill();
+
+  let sy = y + 28;
+  summaryLines.forEach(sl => {
+    ctx.font = '600 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillStyle = sl.isNeg ? '#065f46' : '#1e293b';
+    ctx.textAlign = 'left';
+    ctx.fillText(sl.label, padX + 24, sy);
+    ctx.textAlign = 'right';
+    ctx.fillText(sl.value, W - padX - 24, sy);
+    sy += 32;
+  });
+
+  sy -= 6;
+  ctx.strokeStyle = '#ea580c';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(padX + 20, sy);
+  ctx.lineTo(W - padX - 20, sy);
+  ctx.stroke();
+
+  sy += 36;
+  ctx.fillStyle = '#d9480f';
+  ctx.font = '800 27px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(isPartialPortion ? 'PORTION DUE TODAY' : 'TOTAL BALANCE DUE', padX + 24, sy);
+  ctx.textAlign = 'right';
+  ctx.font = '900 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText(fmtPeso(billedAmt), W - padX - 24, sy);
+
+  const fy = y + summaryH + 18;
+  const finalizePreview = () => {
+    const textX = includeQr ? (padX + 168) : padX + 6;
+    const textMaxW = W - padX - textX;
+    let ty = fy + 16;
+
+    ctx.textAlign = 'left';
+    shownPayLines.forEach(pl => {
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(pl.primary, textX, ty, textMaxW);
+      if (pl.secondary) {
+        ty += 22;
+        ctx.fillStyle = '#64748b';
+        ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(pl.secondary, textX, ty, textMaxW);
+        ty += 26;
+      } else {
+        ty += 32;
+      }
+    });
+
+    ctx.fillStyle = '#334155';
+    ctx.font = '700 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText('Ref: ' + cust.id, textX, ty + 2);
+    ty += 30;
+
+    if (msg) {
+      ctx.fillStyle = '#c2410c';
+      ctx.font = 'italic 500 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      const lines = wrapTextLines(ctx, msg, textMaxW);
+      lines.slice(0, 2).forEach((ln, idx) => {
+        ctx.fillText(ln, textX, ty + idx * 25);
+      });
+    }
+
+    document.getElementById('billingPreviewImg').src = canvas.toDataURL('image/png');
+    const _pb = document.getElementById('v175StmtPreviewBox');
+    if (_pb) _pb.scrollTop = 0;
+  };
+
+  if (includeQr) {
+    const qrSrc = (selectedQrAccId && getAccountQrDataUrl(selectedQrAccId)) || getPrimaryQrDataUrl();
+    const qSize = 148;
+    const qx = padX + 4;
+    const qy = fy + 4;
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#334155';
+    ctx.font = '700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText('Scan to Pay', qx + qSize / 2, qy + qSize + 20);
+
+    if (qrSrc) {
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, qx, qy, qSize, qSize);
+        finalizePreview();
+      };
+      img.onerror = () => {
+        drawFallbackQrBox(ctx, qx, qy, qSize);
+        finalizePreview();
+      };
+      img.src = qrSrc;
+    } else {
+      drawFallbackQrBox(ctx, qx, qy, qSize);
+      finalizePreview();
+    }
+  } else {
+    finalizePreview();
+  }
+};
+
+// Pre-fill edited partial portion into Record Utang Payment modal when tapping Confirm & Record
+const _v177OrigConfirmPaidFromCard = openConfirmPaidFromCard;
+openConfirmPaidFromCard = function() {
+  const cid = uiState.billingCustomerId;
+  const cust = appState.customers.find(c => c.id === cid);
+  const billedAmt = cust ? getV177EffectiveBilledAmount(cust) : 0;
+  const isCustomPortion = cust && (uiState.stmtPortionMode !== 'full') && billedAmt > 0 && Math.abs(billedAmt - Number(cust.balance || 0)) > 0.005;
+
+  _v177OrigConfirmPaidFromCard();
+
+  if (isCustomPortion) {
+    const payInp = document.getElementById('payAmountInput');
+    if (payInp) {
+      payInp.value = billedAmt;
+      if (typeof onPayAmountInputChange === 'function') onPayAmountInputChange();
+    }
+  }
+};
+
+
+/* ============================================================================
+   v17.8 — ONE-GLANCE PORTION HINTS, NO-X TAP ROWS & FULL SAVE/SYNC PORTION
+   ============================================================================ */
+uiState.stmtQuickHintVal = null;
+
+function syncV178PortionHintHighlights() {
+  const pm = uiState.stmtPortionMode || 'full';
+  const hv = uiState.stmtQuickHintVal;
+  const bFull = document.getElementById('btnStmtPortionFull');
+  const bHalf = document.getElementById('btnStmtPortionHalf');
+  const bCust = document.getElementById('btnStmtPortionCustom');
+  const b100 = document.getElementById('btnStmtHint100');
+  const b200 = document.getElementById('btnStmtHint200');
+  const b500 = document.getElementById('btnStmtHint500');
+
+  if (bFull) bFull.classList.toggle('active', pm === 'full');
+  if (bHalf) bHalf.classList.toggle('active', pm === 'half');
+  if (b100) b100.classList.toggle('active', pm === 'custom' && hv === 100);
+  if (b200) b200.classList.toggle('active', pm === 'custom' && hv === 200);
+  if (b500) b500.classList.toggle('active', pm === 'custom' && hv === 500);
+  if (bCust) bCust.classList.toggle('active', pm === 'custom' && ![100, 200, 500].includes(hv));
+}
+
+function applyStmtQuickPortionHint(pesoAmt) {
+  playSound('tap');
+  const cust = appState.customers.find(c => c.id === uiState.billingCustomerId);
+  const fullBal = cust ? Math.max(0, Number(cust.balance || 0)) : 0;
+  const target = fullBal > 0 ? Math.min(fullBal, Number(pesoAmt || 0)) : Number(pesoAmt || 0);
+  uiState.stmtPortionMode = 'custom';
+  uiState.stmtQuickHintVal = Number(pesoAmt || 0);
+  const amtInp = document.getElementById('stmtEditCustomAmount');
+  if (amtInp) amtInp.value = Math.round((target + Number.EPSILON) * 100) / 100;
+  syncV177PortionButtons();
+  syncV178PortionHintHighlights();
+  renderBillingCanvas();
+}
+
+const _v178OrigSetStmtPortionMode = setStmtPortionMode;
+setStmtPortionMode = function(pm) {
+  uiState.stmtQuickHintVal = null;
+  const cust = appState.customers.find(c => c.id === uiState.billingCustomerId);
+  const fullBal = cust ? Math.max(0, Number(cust.balance || 0)) : 0;
+  const amtInp = document.getElementById('stmtEditCustomAmount');
+  if (pm === 'full' && amtInp) {
+    amtInp.value = fullBal;
+  }
+  _v178OrigSetStmtPortionMode(pm);
+  syncV178PortionHintHighlights();
+  if (pm === 'custom' && amtInp) {
+    setTimeout(() => { amtInp.focus(); amtInp.select(); }, 40);
+  }
+};
+
+const _v178OrigCustomAmtInput = onV177CustomAmountInput;
+onV177CustomAmountInput = function() {
+  uiState.stmtQuickHintVal = null;
+  _v178OrigCustomAmtInput();
+  syncV178PortionHintHighlights();
+};
+
+// Always keep custom amount input visible at one glance (no hidden jump)
+syncV177PortionButtons = function() {
+  syncV178PortionHintHighlights();
+  updateV177PortionHints();
+};
+
+// Render clean, tap-to-toggle line items WITHOUT cluttering X delete buttons
+renderV177StmtRowsEditor = function() {
+  const listEl = document.getElementById('v177StmtRowsList');
+  if (!listEl) return;
+  const rows = uiState.stmtCustomRows || [];
+  if (!rows.length) {
+    listEl.innerHTML = `<div style="font-size:11.5px;color:var(--text-muted);text-align:center;padding:8px;">No lines in this filter. Tap <strong>+ Line</strong> to add one.</div>`;
+    return;
+  }
+  listEl.innerHTML = rows.map((r, idx) => `
+    <div class="v177-stmt-line-row ${r.included ? '' : 'unchecked'}" onclick="toggleV177StmtRow(${idx}, ${!r.included})">
+      <input type="checkbox" class="v177-stmt-line-chk" ${r.included ? 'checked' : ''} onclick="event.stopPropagation();" onchange="toggleV177StmtRow(${idx}, this.checked)" title="Include line on statement" />
+      <input type="text" value="${escHtml(r.date)}" placeholder="Date" onclick="event.stopPropagation();" oninput="editV177StmtRow(${idx}, 'date', this.value)" />
+      <input type="text" value="${escHtml(r.label)}" placeholder="Dish / Description" onclick="event.stopPropagation();" oninput="editV177StmtRow(${idx}, 'label', this.value)" />
+      <input type="number" step="0.5" min="0" value="${escHtml(r.total)}" placeholder="0" onclick="event.stopPropagation();" oninput="editV177StmtRow(${idx}, 'total', this.value)" />
+    </div>
+  `).join('');
+};
+
+function toggleAllV177StmtRows(state) {
+  playSound('tap');
+  (uiState.stmtCustomRows || []).forEach(r => { r.included = !!state; });
+  renderV177StmtRowsEditor();
+  onV177StmtRowsChanged();
+}
+
+// Load saved statement portion automatically when opening a Suki's Utang Statement
+const _v178OrigOpenBilling = openBillingCardModal;
+openBillingCardModal = function(customerId, initialMode) {
+  _v178OrigOpenBilling(customerId, initialMode || 'casualqr');
+  // Keep editor expanded at one glance on both phones & tablets
+  toggleV175StmtCustomize(true);
+
+  const cust = appState.customers.find(c => c.id === customerId);
+  const savedPortions = (appState.settings && appState.settings.statementPortions) || {};
+  const saved = cust ? savedPortions[cust.id] : null;
+  const savedBadge = document.getElementById('v178PortionSavedBadge');
+
+  uiState.stmtQuickHintVal = null;
+  if (saved && cust && Number(cust.balance || 0) > 0.005) {
+    const fullBal = Number(cust.balance || 0);
+    const savedAmt = Math.min(fullBal, Math.max(0, Number(saved.billedAmount || fullBal)));
+    if (saved.customerName) document.getElementById('stmtEditCustName').value = saved.customerName;
+    if (saved.dueDate) document.getElementById('stmtEditDueDate').value = saved.dueDate;
+    if (saved.subtitle) document.getElementById('stmtEditSubtitle').value = saved.subtitle;
+    if (savedAmt > 0 && Math.abs(savedAmt - fullBal) > 0.005) {
+      uiState.stmtPortionMode = saved.portionMode === 'half' ? 'half' : 'custom';
+      document.getElementById('stmtEditCustomAmount').value = savedAmt;
+    } else {
+      uiState.stmtPortionMode = 'full';
+      document.getElementById('stmtEditCustomAmount').value = fullBal;
+    }
+    if (savedBadge) savedBadge.style.display = 'inline-block';
+  } else {
+    uiState.stmtPortionMode = 'full';
+    if (cust) document.getElementById('stmtEditCustomAmount').value = Math.max(0, Number(cust.balance || 0));
+    if (savedBadge) savedBadge.style.display = 'none';
+  }
+
+  syncV177PortionButtons();
+  renderBillingCanvas();
+};
+
+// Save & Sync the edited statement portion directly to local memory + Google Sheets
+async function saveStatementPortionAndSync() {
+  if (uiState.isSavingLock) return;
+  const cust = appState.customers.find(c => c.id === uiState.billingCustomerId);
+  if (!cust) return;
+
+  const effName = getV177EffectiveCustomerName(cust);
+  const effDueYmd = getV177EffectiveDueYMD(cust);
+  const fullBal = Math.max(0, Number(cust.balance || 0));
+  const billedAmt = getV177EffectiveBilledAmount(cust);
+  const subtitleTxt = getV177EffectiveSubtitle(uiState.billingMode);
+  const op = activeOperatorName();
+
+  if (billedAmt < 0) {
+    showToast('Enter a valid portion amount');
+    return;
+  }
+
+  showSavingLock('SAVING & SYNCING PORTION…', `Updating ${effName} (${fmtPeso(billedAmt)}) across your sheet…`, 'btnSaveStatementPortion');
+
+  // 1. Update local customer name & unpaid due dates immediately
+  if (effName && effName !== cust.name) {
+    cust.name = effName;
+    appState.orders.forEach(o => {
+      if (o.customerId === cust.id) o.customerName = effName;
+    });
+  }
+  if (effDueYmd) {
+    appState.orders.forEach(o => {
+      if (
+        o.customerId === cust.id &&
+        String(o.method || '').toLowerCase() === 'credit' &&
+        String(o.status || '').toLowerCase() === 'unpaid'
+      ) {
+        o.dueDate = effDueYmd;
+      }
+    });
+  }
+
+  // 2. Persist portion in appState.settings.statementPortions
+  if (!appState.settings.statementPortions || typeof appState.settings.statementPortions !== 'object') {
+    appState.settings.statementPortions = {};
+  }
+  appState.settings.statementPortions[cust.id] = {
+    customerId: cust.id,
+    customerName: effName,
+    dueDate: effDueYmd,
+    billedAmount: billedAmt,
+    fullBalance: fullBal,
+    portionMode: uiState.stmtPortionMode || 'full',
+    subtitle: subtitleTxt,
+    updatedBy: op,
+    updatedAt: nowStamp()
+  };
+
+  appState.auditLogs.push({
+    id: makeId('LOG', 5),
+    timestamp: nowStamp(),
+    category: 'debt',
+    badge: 'PORTION SAVED',
+    title: `${effName} — Statement portion ${fmtPeso(billedAmt)} saved`,
+    details: `Billed: ${fmtPeso(billedAmt)} of ${fmtPeso(fullBal)}${effDueYmd ? ' • Due: ' + effDueYmd : ''}`,
+    reason: 'Statement Portion Edit',
+    verifiedBy: op,
+    refId: cust.id,
+    customerId: cust.id
+  });
+
+  // Also persist bank edits if checked
+  maybePersistStatementAccountsToDefaults();
+
+  const payload = {
+    customerId: cust.id,
+    customerName: effName,
+    dueDate: effDueYmd,
+    billedAmount: billedAmt,
+    fullBalance: fullBal,
+    portionMode: uiState.stmtPortionMode || 'full',
+    subtitle: subtitleTxt,
+    operator: op
+  };
+
+  const res = await enqueueAndAwaitSync('saveStatementPortion', [payload], 9000);
+  hideSavingLock('btnSaveStatementPortion');
+
+  const savedBadge = document.getElementById('v178PortionSavedBadge');
+  if (savedBadge) savedBadge.style.display = 'inline-block';
+
+  renderBillingCanvas();
+  renderLedger();
+  renderPosDueBanner();
+  renderHistory();
+  playSound('success');
+  showToast(res.synced
+    ? `Portion ${fmtPeso(billedAmt)} saved & synced to Sheet!`
+    : `Portion ${fmtPeso(billedAmt)} saved locally (will sync online)`);
+}
+
+
+/* ============================================================================
+   v18.0 FINAL RELEASE — EXACT TIME + "TAKEN BY" IN HISTORY/RECEIPTS/SHEETS,
+   INSTANT LOCAL & CLOUD QR/BANK SYNC, PAY-UTANG QR PREVIEW & EXCEL/CSV EXPORT
+   ============================================================================ */
+
+function nowTime12() {
+  const d = new Date();
+  let h = d.getHours();
+  const m = String(d.getMinutes()).padStart(2, '0');
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12;
+  if (h === 0) h = 12;
+  return `${h}:${m} ${ap}`;
+}
+
+function formatTime12FromAny(raw) {
+  if (!raw) return '';
+  const s = String(raw).trim();
+  if (/^\d{1,2}:\d{2}\s*(AM|PM)$/i.test(s)) {
+    return s.toUpperCase().replace(/\s+/, ' ');
+  }
+  const m = s.match(/(\d{1,2}):(\d{2})(?::\d{2})?$/);
+  if (m) {
+    let h = parseInt(m[1], 10);
+    const min = m[2];
+    const ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12;
+    if (h === 0) h = 12;
+    return `${h}:${min} ${ap}`;
+  }
+  return s;
+}
+
+function resolveRecordTime12(rec, refId) {
+  if (rec && rec.time) {
+    const formatted = formatTime12FromAny(rec.time);
+    if (formatted) return formatted;
+  }
+  const idToCheck = refId || (rec && rec.id);
+  if (idToCheck && Array.isArray(appState.auditLogs)) {
+    const matchLog = appState.auditLogs.find(l => l.refId === idToCheck && l.timestamp);
+    if (matchLog) {
+      const formatted = formatTime12FromAny(matchLog.timestamp);
+      if (formatted) return formatted;
+    }
+  }
+  return '';
+}
+
+function syncActiveTakerBadges() {
+  const taker = activeOperatorName();
+  document.querySelectorAll('.v18-active-taker-name').forEach(el => {
+    el.textContent = taker;
+  });
+}
+
+// Keep "Taken by" pills synced on every UI refresh / login
+const _v180OrigUpdateTopHeader = updateTopHeaderContext;
+updateTopHeaderContext = function() {
+  _v180OrigUpdateTopHeader();
+  syncActiveTakerBadges();
+};
+
+// Upgrade Staff Badge to explicitly state "Taken by: [Name]"
+getStaffBadgeHtml = function(opName, customPrefix) {
+  const prefix = customPrefix || 'Taken by';
+  const clean = String(opName || '').trim();
+  if (!clean || clean.toLowerCase() === 'unassigned' || clean.toLowerCase() === 'unknown' || clean.toLowerCase() === 'staff') {
+    return `<span class="v16-staff-duty-pill unassigned"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ${escHtml(prefix)}: Unassigned</span>`;
+  }
+  return `<span class="v16-staff-duty-pill"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${escHtml(prefix)}: <strong>${escHtml(clean)}</strong></span>`;
+};
+
+// 1. Attach exact time (`nowTime12()`) to POS orders, Utang payments, and Expenses
+const _v180OrigFinalizeOrder = finalizeOrder;
+finalizeOrder = async function() {
+  const prevLen = (appState.orders || []).length;
+  await _v180OrigFinalizeOrder();
+  if ((appState.orders || []).length > prevLen) {
+    const newestOrder = appState.orders[appState.orders.length - 1];
+    if (newestOrder && !newestOrder.time) {
+      newestOrder.time = nowTime12();
+      // Also attach time onto the queued submitOrder payload if present
+      const qJob = [...(appState.syncQueue || [])].reverse().find(j => j.action === 'submitOrder' && j.args && j.args[0] && j.args[0].id === newestOrder.id);
+      if (qJob && qJob.args[0]) qJob.args[0].time = newestOrder.time;
+      persistLocalState();
+      renderHistory();
+    }
+  }
+};
+
+const _v180OrigSubmitPayment = submitUtangPayment;
+submitUtangPayment = async function() {
+  const prevLen = (appState.payments || []).length;
+  await _v180OrigSubmitPayment();
+  if ((appState.payments || []).length > prevLen) {
+    const newestPay = appState.payments[appState.payments.length - 1];
+    if (newestPay && !newestPay.time) {
+      newestPay.time = nowTime12();
+      const qJob = [...(appState.syncQueue || [])].reverse().find(j => j.action === 'recordDebtPayment' && j.args && j.args[4] === newestPay.id);
+      if (qJob) qJob.args[6] = newestPay.time;
+      if (uiState.activePaymentReceipt && uiState.activePaymentReceipt.id === newestPay.id) {
+        uiState.activePaymentReceipt.time = newestPay.time;
+        renderPaymentReceiptCanvas();
+      }
+      persistLocalState();
+      renderHistory();
+    }
+  }
+};
+
+const _v180OrigSubmitExpense = submitExpense;
+submitExpense = async function() {
+  const prevLen = (appState.expenses || []).length;
+  await _v180OrigSubmitExpense();
+  if ((appState.expenses || []).length > prevLen) {
+    const newestExp = appState.expenses[appState.expenses.length - 1];
+    if (newestExp && !newestExp.time) {
+      newestExp.time = nowTime12();
+      const qJob = [...(appState.syncQueue || [])].reverse().find(j => j.action === 'recordExpense' && j.args && j.args[4] === newestExp.id);
+      if (qJob) qJob.args[5] = newestExp.time;
+      persistLocalState();
+      renderExpenses();
+    }
+  }
+};
+
+// 2. Render History with Date + Exact Time + "Taken by: [Staff]" across all 4 sub-tabs
+renderHistory = function() {
+  syncV171StaffFilterButton();
+  const tYmd = todayYMD();
+  const todayValid = appState.orders.filter(o => o.date === tYmd && String(o.status || '').toLowerCase() !== 'voided');
+  const todayTotal = todayValid.reduce((s, o) => s + Number(o.total || 0), 0);
+  const todayCredit = todayValid.filter(o => String(o.method || '').toLowerCase() === 'credit').reduce((s, o) => s + Number(o.total || 0), 0);
+  const todayCashDig = Math.max(0, todayTotal - todayCredit);
+  document.getElementById('kpiSalesToday').textContent = fmtPeso(todayTotal);
+  document.getElementById('kpiSalesCashDig').textContent = fmtPeso(todayCashDig);
+  document.getElementById('kpiSalesCredit').textContent = fmtPeso(todayCredit);
+
+  const tabs = [
+    { id: 'orders', label: 'Recent Sales (' + appState.orders.length + ')' },
+    { id: 'payments', label: 'Payments (' + appState.payments.length + ')' },
+    { id: 'voids', label: 'Voids (' + appState.voidLogs.length + ')' },
+    { id: 'audit', label: 'Audit (' + appState.auditLogs.length + ')' }
+  ];
+  document.getElementById('historySubPills').innerHTML = tabs.map(t =>
+    `<button class="pill ${uiState.historyFilter === t.id ? 'active' : ''}" onclick="setHistoryFilter('${t.id}')">${t.label}</button>`
+  ).join('');
+
+  const matchesStaff = (opRaw) => {
+    const sf = uiState.historyStaffFilter || 'ALL';
+    if (sf === 'ALL') return true;
+    const clean = String(opRaw || '').trim();
+    if (sf === '__UNASSIGNED__') return !clean || clean.toLowerCase() === 'unassigned' || clean.toLowerCase() === 'staff';
+    return clean.toLowerCase() === sf.toLowerCase();
+  };
+
+  const editedMap = {};
+  (appState.auditLogs || []).forEach(l => {
+    if (l.refId && (l.badge === 'ITEM SWAP' || l.badge === 'RECORD EDIT')) {
+      editedMap[l.refId] = l.details || l.title || 'Edited';
+    }
+  });
+
+  const q = (document.getElementById('historySearch').value || '').trim().toLowerCase();
+  const listEl = document.getElementById('historyList');
+
+  if (uiState.historyFilter === 'orders') {
+    const ords = [...appState.orders].reverse().filter(o => {
+      const desc = describeOrderItems(o.id);
+      return matchesStaff(o.operator) && (!q || o.id.toLowerCase().includes(q) || String(o.customerName || '').toLowerCase().includes(q) || String(o.method || '').toLowerCase().includes(q) || String(o.operator || '').toLowerCase().includes(q) || String(desc).toLowerCase().includes(q));
+    }).slice(0, 120);
+
+    listEl.innerHTML = ords.length === 0 ? `<div class="empty-state">No sales match this filter.</div>` : ords.map(o => {
+      const isVoid = String(o.status || '').toLowerCase() === 'voided';
+      const isPaid = String(o.status || '').toLowerCase() === 'paid';
+      const desc = describeOrderItems(o.id);
+      const tm = resolveRecordTime12(o, o.id);
+      const editedTag = editedMap[o.id] ? `<span class="v171-edited-pill" title="${escHtml(editedMap[o.id])}">✎ Edited</span>` : '';
+      return `<div class="list-item" onclick="openOrderReceiptModal('${escHtml(o.id)}')">
+        <div class="list-item-main">
+          <div class="list-item-title" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span>${escHtml(o.customerName || o.customerId)}</span>
+            ${getStaffBadgeHtml(o.operator, 'Taken by')}
+            ${editedTag}
+          </div>
+          <div class="list-item-sub">${desc ? '<strong>' + escHtml(desc) + '</strong> • ' : ''}${fmtShortDate(o.date)}${tm ? ' • <strong>' + escHtml(tm) + '</strong>' : ''} • ${escHtml(o.method)}${o.paymentRef ? ' (' + escHtml(o.paymentRef) + ')' : ''} • ${escHtml(o.id)}</div>
+        </div>
+        <div class="list-item-right">
+          <div class="amount-main ${isVoid ? 'voided' : (isPaid ? 'paid' : 'unpaid')}">${fmtPeso(o.total)}</div>
+          <div style="display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:4px;">
+            <span class="badge ${isVoid ? 'badge-void' : (isPaid ? 'badge-paid' : 'badge-unpaid')}" style="margin-top:0;">${escHtml(o.status)}</span>
+            <button type="button" class="v16-row-mini-btn" onclick="event.stopPropagation(); openHistoryEditModal('order', '${escHtml(o.id)}')">✎ Edit</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  } else if (uiState.historyFilter === 'payments') {
+    const custMap = {};
+    appState.customers.forEach(c => { custMap[c.id] = c.name; });
+    const pays = [...appState.payments].reverse().filter(p => {
+      const cname = custMap[p.customerId] || p.customerId;
+      return matchesStaff(p.operator) && (!q || p.id.toLowerCase().includes(q) || String(cname).toLowerCase().includes(q) || String(p.note || '').toLowerCase().includes(q) || String(p.operator || '').toLowerCase().includes(q));
+    });
+    listEl.innerHTML = pays.length === 0 ? `<div class="empty-state">No payment records match this filter.</div>` : pays.map(p => {
+      const cname = custMap[p.customerId] || p.customerId;
+      const tm = resolveRecordTime12(p, p.id);
+      return `<div class="list-item" onclick="openPaymentReceiptById('${escHtml(p.id)}')">
+        <div class="list-item-main">
+          <div class="list-item-title" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span>${escHtml(cname)}</span>
+            ${getStaffBadgeHtml(p.operator, 'Taken by')}
+          </div>
+          <div class="list-item-sub">${fmtShortDate(p.date)}${tm ? ' • <strong>' + escHtml(tm) + '</strong>' : ''}${p.note ? ' • ' + escHtml(p.note) : ''} • ${escHtml(p.id)}</div>
+        </div>
+        <div class="list-item-right">
+          <div class="amount-main paid">${fmtPeso(p.amount)}</div>
+          <div style="display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:4px;">
+            <span class="badge badge-paid" style="margin-top:0;">PAID</span>
+            <button type="button" class="v16-row-mini-btn" onclick="event.stopPropagation(); openHistoryEditModal('payment', '${escHtml(p.id)}')">✎ Edit</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  } else if (uiState.historyFilter === 'voids') {
+    const vds = [...appState.voidLogs].reverse().filter(v =>
+      matchesStaff(v.voidedBy || v.operator) && (!q || String(v.orderId || '').toLowerCase().includes(q) || String(v.reason || '').toLowerCase().includes(q))
+    );
+    listEl.innerHTML = vds.length === 0 ? `<div class="empty-state">No voided orders.</div>` : vds.map(v => {
+      const tm = formatTime12FromAny(v.voidedAt || v.timestamp);
+      return `<div class="list-item">
+        <div class="list-item-main">
+          <div class="list-item-title" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span>${escHtml(v.orderId || v.id)}</span>
+            ${getStaffBadgeHtml(v.voidedBy || v.operator, 'Voided by')}
+          </div>
+          <div class="list-item-sub">${fmtShortDate(v.date || String(v.voidedAt || '').slice(0, 10))}${tm ? ' • <strong>' + escHtml(tm) + '</strong>' : ''} • ${escHtml(v.reason || 'Voided')}</div>
+        </div>
+        <div class="list-item-right"><span class="badge badge-void">VOID</span></div>
+      </div>`;
+    }).join('');
+  } else {
+    const logs = [...appState.auditLogs].reverse().filter(l =>
+      matchesStaff(l.verifiedBy) && (!q || String(l.title || '').toLowerCase().includes(q) || String(l.details || '').toLowerCase().includes(q) || String(l.verifiedBy || '').toLowerCase().includes(q))
+    ).slice(0, 120);
+    listEl.innerHTML = logs.length === 0 ? `<div class="empty-state">No audit logs match this filter.</div>` : logs.map(l => {
+      const tm = formatTime12FromAny(l.timestamp);
+      const dtPart = String(l.timestamp || '').slice(0, 10);
+      return `<div class="list-item">
+        <div class="list-item-main">
+          <div class="list-item-title" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span>${escHtml(l.title || l.badge || 'Log')}</span>
+            ${getStaffBadgeHtml(l.verifiedBy, 'By')}
+          </div>
+          <div class="list-item-sub">${dtPart ? fmtShortDate(dtPart) : ''}${tm ? ' • <strong>' + escHtml(tm) + '</strong>' : ''}${l.details ? ' • ' + escHtml(l.details) : ''}</div>
+        </div>
+        <div class="list-item-right"><span class="badge badge-info">${escHtml(l.badge || 'LOG')}</span></div>
+      </div>`;
+    }).join('');
+  }
+};
+
+// Also show "Taken by" and exact Time on Expenses list items
+const _v180OrigRenderExpenses = renderExpenses;
+renderExpenses = function() {
+  _v180OrigRenderExpenses();
+  const listEl = document.getElementById('expenseList');
+  if (!listEl) return;
+  const q = '';
+  const exps = [...appState.expenses].reverse();
+  if (!exps.length) return;
+  listEl.innerHTML = exps.map(e => {
+    const tm = resolveRecordTime12(e, e.id);
+    return `<div class="list-item" onclick="openHistoryEditModal('expense', '${escHtml(e.id)}')">
+      <div class="list-item-main">
+        <div class="list-item-title" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span>${escHtml(e.description)}</span>
+          ${getStaffBadgeHtml(e.operator, 'Taken by')}
+        </div>
+        <div class="list-item-sub">${fmtShortDate(e.date)}${tm ? ' • <strong>' + escHtml(tm) + '</strong>' : ''} • ${escHtml(e.id)}</div>
+      </div>
+      <div class="list-item-right">
+        <div class="amount-main unpaid">${fmtPeso(e.amount)}</div>
+        <button type="button" class="v16-row-mini-btn" style="margin-top:4px;" onclick="event.stopPropagation(); openHistoryEditModal('expense', '${escHtml(e.id)}')">✎ Edit</button>
+      </div>
+    </div>`;
+  }).join('');
+};
+
+// Include exact Time + "Taken by" in Order Receipt Modal subtitle
+const _v180OrigOpenOrderReceiptModal = openOrderReceiptModal;
+openOrderReceiptModal = function(orderId) {
+  _v180OrigOpenOrderReceiptModal(orderId);
+  const ord = appState.orders.find(o => o.id === orderId);
+  const subEl = document.getElementById('ordRecSub');
+  if (ord && subEl) {
+    const tm = resolveRecordTime12(ord, ord.id);
+    subEl.textContent = `${fmtFullDate(ord.date)}${tm ? ' • ' + tm : ''} • Taken by: ${ord.operator || 'Unassigned'}`;
+  }
+};
+
+// 3. Instant Local Save + Cloud Sync for ALL QR & Bank Account Operations (Settings + Utang Statement)
+function persistAndSyncPaymentAccountsNow(toastMsg) {
+  const firstActive = getActivePaymentAccounts()[0];
+  if (firstActive && firstActive.details) {
+    appState.settings.epayAccount = `${firstActive.label} - ${firstActive.details}`;
+  }
+  persistLocalState();
+  enqueueAndSync('saveAppSettings', [{ settings: appState.settings, qrCodes: appState.qrCodes }]);
+  if (toastMsg) showToast(toastMsg);
+}
+
+// Fast compressed 420x420 QR export (~25-35 KB) so multiple bank QRs save locally & sync reliably
+applyCroppedQrPhoto = function() {
+  if (!qrCropState.img || !qrCropState.targetAccountId) return;
+  const out = document.createElement('canvas');
+  drawEnhancedQrToCanvas(out, 420, true);
+  const dataUrl = out.toDataURL('image/jpeg', 0.86);
+
+  if (qrCropState.targetAccountId === '__NEW_PENDING__') {
+    uiState.pendingNewPayQr = dataUrl;
+    closeModal('qrCropModal');
+    renderPendingNewPayQrDropzone();
+    playSound('success');
+    showToast('QR cropped & ready — tap Save Payment Account & QR');
+    return;
+  }
+
+  appState.qrCodes[qrCropState.targetAccountId] = dataUrl;
+  closeModal('qrCropModal');
+  renderSettingsPaymentAccounts();
+
+  if (document.getElementById('billingCardModal').classList.contains('open')) {
+    renderStatementAccountsEditor();
+    const sel = document.getElementById('billQrAccountSelect');
+    if (sel) sel.value = qrCropState.targetAccountId;
+    renderV16QrAccountQuickStrip();
+    renderBillingCanvas();
+  }
+  if (document.getElementById('payUtangModal').classList.contains('open')) {
+    renderPayUtangQrPreview();
+  }
+  if (document.getElementById('checkoutModal').classList.contains('open')) {
+    renderCheckoutAccountPreview();
+  }
+
+  playSound('success');
+  persistAndSyncPaymentAccountsNow('QR saved locally & syncing to Sheet!');
+};
+
+const _v180OrigAddPaymentAccount = addPaymentAccount;
+addPaymentAccount = function() {
+  const prevLen = (appState.settings.paymentAccounts || []).length;
+  _v180OrigAddPaymentAccount();
+  if ((appState.settings.paymentAccounts || []).length > prevLen) {
+    persistAndSyncPaymentAccountsNow('Payment account & QR saved locally & syncing!');
+  }
+};
+
+const _v180OrigEditPaymentAccountPrompt = editPaymentAccountPrompt;
+editPaymentAccountPrompt = function(idx) {
+  _v180OrigEditPaymentAccountPrompt(idx);
+  persistAndSyncPaymentAccountsNow('Account updated & syncing to Sheet!');
+};
+
+const _v180OrigRemoveAccountQr = removeAccountQr;
+removeAccountQr = function(accountId) {
+  _v180OrigRemoveAccountQr(accountId);
+  persistAndSyncPaymentAccountsNow('QR removed & synced');
+};
+
+const _v180OrigRemovePaymentAccount = removePaymentAccount;
+removePaymentAccount = function(idx) {
+  const prevLen = (appState.settings.paymentAccounts || []).length;
+  _v180OrigRemovePaymentAccount(idx);
+  if ((appState.settings.paymentAccounts || []).length < prevLen) {
+    persistAndSyncPaymentAccountsNow('Account removed & synced');
+  }
+};
+
+// Always save bank/QR additions & edits made inside Utang Statement modal locally + to Sheet
+const _v180OrigAddAccStmt = addAccountFromStatementModal;
+addAccountFromStatementModal = function() {
+  const prevLen = (uiState.stmtDraftAccounts || []).length;
+  _v180OrigAddAccStmt();
+  if ((uiState.stmtDraftAccounts || []).length > prevLen) {
+    const added = uiState.stmtDraftAccounts[uiState.stmtDraftAccounts.length - 1];
+    if (added && !(appState.settings.paymentAccounts || []).some(a => a.id === added.id)) {
+      appState.settings.paymentAccounts.push(Object.assign({}, added));
+      renderSettingsPaymentAccounts();
+    }
+    persistAndSyncPaymentAccountsNow(`Added ${added ? added.label : 'Account'} & synced to Sheet`);
+  }
+};
+
+const _v180OrigEditStmtAccInline = editStmtAccountInline;
+editStmtAccountInline = function(idx) {
+  _v180OrigEditStmtAccInline(idx);
+  const edited = uiState.stmtDraftAccounts[idx];
+  if (edited) {
+    const storeAcc = (appState.settings.paymentAccounts || []).find(a => a.id === edited.id);
+    if (storeAcc) Object.assign(storeAcc, edited);
+    renderSettingsPaymentAccounts();
+    persistAndSyncPaymentAccountsNow(`Updated ${edited.label} & synced to Sheet`);
+  }
+};
+
+// Sync race protection: do not overwrite newly uploaded local qrCodes/paymentAccounts while saveAppSettings is queued
+const _v180OrigHydrateSnapshot = hydrateSnapshot;
+hydrateSnapshot = function(data, persist) {
+  const hasPendingSettings = Array.isArray(appState.syncQueue) && appState.syncQueue.some(j => j.action === 'saveAppSettings');
+  const preservedQrs = hasPendingSettings ? Object.assign({}, appState.qrCodes) : null;
+  const preservedAccs = hasPendingSettings ? (appState.settings.paymentAccounts || []).map(a => Object.assign({}, a)) : null;
+
+  _v180OrigHydrateSnapshot(data, false);
+
+  if (hasPendingSettings) {
+    if (preservedQrs) appState.qrCodes = Object.assign({}, appState.qrCodes, preservedQrs);
+    if (preservedAccs) appState.settings.paymentAccounts = preservedAccs;
+    renderSettingsPaymentAccounts();
+  }
+  if (persist !== false) persistLocalState();
+};
+
+// 4. Live Scan-to-Pay QR Preview Inside Ledger's Record Utang Payment Modal
+function renderPayUtangQrPreview() {
+  const extraWrap = document.getElementById('payUtangQrExtra');
+  const accSel = document.getElementById('payUtangAccountSelect');
+  const previewSlot = document.getElementById('payUtangQrPreview');
+  if (!extraWrap || !accSel || !previewSlot) return;
+
+  const m = String(uiState.payMethod || 'Cash');
+  const isDigital = ['GCash', 'Maya', 'QR Ph', 'Bank Transfer'].includes(m);
+  if (!isDigital) {
+    extraWrap.style.display = 'none';
+    return;
+  }
+
+  const accs = getActivePaymentAccounts();
+  if (!accs.length) {
+    extraWrap.style.display = 'none';
+    return;
+  }
+
+  const prevVal = accSel.value;
+  accSel.innerHTML = accs.map(a =>
+    `<option value="${escHtml(a.id)}">${escHtml(a.label)}${a.details ? ' • ' + escHtml(a.details) : ''}${getAccountQrDataUrl(a.id) ? ' (QR Ready)' : ''}</option>`
+  ).join('');
+
+  // Auto-select matching wallet/bank account when tapping GCash / Maya / QR Ph / Bank Transfer
+  if (prevVal && accs.some(a => a.id === prevVal)) {
+    accSel.value = prevVal;
+  } else {
+    const mLow = m.toLowerCase();
+    const matched = accs.find(a => {
+      const lbl = String(a.label || '').toLowerCase();
+      const typ = String(a.type || '').toLowerCase();
+      if (mLow === 'bank transfer') return typ === 'bank' || lbl.includes('bdo') || lbl.includes('bpi') || lbl.includes('union') || lbl.includes('land') || lbl.includes('metro');
+      return lbl.includes(mLow);
+    }) || accs[0];
+    if (matched) accSel.value = matched.id;
+  }
+
+  const chosen = accs.find(a => a.id === accSel.value) || accs[0];
+  const qrSrc = chosen ? getAccountQrDataUrl(chosen.id) : getPrimaryQrDataUrl();
+  const holder = (chosen && chosen.accountName && appState.settings.hideAccountNames === false) ? ` • ${escHtml(chosen.accountName)}` : '';
+  const infoLine = chosen ? `${escHtml(chosen.label)}${chosen.details ? ' • ' + escHtml(chosen.details) : ''}${holder}` : '';
+
+  previewSlot.innerHTML = (qrSrc
+    ? `<img src="${qrSrc}" alt="${escHtml(chosen ? chosen.label : 'Payment')} QR" style="width:144px;height:144px;border-radius:12px;background:#ffffff;padding:6px;margin:0 auto 5px;display:block;border:1.5px solid var(--accent-light);" />`
+    : `<div style="font-size:11.5px;color:var(--text-muted);padding:6px 0;">No QR image uploaded for ${escHtml(chosen ? chosen.label : m)} yet</div>`) +
+    `<div style="font-size:12px;font-weight:800;color:var(--text);">${infoLine}</div>`;
+
+  extraWrap.style.display = 'block';
+}
+
+const _v180OrigSetPayMethod = setPayMethod;
+setPayMethod = function(m) {
+  _v180OrigSetPayMethod(m);
+  const accSel = document.getElementById('payUtangAccountSelect');
+  if (accSel) accSel.value = ''; // allow auto-matching the newly tapped method
+  renderPayUtangQrPreview();
+};
+
+const _v180OrigOpenPayUtangModal = openPayUtangModal;
+openPayUtangModal = function(customerId) {
+  _v180OrigOpenPayUtangModal(customerId);
+  syncActiveTakerBadges();
+  renderPayUtangQrPreview();
+};
+
+// 5. Full Excel/CSV Export of All Sales & Payments (with Time & Taken By)
+function exportHistoryExcelCsv() {
+  playSound('tap');
+  const custMap = {};
+  (appState.customers || []).forEach(c => { custMap[c.id] = c.name; });
+
+  const rows = [
+    ['Record_ID', 'Record_Type', 'Date', 'Time', 'Customer', 'Taken_By', 'Payment_Method', 'Status', 'Amount', 'Items_or_Note', 'Reference']
+  ];
+
+  (appState.orders || []).forEach(o => {
+    rows.push([
+      o.id,
+      'Sale / Order',
+      o.date || '',
+      resolveRecordTime12(o, o.id),
+      o.customerName || custMap[o.customerId] || o.customerId || 'Walk-in Customer',
+      o.operator || 'Unassigned',
+      o.method || 'Cash',
+      o.status || 'Paid',
+      Number(o.total || 0).toFixed(2),
+      describeOrderItems(o.id) || '',
+      o.paymentRef || ''
+    ]);
+  });
+
+  (appState.payments || []).forEach(p => {
+    rows.push([
+      p.id,
+      'Utang Payment',
+      p.date || '',
+      resolveRecordTime12(p, p.id),
+      custMap[p.customerId] || p.customerId || '',
+      p.operator || 'Unassigned',
+      p.method || 'Cash',
+      'Paid',
+      Number(p.amount || 0).toFixed(2),
+      p.note || '',
+      p.id
+    ]);
+  });
+
+  const csvBody = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+  const blob = new Blob([csvBody], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'NichelKarenderya_Sales_and_Payments_' + todayYMD() + '.csv';
+  a.click();
+  showToast('Excel / CSV Sales & Payments downloaded');
+}
 
 </script>
 </body>
