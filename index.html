@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#D97706" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SukiTab v18.5 — Nichel Karenderya POS</title>
+  <title>SukiTab v18.6 — Nichel Karenderya POS</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -8975,6 +8975,70 @@
       background: #D1FAE5 !important;
       color: #059669 !important;
       border-color: #6EE7B7 !important;
+    }
+
+  
+    /* =====================================================================
+       v18.6 — DARK MODE EDIT PAY & ALL MODAL INPUTS HIGH-CONTRAST FIX
+       Fixes white-on-white #stmtEditCustomAmount & native number spinners
+       ===================================================================== */
+    html[data-theme="dark"] {
+      color-scheme: dark;
+    }
+    html[data-theme="warm-alabaster"],
+    html[data-theme="light"],
+    html[data-theme="minimal-white"] {
+      color-scheme: light;
+    }
+
+    .modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+    .modal-card select,
+    .modal-card textarea,
+    .v181-stmt-portion-line input,
+    #stmtEditCustomAmount,
+    #payAmountInput {
+      background: var(--card) !important;
+      color: var(--text) !important;
+      border: 1.5px solid var(--border) !important;
+    }
+
+    html[data-theme="dark"] .modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+    html[data-theme="dark"] .modal-card select,
+    html[data-theme="dark"] .modal-card textarea,
+    html[data-theme="dark"] .v181-stmt-portion-line input,
+    html[data-theme="dark"] #stmtEditCustomAmount,
+    html[data-theme="dark"] #payAmountInput {
+      background: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: rgba(148, 163, 184, 0.34) !important;
+      caret-color: #ffad4d;
+    }
+
+    html[data-theme="dark"] #stmtEditCustomAmount,
+    html[data-theme="dark"] #payAmountInput {
+      border-color: rgba(255, 173, 77, 0.58) !important;
+    }
+
+    html[data-theme="warm-alabaster"] .modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+    html[data-theme="warm-alabaster"] .modal-card select,
+    html[data-theme="warm-alabaster"] .modal-card textarea,
+    html[data-theme="warm-alabaster"] #stmtEditCustomAmount,
+    html[data-theme="warm-alabaster"] #payAmountInput,
+    html[data-theme="light"] #stmtEditCustomAmount,
+    html[data-theme="minimal-white"] #stmtEditCustomAmount {
+      background: #ffffff !important;
+      color: #1f2933 !important;
+      border-color: #d97706 !important;
+    }
+
+    .modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus,
+    .modal-card select:focus,
+    .modal-card textarea:focus,
+    #stmtEditCustomAmount:focus,
+    #payAmountInput:focus {
+      border-color: var(--accent-light) !important;
+      box-shadow: 0 0 0 2px var(--accent-soft) !important;
+      outline: none !important;
     }
 
   </style>
