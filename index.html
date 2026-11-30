@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#D97706" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SukiTab v18.4 — Nichel Karenderya POS</title>
+  <title>SukiTab v18.5 — Nichel Karenderya POS</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -8830,6 +8830,153 @@
       background: #FEF3C7 !important;
     }
 
+  
+    /* =====================================================================
+       v18.5 — ZERO HORIZONTAL SCROLL ON LEDGER & DUE SHEETS (ALL DEVICES)
+       + 4-TILE VISUAL CUSTOMER ACTION GRID INSIDE CUSTOMER DETAIL CARD
+       ===================================================================== */
+    .v182-excel-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    .v182-excel-table {
+      width: 100%;
+      table-layout: auto;
+    }
+    @media (max-width: 639px) {
+      .v182-excel-table th,
+      .v182-excel-table td {
+        padding: 5px 6px !important;
+        font-size: 12px !important;
+      }
+      .v182-excel-table td:first-child {
+        max-width: 128px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #dueSheetModal .modal-card {
+        width: 96vw !important;
+        max-width: 96vw !important;
+        padding: 12px 11px !important;
+      }
+    }
+
+    /* 4-Tile Visual Action Strip inside #customerDetailModal */
+    .v185-cd-action-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+    .v185-cd-tile {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 9px 4px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      min-width: 0;
+      transition: transform 140ms var(--ease-spring), border-color 150ms, background-color 150ms, box-shadow 150ms;
+    }
+    .v185-cd-tile:active {
+      transform: scale(0.94);
+    }
+    .v185-cd-tile-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+    }
+    .v185-cd-tile-ico svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.15;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .v185-cd-tile-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .v185-cd-tile.qr {
+      border-color: rgba(249, 115, 22, 0.36);
+    }
+    .v185-cd-tile.qr .v185-cd-tile-ico {
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      border-color: rgba(249, 115, 22, 0.32);
+    }
+    .v185-cd-tile.stmt .v185-cd-tile-ico {
+      background: var(--bg-elev);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .v185-cd-tile.remind {
+      border-color: rgba(59, 130, 246, 0.34);
+    }
+    .v185-cd-tile.remind .v185-cd-tile-ico {
+      background: var(--blue-soft);
+      color: #60a5fa;
+      border-color: rgba(59, 130, 246, 0.30);
+    }
+    .v185-cd-tile.pay {
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+    .v185-cd-tile.pay .v185-cd-tile-ico {
+      background: var(--green-soft);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.34);
+    }
+
+    html[data-theme="warm-alabaster"] .v185-cd-tile,
+    html[data-theme="light"] .v185-cd-tile,
+    html[data-theme="minimal-white"] .v185-cd-tile {
+      background: #FFFFFF !important;
+      box-shadow: 0 2px 6px rgba(31, 41, 51, 0.05);
+    }
+    html[data-theme="warm-alabaster"] .v185-cd-tile.qr .v185-cd-tile-ico {
+      background: #FEF3C7 !important;
+      color: #D97706 !important;
+      border-color: #FCD34D !important;
+    }
+    html[data-theme="warm-alabaster"] .v185-cd-tile.stmt .v185-cd-tile-ico {
+      background: #EFECE6 !important;
+      color: #1F2933 !important;
+      border-color: #DDD7CC !important;
+    }
+    html[data-theme="warm-alabaster"] .v185-cd-tile.remind .v185-cd-tile-ico,
+    html[data-theme="light"] .v185-cd-tile.remind .v185-cd-tile-ico,
+    html[data-theme="minimal-white"] .v185-cd-tile.remind .v185-cd-tile-ico {
+      background: #DBEAFE !important;
+      color: #1D4ED8 !important;
+      border-color: #93C5FD !important;
+    }
+    html[data-theme="warm-alabaster"] .v185-cd-tile.pay .v185-cd-tile-ico,
+    html[data-theme="light"] .v185-cd-tile.pay .v185-cd-tile-ico,
+    html[data-theme="minimal-white"] .v185-cd-tile.pay .v185-cd-tile-ico {
+      background: #D1FAE5 !important;
+      color: #059669 !important;
+      border-color: #6EE7B7 !important;
+    }
+
   </style>
 
 
@@ -10268,14 +10415,27 @@
         <div class="kpi-card"><div class="kpi-lbl">Balance</div><div id="cdBal" class="kpi-val orange">₱0.00</div></div>
       </div>
 
-      <div class="grid-2" style="margin-bottom:8px;">
-        <button class="btn btn-primary" onclick="openBillingCardModal(activeDetailCustomerId, 'casualqr')"><svg class="sk-ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-2"/><path d="M14 20h3"/><path d="M20 20h.01"/></svg> Casual Pay / QR Card</button>
-        <button class="btn btn-soft-green" onclick="openPayUtangModal(activeDetailCustomerId)">✓ Record Payment</button>
+      <div class="v185-cd-action-grid" role="group" aria-label="Customer Quick Actions">
+        <button type="button" class="v185-cd-tile qr" onclick="openBillingCardModal(activeDetailCustomerId, 'casualqr')" aria-label="QR Code / Casual Pay">
+          <span class="v185-cd-tile-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-2"/><path d="M14 20h3"/><path d="M20 20h.01"/></svg></span>
+          <span class="v185-cd-tile-lbl">QR Code</span>
+        </button>
+        <button type="button" class="v185-cd-tile stmt" onclick="openBillingCardModal(activeDetailCustomerId, 'unpaid')" aria-label="Utang Statement">
+          <span class="v185-cd-tile-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+          <span class="v185-cd-tile-lbl">Statement</span>
+        </button>
+        <button type="button" id="btnCustomerRemind" class="v185-cd-tile remind" onclick="sendFriendlyReminder(activeDetailCustomerId)" aria-label="Send Friendly Reminder">
+          <span class="v185-cd-tile-ico" style="position:relative;"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="cdRemindedDot" class="v182-reminded-dot" style="display:none;width:8px;height:8px;top:-2px;right:-2px;"></span></span>
+          <span class="v185-cd-tile-lbl">Remind</span>
+        </button>
+        <button type="button" class="v185-cd-tile pay" onclick="openPayUtangModal(activeDetailCustomerId)" aria-label="Record Payment">
+          <span class="v185-cd-tile-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-4.8"/></svg></span>
+          <span class="v185-cd-tile-lbl">Record Pay</span>
+        </button>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:12px;">
         <button class="btn btn-soft-orange btn-sm" style="flex:1;" onclick="closeModal('customerDetailModal'); openPastDebtModal(activeDetailCustomerId, 'previous');">+ Add Utang</button>
-        <button id="btnCustomerRemind" class="btn btn-soft-blue btn-sm" onclick="sendFriendlyReminder(activeDetailCustomerId)">Remind</button>
-        <button type="button" id="btnCdInlinePen" class="btn btn-ghost btn-sm" onclick="toggleCustomerInlineEdit()" title="Manager Edit Name &amp; Utang Products">✎</button>
+        <button type="button" id="btnCdInlinePen" class="btn btn-ghost btn-sm" onclick="toggleCustomerInlineEdit()" title="Manager Edit Name &amp; Utang Products">✎ Edit</button>
         <button id="btnToggleArchiveCust" class="btn btn-ghost btn-sm" onclick="toggleArchiveCustomer()">Archive</button>
       </div>
 
@@ -25483,6 +25643,209 @@ renderPublicMenuView = function() {
   if (publicMenuData) {
     document.documentElement.setAttribute('data-theme', normalizeV183Theme(publicMenuData.colorTheme));
   }
+};
+
+
+/* ============================================================================
+   v18.5 — ZERO-SCROLL LEDGER & DUE SHEET TABLES (SINGLE TAP OPENS CUSTOMER
+   CARD WITH 4 VISUAL ACTION TILES: QR CODE, STATEMENT, REMIND & RECORD PAY)
+   ============================================================================ */
+
+renderLedger = function() {
+  updateUtangDraftsBadge();
+  const activeCusts = appState.customers.filter(c => String(c.status || 'Active').toLowerCase() !== 'archived');
+  const totalUtang = activeCusts.reduce((s, c) => s + Number(c.balance || 0), 0);
+  const unpaidCnt = activeCusts.filter(c => Number(c.balance || 0) > 0.005).length;
+  const totalPaid = appState.payments.reduce((s, p) => s + Number(p.amount || 0), 0);
+
+  document.getElementById('kpiUtangTotal').textContent = fmtPeso(totalUtang);
+  document.getElementById('kpiUnpaidCount').textContent = unpaidCnt;
+  document.getElementById('kpiPaidTotal').textContent = fmtPeso(totalPaid);
+
+  const dueInfo = getDueAlertSummary();
+  const dueIdSet = new Set(dueInfo.all.map(x => x.cust.id));
+  const agingCounts = getUtangAgingCounts(activeCusts);
+  const dtIcons = {
+    unpaid: '<svg class="dt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" fill="currentColor" fill-opacity="0.18"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" fill="currentColor" fill-opacity="0.18"/></svg>',
+    aging_current: '<svg class="dt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor" fill-opacity="0.18"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>',
+    aging_overdue: '<svg class="dt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.29 3.86-8.6 14.9A2 2 0 0 0 3.42 22h17.16a2 2 0 0 0 1.73-3.24l-8.6-14.9a2 2 0 0 0-3.42 0Z" fill="currentColor" fill-opacity="0.18"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    aging_30plus: '<svg class="dt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.18"/><polyline points="12 7 12 12 15.5 14"/></svg>'
+  };
+  const primaryFilters = [
+    { id: 'unpaid', label: 'Unpaid', cnt: unpaidCnt, cls: 'dt-unpaid' },
+    { id: 'aging_current', label: 'Current', cnt: agingCounts.current, cls: 'dt-current' },
+    { id: 'aging_overdue', label: 'Overdue', cnt: agingCounts.overdue, cls: 'dt-overdue' },
+    { id: 'aging_30plus', label: '30+ Days', cnt: agingCounts.over30, cls: 'dt-30plus' }
+  ];
+  document.getElementById('ledgerFilterPills').innerHTML = primaryFilters.map(f =>
+    `<button type="button" class="v15-duotone-btn ${f.cls} ${uiState.ledgerFilter === f.id ? 'active' : ''}" onclick="setLedgerFilter('${f.id}')" title="${f.label} (${f.cnt})" aria-label="${f.label} (${f.cnt})">${dtIcons[f.id]}<span class="dt-lbl">${f.label}</span></button>`
+  ).join('');
+
+  const subFilters = [];
+  if (dueInfo.all.length > 0 || uiState.ledgerFilter === 'due') {
+    subFilters.push({ id: 'due', label: 'Due Soon (' + dueInfo.all.length + ')' });
+  }
+  subFilters.push(
+    { id: 'all', label: 'All Active (' + activeCusts.length + ')' },
+    { id: 'settled', label: 'Settled' },
+    { id: 'archived', label: 'Archived' }
+  );
+  const subEl = document.getElementById('ledgerSubFilterPills');
+  if (subEl) {
+    subEl.innerHTML = subFilters.map(f =>
+      `<button type="button" class="v15-subpill ${uiState.ledgerFilter === f.id ? 'active' : ''}" onclick="setLedgerFilter('${f.id}')">${f.label}</button>`
+    ).join('');
+  }
+
+  const q = (document.getElementById('ledgerSearch').value || '').trim().toLowerCase();
+  const list = appState.customers.filter(c => {
+    const isArch = String(c.status || 'Active').toLowerCase() === 'archived';
+    if (uiState.ledgerFilter === 'archived' && !isArch) return false;
+    if (uiState.ledgerFilter !== 'archived' && isArch) return false;
+    if (uiState.ledgerFilter === 'unpaid' && c.balance <= 0.005) return false;
+    if (uiState.ledgerFilter === 'due' && !dueIdSet.has(c.id)) return false;
+    if (uiState.ledgerFilter === 'settled' && c.balance > 0.005) return false;
+    if (uiState.ledgerFilter.startsWith('aging_')) {
+      if (c.balance <= 0.005) return false;
+      const bkt = getCustomerAgingBucket(c.id);
+      if (uiState.ledgerFilter === 'aging_current' && bkt.key !== 'current') return false;
+      if (uiState.ledgerFilter === 'aging_overdue' && bkt.key !== 'overdue') return false;
+      if (uiState.ledgerFilter === 'aging_30plus' && bkt.key !== '30plus') return false;
+    }
+    if (q && !(c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q) || String(c.phone || '').includes(q))) return false;
+    return true;
+  }).sort((a, b) => (b.balance - a.balance) || a.name.localeCompare(b.name));
+
+  const container = document.getElementById('ledgerList');
+  if (list.length === 0) {
+    container.innerHTML = `<div class="empty-state">No customers match this filter.</div>`;
+    return;
+  }
+
+  const today = todayYMD();
+  container.innerHTML = `<div class="v182-excel-wrap">
+    <table class="v182-excel-table">
+      <thead>
+        <tr>
+          <th>Customer Name</th>
+          <th class="v182-hide-xs">ID</th>
+          <th class="v182-hide-xs">Mobile</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th style="text-align:right;">Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${list.map(c => {
+          const due = getCustomerUrgentDueDate(c.id);
+          const isOverdue = c.balance > 0 && due && due < today;
+          const statusCls = c.balance > 0 ? (isOverdue ? 'badge-void' : 'badge-unpaid') : 'badge-paid';
+          const statusTxt = c.balance > 0 ? (isOverdue ? 'OVERDUE' : 'UNPAID') : 'SETTLED';
+          return `<tr onclick="openCustomerDetail('${escHtml(c.id)}')" title="Tap to open ${escHtml(c.name)} actions &amp; history">
+            <td style="font-weight:800;color:var(--text);">${escHtml(c.name)}</td>
+            <td class="v182-hide-xs" style="color:var(--text-muted);font-size:11.5px;">${escHtml(c.id)}</td>
+            <td class="v182-hide-xs" style="color:var(--text-muted);font-size:11.5px;">${escHtml(c.phone || '—')}</td>
+            <td style="color:${isOverdue ? '#DC2626' : 'var(--text-soft)'};font-weight:${isOverdue ? '800' : '600'};">${due && c.balance > 0 ? fmtShortDate(due) : '—'}</td>
+            <td><span class="badge ${statusCls}" style="font-size:9.5px;padding:1.5px 6px;">${statusTxt}</span></td>
+            <td class="v182-excel-num ${c.balance > 0 ? 'amount-main unpaid' : 'amount-main paid'}" style="font-size:13px;">${fmtPeso(c.balance)}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>`;
+};
+
+renderQuickDueSheet = function() {
+  const info = getDueAlertSummary();
+  const today = todayYMD();
+  document.getElementById('dueSheetTitle').textContent = `Due & Overdue Accounts (${info.all.length})`;
+  document.getElementById('dueSheetSub').textContent = info.all.length > 0
+    ? `Total due: ${fmtPeso(info.totalAmount)} • Tap any customer to open actions`
+    : 'All accounts are up to date!';
+
+  const overCount = info.all.filter(x => x.due < today).length;
+  const todayCount = info.all.filter(x => x.due === today).length;
+  const upCount = info.all.filter(x => x.due > today).length;
+  const curFilter = uiState.dueSheetFilter || 'ALL';
+
+  const pillsEl = document.getElementById('dueSheetFilterPills');
+  if (pillsEl) {
+    const pDefs = [
+      { id: 'ALL', label: `All (${info.all.length})` },
+      { id: 'OVERDUE', label: `Overdue (${overCount})` },
+      { id: 'TODAY', label: `Today (${todayCount})` },
+      { id: 'UPCOMING', label: `Upcoming (${upCount})` }
+    ];
+    pillsEl.innerHTML = pDefs.map(p =>
+      `<button type="button" class="pill ${curFilter === p.id ? 'active' : ''}" onclick="setDueSheetFilter('${p.id}')">${p.label}</button>`
+    ).join('');
+  }
+
+  const q = ((document.getElementById('dueSheetSearchInput') || {}).value || '').trim().toLowerCase();
+  const filtered = info.all.filter(item => {
+    const c = item.cust;
+    if (curFilter === 'OVERDUE' && !(item.due < today)) return false;
+    if (curFilter === 'TODAY' && !(item.due === today)) return false;
+    if (curFilter === 'UPCOMING' && !(item.due > today)) return false;
+    if (!q) return true;
+    return String(c.name || '').toLowerCase().includes(q) || String(c.id || '').toLowerCase().includes(q) || String(c.phone || '').includes(q);
+  });
+
+  const listEl = document.getElementById('dueSheetList');
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="empty-state">No matching due or overdue accounts.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = `<div class="v182-excel-wrap">
+    <table class="v182-excel-table">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th class="v182-hide-xs">ID</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th style="text-align:right;">Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${filtered.map(item => {
+          const c = item.cust;
+          const isOver = item.due < today;
+          const isToday = item.due === today;
+          const badgeCls = isOver ? 'badge-void' : 'badge-unpaid';
+          const badgeTxt = isOver ? 'OVERDUE' : (isToday ? 'DUE TODAY' : 'UPCOMING');
+          return `<tr onclick="closeModal('dueSheetModal'); openCustomerDetail('${escHtml(c.id)}');" title="Tap to open ${escHtml(c.name)}">
+            <td style="font-weight:800;color:var(--text);">${escHtml(c.name)}</td>
+            <td class="v182-hide-xs" style="color:var(--text-muted);font-size:11.5px;">${escHtml(c.id)}</td>
+            <td style="color:${isOver ? '#DC2626' : 'var(--text-soft)'};font-weight:700;">${fmtShortDate(item.due)}</td>
+            <td><span class="badge ${badgeCls}" style="font-size:9.5px;padding:1.5px 6px;">${badgeTxt}</span></td>
+            <td class="v182-excel-num amount-main unpaid" style="font-size:13px;">${fmtPeso(c.balance)}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>`;
+};
+
+// Sync the Reminded green dot inside #customerDetailModal whenever opened or reminded
+function syncCdRemindedDot(customerId) {
+  const dot = document.getElementById('cdRemindedDot');
+  if (!dot) return;
+  const remMap = getRemindedTodayMap();
+  dot.style.display = remMap[customerId] ? 'block' : 'none';
+}
+
+const _v185OrigOpenCustomerDetail = openCustomerDetail;
+openCustomerDetail = function(customerId) {
+  _v185OrigOpenCustomerDetail(customerId);
+  syncCdRemindedDot(customerId);
+};
+
+const _v185OrigSendReminder = sendFriendlyReminder;
+sendFriendlyReminder = async function(customerId) {
+  await _v185OrigSendReminder(customerId);
+  syncCdRemindedDot(customerId);
 };
 
 </script>
