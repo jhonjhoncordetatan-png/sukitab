@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#D97706" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SukiTab v18.6 — Nichel Karenderya POS</title>
+  <title>SukiTab v18.8 — Nichel Karenderya POS</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -9041,6 +9041,229 @@
       outline: none !important;
     }
 
+  
+    /* =====================================================================
+       v18.7 — HIGH-CONTRAST NO-QR PAYMENT CARD & COMPLETE SALE CONFIRM GATE
+       ===================================================================== */
+    .v187-pay-card {
+      background: var(--accent-soft);
+      border: 1.5px solid rgba(249, 115, 22, 0.48);
+      border-radius: 14px;
+      padding: 11px 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    html[data-theme="dark"] .v187-pay-card {
+      background: rgba(249, 115, 22, 0.14);
+      border-color: rgba(255, 173, 77, 0.55);
+    }
+    html[data-theme="warm-alabaster"] .v187-pay-card {
+      background: #FEF3C7;
+      border-color: #D97706;
+    }
+    .v187-pay-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .v187-pay-wallet-lbl {
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-light);
+    }
+    html[data-theme="warm-alabaster"] .v187-pay-wallet-lbl {
+      color: #B45309;
+    }
+    .v187-no-qr-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.14);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    html[data-theme="dark"] .v187-no-qr-pill {
+      background: rgba(15, 23, 42, 0.75);
+      color: #F8FAFC;
+    }
+    .v187-pay-num-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-elev);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    html[data-theme="dark"] .v187-pay-num-row {
+      background: #0f172a;
+      border-color: rgba(148, 163, 184, 0.32);
+    }
+    .v187-pay-num-val {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      word-break: break-all;
+    }
+    .v187-copy-num-btn {
+      border: 1px solid var(--accent-light);
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .v187-copy-num-btn:active {
+      transform: scale(0.94);
+    }
+    .v187-confirm-summary-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .v187-confirm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .v187-confirm-items-list {
+      max-height: 22dvh;
+      overflow-y: auto;
+      border-top: 1px dashed var(--border);
+      border-bottom: 1px dashed var(--border);
+      padding: 6px 0;
+      margin: 2px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .v187-confirm-item-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+  
+    /* =====================================================================
+       v18.8 — FULL QR-SUPPORTED PAYMENT CARDS & CUSTOMER SCAN-TO-PAY MODAL
+       ===================================================================== */
+    .v188-qr-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border: 1.5px solid var(--border);
+    }
+    html[data-theme="dark"] .v188-qr-stage {
+      background: #0f172a;
+      border-color: rgba(148, 163, 184, 0.32);
+    }
+    .v188-qr-img-btn {
+      border: 2px solid var(--accent-light);
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      transition: transform 140ms var(--ease-spring);
+    }
+    .v188-qr-img-btn:active {
+      transform: scale(0.95);
+    }
+    .v188-qr-img-btn img {
+      width: 152px;
+      height: 152px;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+    .v188-qr-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .v188-qr-mini-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .v188-qr-mini-btn.accent {
+      border-color: var(--accent-light);
+      background: var(--accent-soft);
+      color: var(--accent-light);
+    }
+    html[data-theme="warm-alabaster"] .v188-qr-mini-btn.accent {
+      color: #B45309;
+    }
+    .v188-qr-mini-btn:active {
+      transform: scale(0.94);
+    }
+    .v188-scan-qr-box {
+      background: #ffffff;
+      border: 3px solid var(--accent-light);
+      border-radius: 20px;
+      padding: 14px;
+      margin: 8px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 300px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .v188-scan-qr-box img {
+      width: 260px;
+      height: 260px;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+    }
+
   </style>
 
 
@@ -10273,7 +10496,7 @@
                 </div>
                 <div class="field" style="margin-bottom:0;">
                   <label>Paid Via</label>
-                  <select id="checkoutPartialMethod">
+                  <select id="checkoutPartialMethod" onchange="renderCheckoutSplitAccountPreview()">
                     <option value="Cash">Cash</option>
                     <option value="GCash">GCash</option>
                     <option value="Maya">Maya</option>
@@ -10290,6 +10513,7 @@
                 </div>
                 <span id="checkoutRemainingUtangBadge" style="font-size:12.5px;font-weight:900;color:var(--accent-light);">Utang Balance: ₱0.00</span>
               </div>
+              <div id="checkoutSplitPayPreview" style="margin-top:6px;"></div>
             </div>
             <div class="grid-2">
               <div class="field">
@@ -11246,6 +11470,82 @@
           <svg style="width:15px;height:15px;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6" fill="currentColor" fill-opacity="0.16"/><rect x="3" y="9" width="18" height="8" rx="2" fill="currentColor" fill-opacity="0.18"/><rect x="6" y="14" width="12" height="7" rx="1" fill="#ffffff" stroke="currentColor"/></svg>
           <span data-v15-i18n="printDueListAct">Print Master List</span>
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== v18.7 COMPLETE SALE CONFIRMATION GATE MODAL ===================== -->
+  <div id="confirmCompleteSaleModal" class="modal-backdrop" style="z-index:136;" role="dialog" aria-modal="true" aria-label="Confirm Complete Sale">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-head" style="margin-bottom:10px;">
+        <div>
+          <span class="badge badge-unpaid" style="margin-bottom:4px;">CONFIRMATION REQUIRED</span>
+          <h3 class="modal-title">Confirm Complete Sale</h3>
+          <div id="ccsMetaSub" style="font-size:12px;color:var(--text-muted);">Verify payment details before recording sale</div>
+        </div>
+        <button type="button" class="icon-close" onclick="cancelCompleteSaleConfirm()" aria-label="Close">×</button>
+      </div>
+
+      <div class="v187-confirm-summary-box">
+        <div class="v187-confirm-row">
+          <span style="color:var(--text-muted);">Customer</span>
+          <strong id="ccsCustomerName" style="color:var(--text);">Walk-in Customer</strong>
+        </div>
+        <div class="v187-confirm-row">
+          <span style="color:var(--text-muted);">Payment Method</span>
+          <strong id="ccsMethodLabel" style="color:var(--accent-light);">Cash</strong>
+        </div>
+        <div id="ccsItemsList" class="v187-confirm-items-list"></div>
+        <div class="v187-confirm-row" style="font-size:16px;padding-top:2px;">
+          <span>Total Amount</span>
+          <strong id="ccsTotalAmount" style="font-size:20px;font-weight:900;color:var(--accent-light);font-variant-numeric:tabular-nums;">₱0.00</strong>
+        </div>
+      </div>
+
+      <!-- Dynamic Payment Verification Card (Shows GCash / E-Wallet number even with No QR, Cash Change, or Utang Due Date) -->
+      <div id="ccsPaymentDetailSlot" style="margin-bottom:12px;"></div>
+
+      <div class="grid-2" style="gap:8px;">
+        <button type="button" class="btn btn-ghost" onclick="cancelCompleteSaleConfirm()">← Back / Edit</button>
+        <button type="button" id="btnConfirmCompleteSaleNow" class="btn btn-primary" style="font-weight:900;" onclick="confirmAndProceedCompleteSale()">✓ Confirm &amp; Complete Sale</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== v18.8 CUSTOMER SCAN-TO-PAY QR MODAL ===================== -->
+  <div id="scanQrCustomerModal" class="modal-backdrop" style="z-index:155;" role="dialog" aria-modal="true" aria-label="Scan QR to Pay">
+    <div class="modal-card" style="max-width:400px;text-align:center;">
+      <div class="modal-head" style="margin-bottom:8px;">
+        <div style="text-align:left;">
+          <span id="scanQrWalletBadge" class="badge badge-info" style="margin-bottom:3px;">GCASH QR</span>
+          <h3 id="scanQrStoreTitle" class="modal-title">Scan QR to Pay</h3>
+        </div>
+        <button type="button" class="icon-close" onclick="closeModal('scanQrCustomerModal')" aria-label="Close">×</button>
+      </div>
+
+      <div id="scanQrAmountBanner" style="display:none;padding:8px 12px;border-radius:12px;background:var(--accent-soft);border:1px solid rgba(249,115,22,0.35);margin-bottom:8px;">
+        <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--text-muted);">Amount to Pay</div>
+        <div id="scanQrAmountVal" style="font-size:22px;font-weight:900;color:var(--accent-light);font-variant-numeric:tabular-nums;">₱0.00</div>
+      </div>
+
+      <div class="v188-scan-qr-box">
+        <img id="scanQrCustomerImg" alt="Scan QR Code to Pay" />
+      </div>
+
+      <div id="scanQrAccountBox" class="v187-pay-num-row" style="margin-bottom:12px;text-align:left;">
+        <div style="min-width:0;">
+          <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--text-muted);">Account / Mobile Number</div>
+          <div id="scanQrAccountNum" class="v187-pay-num-val">09956000359</div>
+        </div>
+        <button type="button" id="btnScanQrCopyNum" class="v187-copy-num-btn" onclick="copyScanQrModalNumber()">Copy #</button>
+      </div>
+
+      <div class="grid-2" style="gap:8px;">
+        <button type="button" class="btn btn-soft-blue" onclick="shareScanQrCustomerImage()">
+          <svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          <span>Share QR</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="closeModal('scanQrCustomerModal')">✓ Done</button>
       </div>
     </div>
   </div>
@@ -25910,6 +26210,552 @@ const _v185OrigSendReminder = sendFriendlyReminder;
 sendFriendlyReminder = async function(customerId) {
   await _v185OrigSendReminder(customerId);
   syncCdRemindedDot(customerId);
+};
+
+
+/* ============================================================================
+   v18.7 — HIGH-CONTRAST NO-QR GCASH / E-WALLET PAYMENT CARD & MANDATORY
+   CONFIRMATION GATE DURING COMPLETE SALE (NEVER PROCEEDS WITHOUT CONFIRM)
+   ============================================================================ */
+
+function resolveDigitalAccountForMethod(methodLabel, preferredAccountId) {
+  ensurePaymentAccountsNormalized();
+  const allAccs = getActivePaymentAccounts();
+  if (preferredAccountId) {
+    const exact = allAccs.find(a => a.id === preferredAccountId);
+    if (exact) return exact;
+  }
+  const mLow = String(methodLabel || '').trim().toLowerCase();
+  if (mLow) {
+    const matched = allAccs.find(a => {
+      const lbl = String(a.label || '').toLowerCase();
+      const typ = String(a.type || '').toLowerCase();
+      if (mLow === 'bank transfer') return typ === 'bank' || lbl.includes('bdo') || lbl.includes('bpi') || lbl.includes('union') || lbl.includes('land') || lbl.includes('metro');
+      if (mLow === 'qr ph') return typ.includes('qr') || lbl.includes('qr');
+      return lbl.includes(mLow);
+    });
+    if (matched) return matched;
+  }
+  if (allAccs.length > 0) return allAccs[0];
+
+  // Fallback to legacy epayAccount setting if paymentAccounts list has no details yet
+  const ep = String(appState.settings.epayAccount || 'GCash - 09956000359').trim();
+  const parts = ep.split(/\s*[-•]\s*/);
+  return {
+    id: 'FALLBACK-EPAY',
+    type: 'E-Wallet',
+    label: parts[0] || methodLabel || 'GCash',
+    accountName: '',
+    details: parts.slice(1).join(' - ') || ''
+  };
+}
+
+async function copyPaymentAccountNumber(numText) {
+  const clean = String(numText || '').trim();
+  if (!clean) return;
+  playSound('tap');
+  try {
+    await navigator.clipboard.writeText(clean);
+    showToast(`Copied ${clean}`);
+  } catch (e) {
+    prompt('Copy account number:', clean);
+  }
+}
+
+function buildDigitalPaymentCardHtml(methodLabel, preferredAccountId, amountToCollect, refText) {
+  const acc = resolveDigitalAccountForMethod(methodLabel, preferredAccountId);
+  const label = (acc && acc.label) ? acc.label : (methodLabel || 'GCash');
+  const number = (acc && acc.details) ? String(acc.details).trim() : '';
+  const holder = (acc && acc.accountName && appState.settings.hideAccountNames === false) ? String(acc.accountName).trim() : '';
+  const qrSrc = (acc && acc.id) ? getAccountQrDataUrl(acc.id) : '';
+  const hasAmount = (typeof amountToCollect === 'number' && amountToCollect > 0);
+  const hasRef = String(refText || '').trim() !== '';
+
+  const badgeTxt = qrSrc ? 'QR + Account Ready' : 'No QR • Send via Number';
+  const qrHtml = qrSrc
+    ? `<div style="text-align:center;margin:2px 0 4px;">
+         <img src="${qrSrc}" alt="${escHtml(label)} QR" style="width:124px;height:124px;border-radius:12px;background:#ffffff;padding:6px;border:1.5px solid var(--border);display:inline-block;" />
+       </div>`
+    : '';
+
+  const numBlockHtml = number
+    ? `<div class="v187-pay-num-row">
+         <div style="min-width:0;">
+           <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.04em;">Send ${escHtml(label)} Payment To</div>
+           <div class="v187-pay-num-val">${escHtml(number)}</div>
+           ${holder ? `<div style="font-size:11.5px;font-weight:700;color:var(--text-soft);margin-top:1px;">${escHtml(holder)}</div>` : ''}
+         </div>
+         <button type="button" class="v187-copy-num-btn" onclick="copyPaymentAccountNumber('${escHtml(number)}')">Copy #</button>
+       </div>`
+    : `<div class="v187-pay-num-row">
+         <div style="font-size:12px;font-weight:800;color:var(--text-soft);">No ${escHtml(label)} mobile/account number saved yet — add it in Settings → QR Ph &amp; E-Wallets.</div>
+       </div>`;
+
+  const extraMetaRows = [];
+  if (hasAmount) {
+    extraMetaRows.push(`<div class="v187-confirm-row" style="font-size:12.5px;padding-top:2px;">
+      <span style="color:var(--text-muted);">Amount to Send</span>
+      <strong style="font-size:15px;font-weight:900;color:var(--accent-light);">${fmtPeso(amountToCollect)}</strong>
+    </div>`);
+  }
+  if (hasRef) {
+    extraMetaRows.push(`<div class="v187-confirm-row" style="font-size:12px;">
+      <span style="color:var(--text-muted);">Reference #</span>
+      <strong style="color:var(--text);">${escHtml(refText)}</strong>
+    </div>`);
+  }
+
+  return `<div class="v187-pay-card">
+    <div class="v187-pay-card-top">
+      <span class="v187-pay-wallet-lbl">${escHtml(label)} Payment Details</span>
+      <span class="v187-no-qr-pill">${badgeTxt}</span>
+    </div>
+    ${qrHtml}
+    ${numBlockHtml}
+    ${extraMetaRows.join('')}
+  </div>`;
+}
+
+// Upgrade Checkout Account Preview so No-QR GCash/E-Wallet always displays in a bold highlighted card
+renderCheckoutAccountPreview = function() {
+  const qrSlot = document.getElementById('checkoutQrPreview');
+  if (!qrSlot) return;
+  const sel = document.getElementById('checkoutAccountSelect');
+  const selId = sel ? sel.value : '';
+  const m = uiState.checkoutMethod || 'GCash';
+  qrSlot.innerHTML = buildDigitalPaymentCardHtml(m, selId, null, '');
+};
+
+// Also show GCash/E-Wallet number inside Split Pay when Paid Via is GCash / Maya / QR Ph / Bank Transfer
+function renderCheckoutSplitAccountPreview() {
+  const slot = document.getElementById('checkoutSplitPayPreview');
+  if (!slot) return;
+  const viaEl = document.getElementById('checkoutPartialMethod');
+  const via = viaEl ? viaEl.value : 'Cash';
+  const isDigital = ['GCash', 'Maya', 'QR Ph', 'Bank Transfer'].includes(via);
+  if (!isDigital) {
+    slot.innerHTML = '';
+    return;
+  }
+  const paidNow = Math.max(0, Number((document.getElementById('checkoutPartialPaidNow') || {}).value || 0));
+  slot.innerHTML = buildDigitalPaymentCardHtml(via, '', paidNow > 0 ? paidNow : null, '');
+}
+
+const _v187OrigUpdateSplitSummary = updateCheckoutSplitSummary;
+updateCheckoutSplitSummary = function() {
+  _v187OrigUpdateSplitSummary();
+  renderCheckoutSplitAccountPreview();
+};
+
+// Mandatory Complete Sale Confirmation Gate — DO NOT proceed without user confirmation!
+uiState.confirmedSaleApproved = false;
+
+function cancelCompleteSaleConfirm() {
+  playSound('tap');
+  uiState.confirmedSaleApproved = false;
+  closeModal('confirmCompleteSaleModal');
+}
+
+async function confirmAndProceedCompleteSale() {
+  playSound('tap');
+  uiState.confirmedSaleApproved = true;
+  closeModal('confirmCompleteSaleModal');
+  try {
+    await _v187BaseFinalizeOrder();
+  } finally {
+    uiState.confirmedSaleApproved = false;
+  }
+}
+
+function openConfirmCompleteSaleGate() {
+  const rawMethod = uiState.checkoutMethod || 'Cash';
+  const isSplit = (rawMethod === 'SplitCredit');
+  const effectiveMethod = isSplit ? 'Credit' : rawMethod;
+  const cid = document.getElementById('checkoutCustomerSelect').value || 'WALK-IN';
+  const cust = appState.customers.find(c => c.id === cid);
+  const cname = cid === 'WALK-IN' ? 'Walk-in Customer' : (cust ? cust.name : cid);
+  const op = activeOperatorName();
+
+  const total = Math.round((uiState.cart.reduce((s, c) => s + c.qty * c.price, 0) + Number.EPSILON) * 100) / 100;
+  const paidToday = isSplit
+    ? Math.max(0, Math.min(total, Math.round((Number(document.getElementById('checkoutPartialPaidNow').value || 0) + Number.EPSILON) * 100) / 100))
+    : 0;
+  const splitPayVia = isSplit ? (document.getElementById('checkoutPartialMethod').value || 'Cash') : '';
+  const netUtangAdded = Math.max(0, Math.round(((total - paidToday) + Number.EPSILON) * 100) / 100);
+  const dueDate = effectiveMethod === 'Credit' ? (document.getElementById('checkoutDueDate').value || getNextPayday520()) : todayYMD();
+  const tenderedRaw = Number(document.getElementById('checkoutCashTendered').value || 0);
+  const cashChange = rawMethod === 'Cash' && tenderedRaw > total
+    ? Math.round(((tenderedRaw - total) + Number.EPSILON) * 100) / 100
+    : 0;
+
+  document.getElementById('ccsMetaSub').textContent = `Taken by: ${op} • Please confirm before recording`;
+  document.getElementById('ccsCustomerName').textContent = cname;
+  document.getElementById('ccsMethodLabel').textContent = isSplit
+    ? `Split Pay (${splitPayVia} + Utang)`
+    : (rawMethod === 'Credit' ? 'Utang (Credit)' : rawMethod);
+  document.getElementById('ccsTotalAmount').textContent = fmtPeso(total);
+
+  document.getElementById('ccsItemsList').innerHTML = uiState.cart.map(ci => `
+    <div class="v187-confirm-item-line">
+      <span>${ci.qty}× ${escHtml(ci.name)}</span>
+      <span style="white-space:nowrap;">${fmtPeso(ci.qty * ci.price)}</span>
+    </div>
+  `).join('');
+
+  const slot = document.getElementById('ccsPaymentDetailSlot');
+  if (rawMethod === 'GCash' || rawMethod === 'Maya' || rawMethod === 'QR Ph' || rawMethod === 'Bank Transfer') {
+    const selAccId = (document.getElementById('checkoutAccountSelect') || {}).value || '';
+    const rawRef = ((document.getElementById('checkoutPaymentRef') || {}).value || '').trim();
+    slot.innerHTML = buildDigitalPaymentCardHtml(rawMethod, selAccId, total, rawRef);
+  } else if (isSplit) {
+    const isDigitalSplit = ['GCash', 'Maya', 'QR Ph', 'Bank Transfer'].includes(splitPayVia);
+    const digitalCard = isDigitalSplit ? buildDigitalPaymentCardHtml(splitPayVia, '', paidToday, '') : '';
+    slot.innerHTML = digitalCard + `
+      <div class="v187-confirm-summary-box" style="margin-top:${isDigitalSplit ? '8px' : '0'};margin-bottom:0;">
+        <div class="v187-confirm-row">
+          <span style="color:var(--text-muted);">Paid Today (${escHtml(splitPayVia)})</span>
+          <strong style="color:var(--green);">${fmtPeso(paidToday)}</strong>
+        </div>
+        <div class="v187-confirm-row">
+          <span style="color:var(--text-muted);">Remaining Utang</span>
+          <strong style="color:var(--accent-light);">${fmtPeso(netUtangAdded)}</strong>
+        </div>
+        <div class="v187-confirm-row">
+          <span style="color:var(--text-muted);">Due Date</span>
+          <strong>${fmtFullDate(dueDate)}</strong>
+        </div>
+      </div>`;
+  } else if (rawMethod === 'Credit') {
+    slot.innerHTML = `
+      <div class="v187-confirm-summary-box" style="margin-bottom:0;">
+        <div class="v187-confirm-row">
+          <span style="color:var(--text-muted);">Utang Charged to</span>
+          <strong>${escHtml(cname)}</strong>
+        </div>
+        <div class="v187-confirm-row">
+          <span style="color:var(--text-muted);">Payday Due Date</span>
+          <strong style="color:var(--accent-light);">${fmtFullDate(dueDate)}</strong>
+        </div>
+      </div>`;
+  } else {
+    const recDisplay = tenderedRaw > 0 ? fmtPeso(tenderedRaw) : `${fmtPeso(total)} (Exact)`;
+    slot.innerHTML = `
+      <div class="v187-confirm-summary-box" style="margin-bottom:0;">
+        <div class="v187-confirm-row">
+          <span style="color:var(--text-muted);">Cash Received</span>
+          <strong>${recDisplay}</strong>
+        </div>
+        <div class="v187-confirm-row">
+          <span style="color:var(--text-muted);">Change Due</span>
+          <strong style="color:var(--green);font-size:15px;">${fmtPeso(cashChange)}</strong>
+        </div>
+      </div>`;
+  }
+
+  const confirmBtn = document.getElementById('btnConfirmCompleteSaleNow');
+  if (confirmBtn) confirmBtn.textContent = `✓ Confirm & Complete Sale • ${fmtPeso(total)}`;
+
+  playSound('tap');
+  openModal('confirmCompleteSaleModal');
+}
+
+const _v187BaseFinalizeOrder = finalizeOrder;
+finalizeOrder = async function() {
+  if (uiState.isSavingLock || !uiState.cart || uiState.cart.length === 0) return;
+
+  // Validate required customer before opening confirmation gate
+  const rawMethod = uiState.checkoutMethod;
+  const effectiveMethod = (rawMethod === 'SplitCredit') ? 'Credit' : rawMethod;
+  const cid = document.getElementById('checkoutCustomerSelect').value || 'WALK-IN';
+  if (effectiveMethod === 'Credit' && (!cid || cid === 'WALK-IN')) {
+    showToast('Select a Suki customer for Utang / Split Pay');
+    return;
+  }
+
+  // Do NOT proceed without confirmation!
+  if (!uiState.confirmedSaleApproved) {
+    openConfirmCompleteSaleGate();
+    return;
+  }
+
+  try {
+    await _v187BaseFinalizeOrder();
+  } finally {
+    uiState.confirmedSaleApproved = false;
+  }
+};
+
+
+/* ============================================================================
+   v18.8 — FULL QR SUPPORTED PAYMENT CARDS, DIRECT UPLOAD FROM CHECKOUT /
+   CONFIRMATION GATE, CUSTOMER SCAN-TO-PAY QR MODAL & PAY-UTANG QR SYNC
+   ============================================================================ */
+
+let _scanQrModalState = {
+  qrSrc: '',
+  label: 'GCash',
+  number: '',
+  amount: 0
+};
+
+function ensureWritableAccountForMethod(methodLabel, preferredAccountId) {
+  ensurePaymentAccountsNormalized();
+  const list = appState.settings.paymentAccounts || [];
+  if (preferredAccountId && preferredAccountId !== 'FALLBACK-EPAY') {
+    const exact = list.find(a => a.id === preferredAccountId);
+    if (exact) return exact.id;
+  }
+  const mLow = String(methodLabel || '').trim().toLowerCase();
+  if (mLow) {
+    const matched = list.find(a => {
+      const lbl = String(a.label || '').toLowerCase();
+      const typ = String(a.type || '').toLowerCase();
+      if (mLow === 'bank transfer') return typ === 'bank' || lbl.includes('bdo') || lbl.includes('bpi') || lbl.includes('union') || lbl.includes('land') || lbl.includes('metro');
+      if (mLow === 'qr ph') return typ.includes('qr') || lbl.includes('qr');
+      return lbl.includes(mLow);
+    });
+    if (matched) return matched.id;
+  }
+  // Create a dedicated payment account for this method so the uploaded QR saves & syncs cleanly
+  const cleanLabel = String(methodLabel || 'GCash').trim();
+  const isBank = cleanLabel.toLowerCase() === 'bank transfer';
+  const isQrPh = cleanLabel.toLowerCase() === 'qr ph';
+  const newAcc = {
+    id: 'PAYACC-' + Date.now(),
+    type: isBank ? 'Bank' : (isQrPh ? 'QR Ph' : 'E-Wallet'),
+    label: isBank ? 'Bank Transfer' : cleanLabel,
+    accountName: '',
+    details: ''
+  };
+  appState.settings.paymentAccounts.push(newAcc);
+  persistLocalState();
+  return newAcc.id;
+}
+
+function uploadQrForDigitalMethod(methodLabel, preferredAccountId) {
+  playSound('tap');
+  const targetId = ensureWritableAccountForMethod(methodLabel, preferredAccountId);
+  // Also pre-select this newly created account in Checkout / Pay Utang dropdowns if open
+  const chkSel = document.getElementById('checkoutAccountSelect');
+  if (chkSel && document.getElementById('checkoutModal').classList.contains('open')) {
+    renderCheckoutMethods();
+    chkSel.value = targetId;
+  }
+  const paySel = document.getElementById('payUtangAccountSelect');
+  if (paySel && document.getElementById('payUtangModal').classList.contains('open')) {
+    paySel.value = targetId;
+  }
+  triggerAccountQrUpload(targetId);
+}
+
+function openScanQrCustomerModal(methodLabel, preferredAccountId, amountToCollect) {
+  const acc = resolveDigitalAccountForMethod(methodLabel, preferredAccountId);
+  const label = (acc && acc.label) ? acc.label : (methodLabel || 'GCash');
+  const number = (acc && acc.details) ? String(acc.details).trim() : '';
+  const qrSrc = (acc && acc.id) ? getAccountQrDataUrl(acc.id) : getPrimaryQrDataUrl();
+  if (!qrSrc) {
+    uploadQrForDigitalMethod(label, acc ? acc.id : preferredAccountId);
+    return;
+  }
+
+  playSound('tap');
+  const amt = (typeof amountToCollect === 'number' && amountToCollect > 0) ? amountToCollect : 0;
+  _scanQrModalState = { qrSrc: qrSrc, label: label, number: number, amount: amt };
+
+  document.getElementById('scanQrWalletBadge').textContent = `${label.toUpperCase()} QR`;
+  document.getElementById('scanQrStoreTitle').textContent = appState.settings.canteenName || 'Scan QR to Pay';
+  document.getElementById('scanQrCustomerImg').src = qrSrc;
+
+  const amtBanner = document.getElementById('scanQrAmountBanner');
+  const amtVal = document.getElementById('scanQrAmountVal');
+  if (amt > 0) {
+    amtBanner.style.display = 'block';
+    amtVal.textContent = fmtPeso(amt);
+  } else {
+    amtBanner.style.display = 'none';
+  }
+
+  const accBox = document.getElementById('scanQrAccountBox');
+  const numEl = document.getElementById('scanQrAccountNum');
+  if (number) {
+    accBox.style.display = 'flex';
+    numEl.textContent = number;
+  } else {
+    accBox.style.display = 'none';
+  }
+
+  openModal('scanQrCustomerModal');
+}
+
+function copyScanQrModalNumber() {
+  if (_scanQrModalState.number) {
+    copyPaymentAccountNumber(_scanQrModalState.number);
+  }
+}
+
+async function shareScanQrCustomerImage() {
+  if (!_scanQrModalState.qrSrc) return;
+  playSound('tap');
+  try {
+    const res = await fetch(_scanQrModalState.qrSrc);
+    const blob = await res.blob();
+    const file = new File([blob], `${_scanQrModalState.label.replace(/\s+/g, '_')}_QR.png`, { type: blob.type || 'image/png' });
+    const shareText = `${appState.settings.canteenName || 'Nichel Karenderya'} • ${_scanQrModalState.label}${_scanQrModalState.number ? ' (' + _scanQrModalState.number + ')' : ''}${_scanQrModalState.amount > 0 ? ' — ' + fmtPeso(_scanQrModalState.amount) : ''}`;
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ title: `${_scanQrModalState.label} QR`, text: shareText, files: [file] });
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+  }
+  const a = document.createElement('a');
+  a.href = _scanQrModalState.qrSrc;
+  a.download = `${_scanQrModalState.label.replace(/\s+/g, '_')}_QR.png`;
+  a.click();
+  showToast('QR image downloaded');
+}
+
+// Override buildDigitalPaymentCardHtml so QR is prominently supported & scannable everywhere!
+buildDigitalPaymentCardHtml = function(methodLabel, preferredAccountId, amountToCollect, refText) {
+  const acc = resolveDigitalAccountForMethod(methodLabel, preferredAccountId);
+  const accId = acc ? acc.id : '';
+  const label = (acc && acc.label) ? acc.label : (methodLabel || 'GCash');
+  const number = (acc && acc.details) ? String(acc.details).trim() : '';
+  const holder = (acc && acc.accountName && appState.settings.hideAccountNames === false) ? String(acc.accountName).trim() : '';
+  const qrSrc = accId ? getAccountQrDataUrl(accId) : '';
+  const hasAmount = (typeof amountToCollect === 'number' && amountToCollect > 0);
+  const hasRef = String(refText || '').trim() !== '';
+  const amtNum = hasAmount ? Number(amountToCollect) : 0;
+
+  const badgeTxt = qrSrc ? '✓ QR Supported' : 'No QR Yet • Number Ready';
+
+  const qrStageHtml = qrSrc
+    ? `<div class="v188-qr-stage">
+         <button type="button" class="v188-qr-img-btn" onclick="openScanQrCustomerModal('${escHtml(label)}', '${escHtml(accId)}', ${amtNum})" title="Tap to enlarge QR for customer to scan" aria-label="Enlarge ${escHtml(label)} QR Code">
+           <img src="${qrSrc}" alt="${escHtml(label)} Scan-to-Pay QR" />
+         </button>
+         <div class="v188-qr-actions-row">
+           <button type="button" class="v188-qr-mini-btn accent" onclick="openScanQrCustomerModal('${escHtml(label)}', '${escHtml(accId)}', ${amtNum})">
+             <svg class="sk-ui-ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+             <span>Enlarge QR to Scan</span>
+           </button>
+           <button type="button" class="v188-qr-mini-btn" onclick="uploadQrForDigitalMethod('${escHtml(label)}', '${escHtml(accId)}')">Change QR</button>
+         </div>
+       </div>`
+    : `<div class="v188-qr-stage" style="border-style:dashed;">
+         <div style="font-size:12px;font-weight:700;color:var(--text-soft);text-align:center;">
+           No ${escHtml(label)} QR image attached yet — customers can pay via number below or you can upload QR now:
+         </div>
+         <button type="button" class="v188-qr-mini-btn accent" onclick="uploadQrForDigitalMethod('${escHtml(label)}', '${escHtml(accId)}')">
+           <svg class="sk-ui-ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-2"/><path d="M14 20h3"/><path d="M20 20h.01"/></svg>
+           <span>+ Upload ${escHtml(label)} QR</span>
+         </button>
+       </div>`;
+
+  const numBlockHtml = number
+    ? `<div class="v187-pay-num-row">
+         <div style="min-width:0;">
+           <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.04em;">Send ${escHtml(label)} Payment To</div>
+           <div class="v187-pay-num-val">${escHtml(number)}</div>
+           ${holder ? `<div style="font-size:11.5px;font-weight:700;color:var(--text-soft);margin-top:1px;">${escHtml(holder)}</div>` : ''}
+         </div>
+         <button type="button" class="v187-copy-num-btn" onclick="copyPaymentAccountNumber('${escHtml(number)}')">Copy #</button>
+       </div>`
+    : `<div class="v187-pay-num-row">
+         <div style="font-size:12px;font-weight:800;color:var(--text-soft);">Add ${escHtml(label)} mobile/account number in Settings → QR Ph &amp; E-Wallets.</div>
+       </div>`;
+
+  const extraMetaRows = [];
+  if (hasAmount) {
+    extraMetaRows.push(`<div class="v187-confirm-row" style="font-size:12.5px;padding-top:2px;">
+      <span style="color:var(--text-muted);">Amount to Send</span>
+      <strong style="font-size:15px;font-weight:900;color:var(--accent-light);">${fmtPeso(amountToCollect)}</strong>
+    </div>`);
+  }
+  if (hasRef) {
+    extraMetaRows.push(`<div class="v187-confirm-row" style="font-size:12px;">
+      <span style="color:var(--text-muted);">Reference #</span>
+      <strong style="color:var(--text);">${escHtml(refText)}</strong>
+    </div>`);
+  }
+
+  return `<div class="v187-pay-card">
+    <div class="v187-pay-card-top">
+      <span class="v187-pay-wallet-lbl">${escHtml(label)} Payment</span>
+      <span class="v187-no-qr-pill">${badgeTxt}</span>
+    </div>
+    ${qrStageHtml}
+    ${numBlockHtml}
+    ${extraMetaRows.join('')}
+  </div>`;
+};
+
+// Upgrade Record Utang Payment modal to also use the full QR-supported payment card
+renderPayUtangQrPreview = function() {
+  const extraWrap = document.getElementById('payUtangQrExtra');
+  const accSel = document.getElementById('payUtangAccountSelect');
+  const previewSlot = document.getElementById('payUtangQrPreview');
+  if (!extraWrap || !accSel || !previewSlot) return;
+
+  const m = String(uiState.payMethod || 'Cash');
+  const isDigital = ['GCash', 'Maya', 'QR Ph', 'Bank Transfer'].includes(m);
+  if (!isDigital) {
+    extraWrap.style.display = 'none';
+    return;
+  }
+
+  const accs = getActivePaymentAccounts();
+  const prevVal = accSel.value;
+  if (accs.length > 0) {
+    accSel.innerHTML = accs.map(a =>
+      `<option value="${escHtml(a.id)}">${escHtml(a.label)}${a.details ? ' • ' + escHtml(a.details) : ''}${getAccountQrDataUrl(a.id) ? ' (QR Ready)' : ''}</option>`
+    ).join('');
+    if (prevVal && accs.some(a => a.id === prevVal)) {
+      accSel.value = prevVal;
+    } else {
+      const mLow = m.toLowerCase();
+      const matched = accs.find(a => {
+        const lbl = String(a.label || '').toLowerCase();
+        const typ = String(a.type || '').toLowerCase();
+        if (mLow === 'bank transfer') return typ === 'bank' || lbl.includes('bdo') || lbl.includes('bpi') || lbl.includes('union') || lbl.includes('land') || lbl.includes('metro');
+        if (mLow === 'qr ph') return typ.includes('qr') || lbl.includes('qr');
+        return lbl.includes(mLow);
+      }) || accs[0];
+      if (matched) accSel.value = matched.id;
+    }
+    const accWrap = document.getElementById('payUtangAccWrap');
+    if (accWrap) accWrap.style.display = accs.length > 1 ? 'block' : 'none';
+  }
+
+  const payAmt = Math.max(0, Number((document.getElementById('payAmountInput') || {}).value || 0));
+  previewSlot.innerHTML = buildDigitalPaymentCardHtml(m, accSel.value, payAmt > 0 ? payAmt : null, '');
+  extraWrap.style.display = 'block';
+};
+
+// Keep Pay Utang QR card amount updated live as cashier types Amount Paid Today
+const _v188OrigOnPayAmtChange = typeof onPayAmountInputChange === 'function' ? onPayAmountInputChange : null;
+onPayAmountInputChange = function() {
+  if (_v188OrigOnPayAmtChange) _v188OrigOnPayAmtChange();
+  if (document.getElementById('payUtangModal') && document.getElementById('payUtangModal').classList.contains('open')) {
+    renderPayUtangQrPreview();
+  }
+};
+
+// Ensure uploading a QR from inside Confirm Complete Sale or Split Pay refreshes all open modals immediately
+const _v188OrigApplyCroppedQr = applyCroppedQrPhoto;
+applyCroppedQrPhoto = function() {
+  _v188OrigApplyCroppedQr();
+  if (document.getElementById('checkoutModal') && document.getElementById('checkoutModal').classList.contains('open')) {
+    renderCheckoutMethods();
+    renderCheckoutAccountPreview();
+    renderCheckoutSplitAccountPreview();
+  }
+  if (document.getElementById('confirmCompleteSaleModal') && document.getElementById('confirmCompleteSaleModal').classList.contains('open')) {
+    openConfirmCompleteSaleGate();
+  }
+  if (document.getElementById('payUtangModal') && document.getElementById('payUtangModal').classList.contains('open')) {
+    renderPayUtangQrPreview();
+  }
 };
 
 </script>

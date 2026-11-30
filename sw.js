@@ -1,5 +1,5 @@
-/* SukiTab v18.6 Service Worker — Offline Shell & Instant Cache Upgrade */
-const CACHE_NAME = 'sukitab-pos-v18.6-final';
+/* SukiTab v18.8 Service Worker — Offline Shell & Instant Cache Upgrade */
+const CACHE_NAME = 'sukitab-pos-v18.8-final';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
