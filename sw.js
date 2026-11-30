@@ -1,5 +1,6 @@
-const CACHE_NAME = 'sukitab-pos-v14.11b';
-const CORE_ASSETS = [
+/* SukiTab v17 Service Worker — Offline Shell & Instant v17 Cache Upgrade */
+const CACHE_NAME = 'sukitab-pos-v17-final';
+const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
@@ -8,8 +9,9 @@ const CORE_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS).catch(() => {}))
   );
 });
 
@@ -22,21 +24,42 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  const url = event.request.url || '';
-  // Never intercept Google Apps Script API calls
-  if (url.includes('script.google.com') || url.includes('script.googleusercontent.com')) {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  // Always go straight to network for Google Apps Script API calls
+  if (url.hostname.includes('script.google.com') || url.hostname.includes('googleusercontent.com')) {
     return;
   }
-  if (event.request.method !== 'GET') return;
+
+  // Network-first for HTML navigation so v17 updates show immediately
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
+  // Cache-first with background refresh for static assets (icons, manifest, fonts)
   event.respondWith(
-    fetch(event.request)
-      .then((res) => {
-        if (res && res.status === 200) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+    caches.match(req).then((cached) => {
+      const networkFetch = fetch(req).then((res) => {
+        if (res && res.ok && url.origin === self.location.origin) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
         }
         return res;
-      })
-      .catch(() => caches.match(event.request).then((hit) => hit || caches.match('./index.html')))
+      }).catch(() => cached);
+      return cached || networkFetch;
+    })
   );
 });
