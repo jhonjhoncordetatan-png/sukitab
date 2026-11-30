@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="warm-alabaster">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#ea580c" />
+  <meta name="theme-color" content="#D97706" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SukiTab v18.1 — Nichel Karenderya POS</title>
+  <title>SukiTab v18.4 — Nichel Karenderya POS</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -8245,6 +8245,591 @@
       }
     }
 
+  
+    /* =====================================================================
+       v18.2 — EXCEL-STANDARD COMPACT ROW (~26px), FULL 1,360px TABLET/LAPTOP
+       WIDTH, ICON ACTION BUTTONS & ALWAYS-VISIBLE SETTINGS SEARCH
+       ===================================================================== */
+    #view-ledger,
+    #view-expenses,
+    #view-history,
+    #view-settings {
+      max-width: 1360px !important;
+      width: 100%;
+      margin: 0 auto;
+    }
+    #view-eod {
+      max-width: 760px !important;
+      margin: 0 auto;
+    }
+
+    /* Excel Table Container & Sticky Header */
+    .v182-excel-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+    }
+    .v182-excel-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      line-height: 1.2;
+    }
+    .v182-excel-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 6px 9px;
+      height: 26px;
+      text-align: left;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+    .v182-excel-table tbody tr {
+      height: 28px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 110ms ease;
+    }
+    .v182-excel-table tbody tr:nth-child(even) {
+      background: rgba(148, 163, 184, 0.045);
+    }
+    .v182-excel-table tbody tr:hover {
+      background: rgba(249, 115, 22, 0.10);
+    }
+    .v182-excel-table tbody tr:last-child {
+      border-bottom: none;
+    }
+    .v182-excel-table td {
+      padding: 3px 9px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .v182-excel-table td.wrap-cell {
+      white-space: normal;
+      max-width: 340px;
+    }
+    .v182-excel-num {
+      text-align: right !important;
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+    }
+
+    /* Crisp Icon Action Buttons for Excel Rows (Zero Text Clutter) */
+    .v182-ico-group {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+    .v182-ico-btn {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      transition: transform 110ms ease, border-color 130ms, background-color 130ms, color 130ms;
+    }
+    .v182-ico-btn:hover {
+      transform: scale(1.08);
+    }
+    .v182-ico-btn:active {
+      transform: scale(0.92);
+    }
+    .v182-ico-btn svg {
+      width: 13.5px;
+      height: 13.5px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.15;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .v182-ico-btn.qr {
+      background: var(--accent-soft);
+      border-color: rgba(249, 115, 22, 0.42);
+      color: var(--accent-light);
+    }
+    .v182-ico-btn.stmt {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--text-soft);
+    }
+    .v182-ico-btn.remind {
+      background: var(--blue-soft);
+      border-color: rgba(59, 130, 246, 0.38);
+      color: #60a5fa;
+    }
+    .v182-ico-btn.pay {
+      background: var(--green-soft);
+      border-color: rgba(16, 185, 129, 0.42);
+      color: #34d399;
+    }
+    .v182-ico-btn.edit {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--text-soft);
+    }
+    .v182-ico-btn.edit:hover {
+      border-color: var(--accent-light);
+      color: var(--accent-light);
+    }
+    .v182-reminded-dot {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 1.5px var(--bg-elev);
+    }
+
+    html[data-theme="minimal-white"] .v182-ico-btn.remind,
+    body.ledger-bright-active .v182-ico-btn.remind {
+      color: #1d4ed8 !important;
+    }
+    html[data-theme="minimal-white"] .v182-ico-btn.pay,
+    body.ledger-bright-active .v182-ico-btn.pay {
+      color: #047857 !important;
+    }
+
+    /* Compact 1-Line Log Store Expense Bar on Tablets & Laptops */
+    @media (min-width: 780px) {
+      .v182-exp-inline-bar {
+        display: grid;
+        grid-template-columns: 135px 150px 1fr 155px;
+        gap: 8px;
+        align-items: end;
+      }
+      .v182-exp-inline-bar .field {
+        margin-bottom: 0 !important;
+      }
+      .v182-exp-inline-bar .grid-2 {
+        display: contents !important;
+      }
+    }
+
+    /* Due & Overdue Accounts (57) Wide Excel Modal */
+    #dueSheetModal .modal-card {
+      max-width: 960px !important;
+      width: 95vw !important;
+      padding: 13px 15px !important;
+    }
+
+    /* Manager Settings 2-Column Compact Grid on Wide Screens */
+    .v182-settings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 860px) {
+      .v182-settings-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+      }
+      .v182-settings-grid .acc-card {
+        margin-bottom: 0 !important;
+      }
+    }
+    #view-settings .setting-row {
+      padding: 5px 0 !important;
+      min-height: 30px;
+    }
+
+    /* Responsive column hiding on narrow phones (< 640px) so Excel table never clips */
+    @media (max-width: 639px) {
+      .v182-hide-xs {
+        display: none !important;
+      }
+      .v182-excel-table th,
+      .v182-excel-table td {
+        padding: 3px 6px;
+        font-size: 12px;
+      }
+    }
+
+  
+    /* =====================================================================
+       v18.3 — WARM ALABASTER (#FAF8F5) 60-30-10 CANTEEN PALETTE (DEFAULT)
+       • 60% Main Background: Warm Alabaster (#FAF8F5)
+       • 30% Cards & Panels: Crisp White (#FFFFFF) / Soft Sand (#EFECE6)
+       • Primary Text & Headers: Deep Charcoal (#1F2933)
+       • Primary Action (Checkout / Pay / Save): Emerald Green (#10B981)
+       • 10% Brand / Active Category / Selected Border: Warm Terracotta (#D97706)
+       • Alerts / Sold Out / Void: Crimson Red (#DC2626)
+       ===================================================================== */
+    html[data-theme="warm-alabaster"] {
+      --bg: #FAF8F5;
+      --bg-elev: #FFFFFF;
+      --card: #FFFFFF;
+      --card-solid: #FFFFFF;
+      --card-hover: #F5F2EC;
+      --border: #DDD7CC;
+      --text: #1F2933;
+      --text-muted: #52606D;
+      --text-soft: #334155;
+      --accent: #D97706;
+      --accent-2: #B45309;
+      --accent-light: #D97706;
+      --accent-glow: rgba(217, 119, 6, 0.24);
+      --accent-soft: #FEF3C7;
+      --green: #10B981;
+      --green-soft: #D1FAE5;
+      --red: #DC2626;
+      --red-soft: #FEE2E2;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --blue: #1D4ED8;
+      --blue-soft: #DBEAFE;
+      --header-frost: rgba(250, 248, 245, 0.94);
+      --nav-bg: #FAF8F5;
+      --shadow: 0 6px 20px rgba(31, 41, 51, 0.08);
+    }
+
+    /* 60% Main Canvas */
+    html[data-theme="warm-alabaster"] body {
+      background: #FAF8F5 !important;
+      color: #1F2933 !important;
+    }
+
+    /* 30% Soft Sand (#EFECE6) Panels: Top Capsules, Order Sidebar, Sticky Headers & Secondary Surfaces */
+    html[data-theme="warm-alabaster"] .sk-brand-capsule,
+    html[data-theme="warm-alabaster"] .sk-dock-capsule {
+      background: #EFECE6 !important;
+      border: 1.5px solid #DDD7CC !important;
+      box-shadow: 0 4px 14px rgba(31, 41, 51, 0.07) !important;
+      color: #1F2933 !important;
+    }
+    html[data-theme="warm-alabaster"] .sk-brand-capsule .top-store-name,
+    html[data-theme="warm-alabaster"] .sk-brand-capsule .search-input,
+    html[data-theme="warm-alabaster"] .sk-dock-capsule .top-icon-btn {
+      color: #1F2933 !important;
+    }
+    html[data-theme="warm-alabaster"] .sk-brand-capsule .search-box svg {
+      stroke: #52606D !important;
+    }
+
+    /* Right Current Order Sidebar in Soft Sand (#EFECE6) */
+    @media (min-width: 900px) {
+      html[data-theme="warm-alabaster"] .v17-pos-sidebar {
+        background: #EFECE6 !important;
+        border: 1.5px solid #DDD7CC !important;
+        box-shadow: 0 10px 28px rgba(31, 41, 51, 0.08) !important;
+      }
+    }
+    html[data-theme="warm-alabaster"] .v17-sb-head {
+      background: #EFECE6 !important;
+      border-bottom: 1.5px solid #DDD7CC !important;
+    }
+    html[data-theme="warm-alabaster"] .v17-sb-tray-well,
+    html[data-theme="warm-alabaster"] .v17-chk-tray-well {
+      background: #FAF8F5 !important;
+      border: 1px solid #DDD7CC !important;
+      box-shadow: none !important;
+    }
+    html[data-theme="warm-alabaster"] .v17-sb-item-row {
+      background: #FFFFFF !important;
+      border: 1px solid #DDD7CC !important;
+      box-shadow: 0 1px 4px rgba(31, 41, 51, 0.05) !important;
+    }
+    html[data-theme="warm-alabaster"] .v17-sb-summary {
+      background: #FFFFFF !important;
+      border: 1.5px solid #DDD7CC !important;
+      box-shadow: 0 3px 10px rgba(31, 41, 51, 0.05) !important;
+    }
+    html[data-theme="warm-alabaster"] .v17-place-order-dock,
+    html[data-theme="warm-alabaster"] .v17-chk-footer {
+      background: #EFECE6 !important;
+      border-top: 1.5px solid #DDD7CC !important;
+      box-shadow: none !important;
+    }
+    html[data-theme="warm-alabaster"] .v17-sb-empty-hero,
+    html[data-theme="warm-alabaster"] .v17-sb-snap-card {
+      background: #FFFFFF !important;
+      border-color: #DDD7CC !important;
+    }
+
+    /* 30% Crisp White (#FFFFFF) Cards & Menu Tiles */
+    html[data-theme="warm-alabaster"] .prod-card,
+    html[data-theme="warm-alabaster"] .kpi-card,
+    html[data-theme="warm-alabaster"] .list-item,
+    html[data-theme="warm-alabaster"] .acc-card,
+    html[data-theme="warm-alabaster"] .section-card,
+    html[data-theme="warm-alabaster"] .clock-banner,
+    html[data-theme="warm-alabaster"] .v15-stock-banner,
+    html[data-theme="warm-alabaster"] .v15-duotone-btn,
+    html[data-theme="warm-alabaster"] .v182-excel-wrap {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: #FFFFFF !important;
+      border: 1.5px solid #DDD7CC !important;
+      box-shadow: 0 2px 8px rgba(31, 41, 51, 0.05) !important;
+    }
+    html[data-theme="warm-alabaster"] .v182-excel-table thead th,
+    html[data-theme="warm-alabaster"] .v15-due-table th {
+      background: #EFECE6 !important;
+      color: #1F2933 !important;
+      border-bottom: 1.5px solid #DDD7CC !important;
+    }
+    html[data-theme="warm-alabaster"] .v182-excel-table tbody tr:nth-child(even) {
+      background: #F5F2EC !important;
+    }
+    html[data-theme="warm-alabaster"] .v182-excel-table tbody tr:hover {
+      background: #FEF3C7 !important;
+    }
+
+    /* Primary Text & Headers in Deep Charcoal (#1F2933) */
+    html[data-theme="warm-alabaster"] .prod-name,
+    html[data-theme="warm-alabaster"] .prod-price,
+    html[data-theme="warm-alabaster"] .v17-sb-grand-total,
+    html[data-theme="warm-alabaster"] .kpi-val,
+    html[data-theme="warm-alabaster"] .modal-title,
+    html[data-theme="warm-alabaster"] .settings-title {
+      color: #1F2933 !important;
+    }
+    html[data-theme="warm-alabaster"] .kpi-val.orange,
+    html[data-theme="warm-alabaster"] .amount-main.unpaid {
+      color: #D97706 !important;
+    }
+    html[data-theme="warm-alabaster"] .kpi-val.green,
+    html[data-theme="warm-alabaster"] .amount-main.paid {
+      color: #059669 !important;
+    }
+
+    /* 10% Brand & Active Category / Selected Item Border: Warm Terracotta (#D97706) */
+    html[data-theme="warm-alabaster"] .pill {
+      background: #FFFFFF !important;
+      border: 1.5px solid #DDD7CC !important;
+      color: #1F2933 !important;
+    }
+    html[data-theme="warm-alabaster"] .pill.active,
+    html[data-theme="warm-alabaster"] .seg-btn.active,
+    html[data-theme="warm-alabaster"] .v15-duotone-btn.active,
+    html[data-theme="warm-alabaster"] .v17-sb-method-btn.active,
+    html[data-theme="warm-alabaster"] .v16-chk-big-btn.active,
+    html[data-theme="warm-alabaster"] .v175-stmt-mode-btn.active,
+    html[data-theme="warm-alabaster"] .theme-cap-btn.active,
+    html[data-theme="warm-alabaster"] .lang-cap-btn.active {
+      background: #D97706 !important;
+      color: #FFFFFF !important;
+      border-color: #D97706 !important;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.25) !important;
+    }
+    html[data-theme="warm-alabaster"] .v17-sb-method-btn,
+    html[data-theme="warm-alabaster"] .v16-chk-big-btn,
+    html[data-theme="warm-alabaster"] .v15-bill-chip {
+      background: #EFECE6 !important;
+      border-color: #DDD7CC !important;
+      color: #1F2933 !important;
+    }
+    html[data-theme="warm-alabaster"] .prod-card.in-cart {
+      border: 2px solid #D97706 !important;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%) !important;
+    }
+    html[data-theme="warm-alabaster"] .cart-qty-badge {
+      background: #D97706 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.35) !important;
+    }
+    html[data-theme="warm-alabaster"] .sk-dock-capsule .top-switcher-btn {
+      background: #D97706 !important;
+      color: #FFFFFF !important;
+      border-color: #B45309 !important;
+    }
+    html[data-theme="warm-alabaster"] .badge-unpaid,
+    html[data-theme="warm-alabaster"] .badge-prev-utang {
+      background: #FEF3C7 !important;
+      color: #B45309 !important;
+      border: 1px solid #F59E0B !important;
+    }
+
+    /* Primary Action (Checkout / Place Order / Complete Sale / Save): Emerald Green (#10B981) */
+    html[data-theme="warm-alabaster"] #v17SbPlaceOrderBtn:not(.is-idle),
+    html[data-theme="warm-alabaster"] #btnFinalizeOrder,
+    html[data-theme="warm-alabaster"] #cartFab,
+    html[data-theme="warm-alabaster"] #btnSubmitUtangPay,
+    html[data-theme="warm-alabaster"] #btnSaveStatementPortion,
+    html[data-theme="warm-alabaster"] #btnSaveCdInlineEdits,
+    html[data-theme="warm-alabaster"] #btnSubmitExpense,
+    html[data-theme="warm-alabaster"] .btn-primary {
+      background: #10B981 !important;
+      color: #FFFFFF !important;
+      border-color: #059669 !important;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.30) !important;
+    }
+    html[data-theme="warm-alabaster"] #v17SbPlaceOrderBtn.is-idle {
+      background: #FFFFFF !important;
+      color: #52606D !important;
+      border: 1.5px dashed #DDD7CC !important;
+      box-shadow: none !important;
+    }
+    html[data-theme="warm-alabaster"] .stock-chip {
+      background: #D1FAE5 !important;
+      color: #065F46 !important;
+    }
+    html[data-theme="warm-alabaster"] .stock-chip.low {
+      background: #FEF3C7 !important;
+      color: #B45309 !important;
+    }
+    html[data-theme="warm-alabaster"] .badge-paid {
+      background: #D1FAE5 !important;
+      color: #065F46 !important;
+      border: 1px solid #6EE7B7 !important;
+    }
+
+    /* Alerts / Sold Out / Void / Clear / Overdue: Crimson Red (#DC2626) */
+    html[data-theme="warm-alabaster"] .prod-card.out-stock {
+      opacity: 0.88 !important;
+      background: #F5F2EC !important;
+      border: 1.5px solid #DC2626 !important;
+    }
+    html[data-theme="warm-alabaster"] .stock-chip.out,
+    html[data-theme="warm-alabaster"] .badge-void {
+      background: #DC2626 !important;
+      color: #FFFFFF !important;
+      border-color: #DC2626 !important;
+    }
+    html[data-theme="warm-alabaster"] .btn-danger,
+    html[data-theme="warm-alabaster"] #v17BtnClearCart {
+      background: #FEE2E2 !important;
+      color: #DC2626 !important;
+      border: 1px solid #FCA5A5 !important;
+    }
+    html[data-theme="warm-alabaster"] .btn-danger-solid {
+      background: #DC2626 !important;
+      color: #FFFFFF !important;
+    }
+    html[data-theme="warm-alabaster"] .v16-dock-due-pill,
+    html[data-theme="warm-alabaster"] .v16-dock-due-pill.urgent {
+      background: #FEE2E2 !important;
+      color: #DC2626 !important;
+      border-color: #DC2626 !important;
+    }
+    html[data-theme="warm-alabaster"] .v16-notif-inner {
+      background: #EFECE6 !important;
+      border: 1.5px solid #D97706 !important;
+      box-shadow: 0 6px 18px rgba(31, 41, 51, 0.10) !important;
+    }
+    html[data-theme="warm-alabaster"] .v16-notif-pill {
+      background: #DC2626 !important;
+      color: #FFFFFF !important;
+    }
+    html[data-theme="warm-alabaster"] .clock-hm {
+      background: none !important;
+      -webkit-background-clip: initial !important;
+      background-clip: initial !important;
+      color: #1F2933 !important;
+    }
+
+  
+    /* =====================================================================
+       v18.4 — HIGH-CONTRAST OFF-WHITE SWITCHER DROPDOWN & SEARCH MENUS
+       IN WARM ALABASTER CANTEEN THEME
+       ===================================================================== */
+    html[data-theme="warm-alabaster"] #navDropdownMenu,
+    html[data-theme="warm-alabaster"] .nav-dropdown-menu,
+    html[data-theme="warm-alabaster"] .v17-compact-dropdown {
+      background: rgba(18, 25, 39, 0.96) !important;
+      border: 1.5px solid rgba(255, 173, 77, 0.34) !important;
+      box-shadow: 0 20px 46px rgba(15, 23, 42, 0.45) !important;
+      color: #F1F5F9 !important;
+    }
+    html[data-theme="warm-alabaster"] #navDropdownMenu .v16-nav-user-card,
+    html[data-theme="warm-alabaster"] #navDropdownMenu .v17-staff-card-btn {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.32) 0%, rgba(255, 255, 255, 0.96) 55%, #FFFFFF 100%) !important;
+      border: 1.5px solid rgba(255, 173, 77, 0.55) !important;
+      color: #1F2933 !important;
+    }
+    html[data-theme="warm-alabaster"] #navDropdownMenu #v16NavUserName {
+      color: #1F2933 !important;
+    }
+    html[data-theme="warm-alabaster"] #navDropdownMenu #v16NavUserRole {
+      color: #52606D !important;
+    }
+    html[data-theme="warm-alabaster"] #navDropdownMenu .v17-staff-card-chev {
+      color: #D97706 !important;
+    }
+    html[data-theme="warm-alabaster"] #navDropdownMenu .nav-drop-item:not(.active),
+    html[data-theme="warm-alabaster"] #navDropdownMenu .nav-theme-label {
+      color: #F1F5F9 !important;
+    }
+    html[data-theme="warm-alabaster"] #navDropdownMenu .nav-drop-item:not(.active):hover {
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #FFFFFF !important;
+    }
+    html[data-theme="warm-alabaster"] #navDropdownMenu .nav-drop-item:not(.active) .nav-drop-icon {
+      background: rgba(255, 255, 255, 0.10) !important;
+      color: #CBD5E1 !important;
+    }
+    html[data-theme="warm-alabaster"] #navDropdownMenu .nav-drop-item[data-tab="eod"]:not(.active) .nav-drop-icon {
+      color: #34D399 !important;
+      background: rgba(16, 185, 129, 0.16) !important;
+    }
+    html[data-theme="warm-alabaster"] #navDropdownMenu .nav-drop-item.active {
+      background: #FEF3C7 !important;
+      border-color: #F59E0B !important;
+      color: #D97706 !important;
+    }
+    html[data-theme="warm-alabaster"] #navDropdownMenu .nav-drop-item.active .nav-drop-icon {
+      background: #D97706 !important;
+      color: #FFFFFF !important;
+    }
+    html[data-theme="warm-alabaster"] #navDropdownMenu .nav-drop-divider {
+      background: rgba(255, 255, 255, 0.16) !important;
+    }
+    html[data-theme="warm-alabaster"] #navDropdownMenu .theme-capsule,
+    html[data-theme="warm-alabaster"] #navDropdownMenu .lang-capsule {
+      background: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+    }
+    html[data-theme="warm-alabaster"] #navDropdownMenu .theme-cap-btn:not(.active),
+    html[data-theme="warm-alabaster"] #navDropdownMenu .lang-cap-btn:not(.active) {
+      color: #1F2933 !important;
+    }
+    html[data-theme="warm-alabaster"] #navDropdownMenu .theme-cap-btn.active,
+    html[data-theme="warm-alabaster"] #navDropdownMenu .lang-cap-btn.active {
+      background: #D97706 !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Crisp High-Contrast Search & Staff Filter Popovers in Warm Alabaster */
+    html[data-theme="warm-alabaster"] .smart-suggest-menu,
+    html[data-theme="warm-alabaster"] .v171-staff-dropdown {
+      background: #FFFFFF !important;
+      border: 1.5px solid #DDD7CC !important;
+      box-shadow: 0 14px 32px rgba(31, 41, 51, 0.14) !important;
+      color: #1F2933 !important;
+    }
+    html[data-theme="warm-alabaster"] .suggest-title,
+    html[data-theme="warm-alabaster"] .v171-staff-dd-opt {
+      color: #1F2933 !important;
+    }
+    html[data-theme="warm-alabaster"] .suggest-sub {
+      color: #52606D !important;
+    }
+    html[data-theme="warm-alabaster"] .suggest-row:hover,
+    html[data-theme="warm-alabaster"] .suggest-row.first-match,
+    html[data-theme="warm-alabaster"] .v171-staff-dd-opt:hover {
+      background: #FEF3C7 !important;
+    }
+
   </style>
 
 
@@ -8423,7 +9008,10 @@
         <span>Theme</span>
       </span>
       <div class="theme-capsule" role="group" aria-label="Color Theme">
-        <button type="button" id="btnQuickThemeDark" class="theme-cap-btn active" onclick="selectColorTheme('dark', true)" title="Dark Mode" aria-label="Dark Mode">
+        <button type="button" id="btnQuickThemeAlabaster" class="theme-cap-btn active" onclick="selectColorTheme('warm-alabaster', true)" title="Warm Alabaster (Canteen)" aria-label="Warm Alabaster Canteen Theme">
+          <svg viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><circle cx="12" cy="8" r="1.5"/></svg>
+        </button>
+        <button type="button" id="btnQuickThemeDark" class="theme-cap-btn" onclick="selectColorTheme('dark', true)" title="Dark Mode" aria-label="Dark Mode">
           <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
         <button type="button" id="btnQuickThemeLight" class="theme-cap-btn" onclick="selectColorTheme('light', true)" title="Soft Light Mode" aria-label="Soft Light Mode">
@@ -8790,17 +9378,22 @@
       </div>
 
       <div class="section-card">
-        <h4>Log Store Expense</h4>
-        <div class="grid-2">
-          <div class="field"><label>Amount (₱)</label><input id="expAmount" type="number" step="0.01" min="0" placeholder="0.00" /></div>
-          <div class="field"><label>Date</label><input id="expDate" type="date" /></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <h4 style="margin:0;">Log Store Expense</h4>
+          <span class="v16-staff-duty-pill v18-taken-by-pill"><svg class="sk-ui-ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Taken by: <strong class="v18-active-taker-name">Staff</strong></span>
         </div>
-        <div class="field" style="position:relative;">
-          <label>Description</label>
-          <input id="expDesc" type="text" placeholder="e.g., LPG refill, market veggies, ice" oninput="renderExpenseSuggestions()" onfocus="renderExpenseSuggestions()" onkeydown="onSearchKeyDown(event, 'expense')" autocomplete="off" />
-          <div id="expSuggestMenu" class="smart-suggest-menu"></div>
+        <div class="v182-exp-inline-bar">
+          <div class="grid-2">
+            <div class="field"><label>Amount (₱)</label><input id="expAmount" type="number" step="0.01" min="0" placeholder="0.00" /></div>
+            <div class="field"><label>Date</label><input id="expDate" type="date" /></div>
+          </div>
+          <div class="field" style="position:relative;">
+            <label>Description</label>
+            <input id="expDesc" type="text" placeholder="e.g., LPG refill, market veggies, ice" oninput="renderExpenseSuggestions()" onfocus="renderExpenseSuggestions()" onkeydown="onSearchKeyDown(event, 'expense')" autocomplete="off" />
+            <div id="expSuggestMenu" class="smart-suggest-menu"></div>
+          </div>
+          <button id="btnSubmitExpense" class="btn btn-primary" style="width:100%;height:36px;" onclick="submitExpense()">+ Save Expense</button>
         </div>
-        <button id="btnSubmitExpense" class="btn btn-primary" style="width:100%;" onclick="submitExpense()">Save Expense</button>
       </div>
 
       <div id="expenseList" class="list-stack"></div>
@@ -8867,12 +9460,28 @@
               <span id="settingsActiveUserMeta">Nichel Karenderya • Authorized: Manager</span>
             </div>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
+          <div class="settings-search-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="settingsInlineSearch" class="search-input" type="search" placeholder="Search settings (QR Ph, GCash, PIN, Clock, Theme)…" oninput="onSettingsInlineSearchInput()" autocomplete="off" />
+              <button id="settingsInlineClear" type="button" class="search-clear-btn" onclick="clearSettingsSearch()" aria-label="Clear search">×</button>
+            </div>
             <button class="btn btn-primary btn-sm" onclick="saveAllSettings()">Save All</button>
           </div>
         </div>
+        <div class="settings-hints-bar" aria-label="Quick Jump Settings">
+          <span>Quick Jump:</span>
+          <button type="button" class="settings-hint-chip" onclick="applySettingsSmartHint('qr', 'accPayments')">QR &amp; Banks</button>
+          <button type="button" class="settings-hint-chip" onclick="applySettingsSmartHint('pin', 'accStaff')">Staff PINs</button>
+          <button type="button" class="settings-hint-chip" onclick="applySettingsSmartHint('reminder', 'accReminders')">Reminders</button>
+          <button type="button" class="settings-hint-chip" onclick="applySettingsSmartHint('payday', 'accBilling')">Payday</button>
+          <button type="button" class="settings-hint-chip" onclick="applySettingsSmartHint('branding', 'accBranding')">Branding &amp; Clock</button>
+          <button type="button" class="settings-hint-chip" onclick="applySettingsSmartHint('delete', 'accMenuDel')">Menu Delete</button>
+          <button type="button" class="settings-hint-chip" onclick="applySettingsSmartHint('sync', 'accCloud')">Cloud Sync</button>
+        </div>
       </div>
 
+      <div id="v182SettingsAccGrid" class="v182-settings-grid">
       <!-- 1. QR Ph & E-WALLETS (STREAMLINED PRIVACY-FIRST SETUP) -->
       <div class="acc-card open" id="accPayments" data-keywords="qr ph e-wallet gcash maya bank payment account scan to pay privacy hide name">
         <button type="button" class="acc-head" onclick="toggleAccordion('accPayments')">
@@ -9294,7 +9903,8 @@
         </div>
       </div>
 
-      <button class="btn btn-primary" style="width:100%;margin-top:4px;" onclick="saveAllSettings()">Save All Settings</button>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:8px;" onclick="saveAllSettings()">Save All Settings</button>
     </section>
 
     <!-- TAB 6 (v15): END-OF-DAY CASH CLOSE & SAFE SHIFT LOGOUT -->
@@ -10606,7 +11216,7 @@ let appState = {
     showNavLabels: true,
     animationsEnabled: true,
     uiStyle: 'glass',
-    colorTheme: 'dark',
+    colorTheme: 'warm-alabaster',
     fontStyle: 'sans',
     fontSize: 'medium',
     boldText: true,
@@ -24233,6 +24843,646 @@ renderQuickDueSheet = function() {
       </div>
     </div>`;
   }).join('');
+};
+
+
+/* ============================================================================
+   v18.2 — EXCEL-STANDARD COMPACT ROWS (~26px), CRISP ICON ACTION BUTTONS,
+   FULL 1,360px WIDTH & RESTORED SETTINGS SEARCH + UNIVERSAL DRAG SYNC
+   ============================================================================ */
+
+const V182_ICONS = {
+  qr: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-2"/><path d="M14 20h3"/><path d="M20 20h.01"/></svg>',
+  stmt: '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+  remind: '<svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+  pay: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-4.8"/></svg>',
+  edit: '<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>'
+};
+
+function buildCustomerActionIconsHtml(custId, reminded, closeDueModalFirst) {
+  const prefix = closeDueModalFirst ? "closeModal('dueSheetModal'); " : '';
+  const cidEsc = escHtml(custId);
+  return `<div class="v182-ico-group" onclick="event.stopPropagation();">
+    <button type="button" class="v182-ico-btn qr" onclick="${prefix}openBillingCardModal('${cidEsc}', 'casualqr');" title="Casual Pay / QR Card" aria-label="Casual Pay QR Card">${V182_ICONS.qr}</button>
+    <button type="button" class="v182-ico-btn stmt" onclick="${prefix}openBillingCardModal('${cidEsc}', 'unpaid');" title="Utang Statement" aria-label="Utang Statement">${V182_ICONS.stmt}</button>
+    <button type="button" class="v182-ico-btn remind" onclick="sendFriendlyReminder('${cidEsc}')" title="${reminded ? 'Reminded Today — Tap to Send Again' : 'Send Friendly Reminder'}" aria-label="Send Friendly Reminder">${V182_ICONS.remind}${reminded ? '<span class="v182-reminded-dot"></span>' : ''}</button>
+    <button type="button" class="v182-ico-btn pay" onclick="${prefix}openPayUtangModal('${cidEsc}');" title="Record Payment" aria-label="Record Payment">${V182_ICONS.pay}</button>
+  </div>`;
+}
+
+// 1. Excel-Standard Ledger Table with Icon Action Buttons
+renderLedger = function() {
+  updateUtangDraftsBadge();
+  const activeCusts = appState.customers.filter(c => String(c.status || 'Active').toLowerCase() !== 'archived');
+  const totalUtang = activeCusts.reduce((s, c) => s + Number(c.balance || 0), 0);
+  const unpaidCnt = activeCusts.filter(c => Number(c.balance || 0) > 0.005).length;
+  const totalPaid = appState.payments.reduce((s, p) => s + Number(p.amount || 0), 0);
+
+  document.getElementById('kpiUtangTotal').textContent = fmtPeso(totalUtang);
+  document.getElementById('kpiUnpaidCount').textContent = unpaidCnt;
+  document.getElementById('kpiPaidTotal').textContent = fmtPeso(totalPaid);
+
+  const dueInfo = getDueAlertSummary();
+  const dueIdSet = new Set(dueInfo.all.map(x => x.cust.id));
+  const agingCounts = getUtangAgingCounts(activeCusts);
+  const dtIcons = {
+    unpaid: '<svg class="dt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" fill="currentColor" fill-opacity="0.18"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" fill="currentColor" fill-opacity="0.18"/></svg>',
+    aging_current: '<svg class="dt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor" fill-opacity="0.18"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>',
+    aging_overdue: '<svg class="dt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.29 3.86-8.6 14.9A2 2 0 0 0 3.42 22h17.16a2 2 0 0 0 1.73-3.24l-8.6-14.9a2 2 0 0 0-3.42 0Z" fill="currentColor" fill-opacity="0.18"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    aging_30plus: '<svg class="dt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.18"/><polyline points="12 7 12 12 15.5 14"/></svg>'
+  };
+  const primaryFilters = [
+    { id: 'unpaid', label: 'Unpaid', cnt: unpaidCnt, cls: 'dt-unpaid' },
+    { id: 'aging_current', label: 'Current', cnt: agingCounts.current, cls: 'dt-current' },
+    { id: 'aging_overdue', label: 'Overdue', cnt: agingCounts.overdue, cls: 'dt-overdue' },
+    { id: 'aging_30plus', label: '30+ Days', cnt: agingCounts.over30, cls: 'dt-30plus' }
+  ];
+  document.getElementById('ledgerFilterPills').innerHTML = primaryFilters.map(f =>
+    `<button type="button" class="v15-duotone-btn ${f.cls} ${uiState.ledgerFilter === f.id ? 'active' : ''}" onclick="setLedgerFilter('${f.id}')" title="${f.label} (${f.cnt})" aria-label="${f.label} (${f.cnt})">${dtIcons[f.id]}<span class="dt-lbl">${f.label}</span></button>`
+  ).join('');
+
+  const subFilters = [];
+  if (dueInfo.all.length > 0 || uiState.ledgerFilter === 'due') {
+    subFilters.push({ id: 'due', label: 'Due Soon (' + dueInfo.all.length + ')' });
+  }
+  subFilters.push(
+    { id: 'all', label: 'All Active (' + activeCusts.length + ')' },
+    { id: 'settled', label: 'Settled' },
+    { id: 'archived', label: 'Archived' }
+  );
+  const subEl = document.getElementById('ledgerSubFilterPills');
+  if (subEl) {
+    subEl.innerHTML = subFilters.map(f =>
+      `<button type="button" class="v15-subpill ${uiState.ledgerFilter === f.id ? 'active' : ''}" onclick="setLedgerFilter('${f.id}')">${f.label}</button>`
+    ).join('');
+  }
+
+  const q = (document.getElementById('ledgerSearch').value || '').trim().toLowerCase();
+  const list = appState.customers.filter(c => {
+    const isArch = String(c.status || 'Active').toLowerCase() === 'archived';
+    if (uiState.ledgerFilter === 'archived' && !isArch) return false;
+    if (uiState.ledgerFilter !== 'archived' && isArch) return false;
+    if (uiState.ledgerFilter === 'unpaid' && c.balance <= 0.005) return false;
+    if (uiState.ledgerFilter === 'due' && !dueIdSet.has(c.id)) return false;
+    if (uiState.ledgerFilter === 'settled' && c.balance > 0.005) return false;
+    if (uiState.ledgerFilter.startsWith('aging_')) {
+      if (c.balance <= 0.005) return false;
+      const bkt = getCustomerAgingBucket(c.id);
+      if (uiState.ledgerFilter === 'aging_current' && bkt.key !== 'current') return false;
+      if (uiState.ledgerFilter === 'aging_overdue' && bkt.key !== 'overdue') return false;
+      if (uiState.ledgerFilter === 'aging_30plus' && bkt.key !== '30plus') return false;
+    }
+    if (q && !(c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q) || String(c.phone || '').includes(q))) return false;
+    return true;
+  }).sort((a, b) => (b.balance - a.balance) || a.name.localeCompare(b.name));
+
+  const container = document.getElementById('ledgerList');
+  if (list.length === 0) {
+    container.innerHTML = `<div class="empty-state">No customers match this filter.</div>`;
+    return;
+  }
+
+  const remMap = getRemindedTodayMap();
+  const today = todayYMD();
+  container.innerHTML = `<div class="v182-excel-wrap">
+    <table class="v182-excel-table">
+      <thead>
+        <tr>
+          <th>Customer Name</th>
+          <th class="v182-hide-xs">ID</th>
+          <th class="v182-hide-xs">Mobile</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th style="text-align:right;">Balance</th>
+          <th style="text-align:right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${list.map(c => {
+          const due = getCustomerUrgentDueDate(c.id);
+          const isOverdue = c.balance > 0 && due && due < today;
+          const statusCls = c.balance > 0 ? (isOverdue ? 'badge-void' : 'badge-unpaid') : 'badge-paid';
+          const statusTxt = c.balance > 0 ? (isOverdue ? 'OVERDUE' : 'UNPAID') : 'SETTLED';
+          return `<tr onclick="openCustomerDetail('${escHtml(c.id)}')">
+            <td style="font-weight:800;color:var(--text);">${escHtml(c.name)}</td>
+            <td class="v182-hide-xs" style="color:var(--text-muted);font-size:11.5px;">${escHtml(c.id)}</td>
+            <td class="v182-hide-xs" style="color:var(--text-muted);font-size:11.5px;">${escHtml(c.phone || '—')}</td>
+            <td style="color:${isOverdue ? '#f87171' : 'var(--text-soft)'};font-weight:${isOverdue ? '800' : '600'};">${due && c.balance > 0 ? fmtShortDate(due) : '—'}</td>
+            <td><span class="badge ${statusCls}" style="font-size:9.5px;padding:1.5px 6px;">${statusTxt}</span></td>
+            <td class="v182-excel-num ${c.balance > 0 ? 'amount-main unpaid' : 'amount-main paid'}" style="font-size:13px;">${fmtPeso(c.balance)}</td>
+            <td style="text-align:right;">${buildCustomerActionIconsHtml(c.id, !!remMap[c.id], false)}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>`;
+};
+
+// 2. Excel-Standard Due & Overdue Accounts (57) Modal with Icon Action Buttons
+renderQuickDueSheet = function() {
+  const info = getDueAlertSummary();
+  const remMap = getRemindedTodayMap();
+  const today = todayYMD();
+  document.getElementById('dueSheetTitle').textContent = `Due & Overdue Accounts (${info.all.length})`;
+  document.getElementById('dueSheetSub').textContent = info.all.length > 0
+    ? `Total due: ${fmtPeso(info.totalAmount)} • 5th & 20th Payday Cycle`
+    : 'All accounts are up to date!';
+
+  const overCount = info.all.filter(x => x.due < today).length;
+  const todayCount = info.all.filter(x => x.due === today).length;
+  const upCount = info.all.filter(x => x.due > today).length;
+  const curFilter = uiState.dueSheetFilter || 'ALL';
+
+  const pillsEl = document.getElementById('dueSheetFilterPills');
+  if (pillsEl) {
+    const pDefs = [
+      { id: 'ALL', label: `All (${info.all.length})` },
+      { id: 'OVERDUE', label: `Overdue (${overCount})` },
+      { id: 'TODAY', label: `Today (${todayCount})` },
+      { id: 'UPCOMING', label: `Upcoming (${upCount})` }
+    ];
+    pillsEl.innerHTML = pDefs.map(p =>
+      `<button type="button" class="pill ${curFilter === p.id ? 'active' : ''}" onclick="setDueSheetFilter('${p.id}')">${p.label}</button>`
+    ).join('');
+  }
+
+  const q = ((document.getElementById('dueSheetSearchInput') || {}).value || '').trim().toLowerCase();
+  const filtered = info.all.filter(item => {
+    const c = item.cust;
+    if (curFilter === 'OVERDUE' && !(item.due < today)) return false;
+    if (curFilter === 'TODAY' && !(item.due === today)) return false;
+    if (curFilter === 'UPCOMING' && !(item.due > today)) return false;
+    if (!q) return true;
+    return String(c.name || '').toLowerCase().includes(q) || String(c.id || '').toLowerCase().includes(q) || String(c.phone || '').toLowerCase().includes(q);
+  });
+
+  const listEl = document.getElementById('dueSheetList');
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="empty-state">No matching due or overdue accounts.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = `<div class="v182-excel-wrap">
+    <table class="v182-excel-table">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th class="v182-hide-xs">ID</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th style="text-align:right;">Balance</th>
+          <th style="text-align:right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${filtered.map(item => {
+          const c = item.cust;
+          const isOver = item.due < today;
+          const isToday = item.due === today;
+          const badgeCls = isOver ? 'badge-void' : 'badge-unpaid';
+          const badgeTxt = isOver ? 'OVERDUE' : (isToday ? 'DUE TODAY' : 'UPCOMING');
+          return `<tr onclick="closeModal('dueSheetModal'); openCustomerDetail('${escHtml(c.id)}');">
+            <td style="font-weight:800;color:var(--text);">${escHtml(c.name)}</td>
+            <td class="v182-hide-xs" style="color:var(--text-muted);font-size:11.5px;">${escHtml(c.id)}</td>
+            <td style="color:${isOver ? '#f87171' : 'var(--text-soft)'};font-weight:700;">${fmtShortDate(item.due)}</td>
+            <td><span class="badge ${badgeCls}" style="font-size:9.5px;padding:1.5px 6px;">${badgeTxt}</span></td>
+            <td class="v182-excel-num amount-main unpaid" style="font-size:13px;">${fmtPeso(c.balance)}</td>
+            <td style="text-align:right;">${buildCustomerActionIconsHtml(c.id, !!remMap[c.id], true)}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>`;
+};
+
+// 3. Excel-Standard History Table with Icon Edit Button
+renderHistory = function() {
+  syncV171StaffFilterButton();
+  const tYmd = todayYMD();
+  const todayValid = appState.orders.filter(o => o.date === tYmd && String(o.status || '').toLowerCase() !== 'voided');
+  const todayTotal = todayValid.reduce((s, o) => s + Number(o.total || 0), 0);
+  const todayCredit = todayValid.filter(o => String(o.method || '').toLowerCase() === 'credit').reduce((s, o) => s + Number(o.total || 0), 0);
+  const todayCashDig = Math.max(0, todayTotal - todayCredit);
+  document.getElementById('kpiSalesToday').textContent = fmtPeso(todayTotal);
+  document.getElementById('kpiSalesCashDig').textContent = fmtPeso(todayCashDig);
+  document.getElementById('kpiSalesCredit').textContent = fmtPeso(todayCredit);
+
+  const tabs = [
+    { id: 'orders', label: 'Recent Sales (' + appState.orders.length + ')' },
+    { id: 'payments', label: 'Payments (' + appState.payments.length + ')' },
+    { id: 'voids', label: 'Voids (' + appState.voidLogs.length + ')' },
+    { id: 'audit', label: 'Audit (' + appState.auditLogs.length + ')' }
+  ];
+  document.getElementById('historySubPills').innerHTML = tabs.map(t =>
+    `<button class="pill ${uiState.historyFilter === t.id ? 'active' : ''}" onclick="setHistoryFilter('${t.id}')">${t.label}</button>`
+  ).join('');
+
+  const matchesStaff = (opRaw) => {
+    const sf = uiState.historyStaffFilter || 'ALL';
+    if (sf === 'ALL') return true;
+    const clean = String(opRaw || '').trim();
+    if (sf === '__UNASSIGNED__') return !clean || clean.toLowerCase() === 'unassigned' || clean.toLowerCase() === 'staff';
+    return clean.toLowerCase() === sf.toLowerCase();
+  };
+
+  const editedMap = {};
+  (appState.auditLogs || []).forEach(l => {
+    if (l.refId && (l.badge === 'ITEM SWAP' || l.badge === 'RECORD EDIT')) {
+      editedMap[l.refId] = l.details || l.title || 'Edited';
+    }
+  });
+
+  const q = (document.getElementById('historySearch').value || '').trim().toLowerCase();
+  const listEl = document.getElementById('historyList');
+
+  if (uiState.historyFilter === 'orders') {
+    const ords = [...appState.orders].reverse().filter(o => {
+      const desc = describeOrderItems(o.id);
+      return matchesStaff(o.operator) && (!q || o.id.toLowerCase().includes(q) || String(o.customerName || '').toLowerCase().includes(q) || String(o.method || '').toLowerCase().includes(q) || String(o.operator || '').toLowerCase().includes(q) || String(desc).toLowerCase().includes(q));
+    }).slice(0, 150);
+
+    if (!ords.length) {
+      listEl.innerHTML = `<div class="empty-state">No sales match this filter.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = `<div class="v182-excel-wrap">
+      <table class="v182-excel-table">
+        <thead>
+          <tr>
+            <th>Date &amp; Time</th>
+            <th>Customer</th>
+            <th>Items &amp; Method</th>
+            <th class="v182-hide-xs">Taken By</th>
+            <th>Status</th>
+            <th style="text-align:right;">Total</th>
+            <th style="text-align:right;">Edit</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${ords.map(o => {
+            const isVoid = String(o.status || '').toLowerCase() === 'voided';
+            const isPaid = String(o.status || '').toLowerCase() === 'paid';
+            const desc = describeOrderItems(o.id);
+            const tm = resolveRecordTime12(o, o.id);
+            const editedTag = editedMap[o.id] ? `<span class="v171-edited-pill" style="font-size:9px;padding:1px 5px;margin-left:4px;" title="${escHtml(editedMap[o.id])}">✎</span>` : '';
+            return `<tr onclick="openOrderReceiptModal('${escHtml(o.id)}')">
+              <td style="color:var(--text-muted);font-size:11.5px;">${fmtShortDate(o.date)}${tm ? ' • <strong style="color:var(--text);">' + escHtml(tm) + '</strong>' : ''}</td>
+              <td style="font-weight:800;color:var(--text);">${escHtml(o.customerName || o.customerId)}${editedTag}</td>
+              <td class="wrap-cell" style="color:var(--text-soft);">${desc ? '<strong>' + escHtml(desc) + '</strong> • ' : ''}${escHtml(o.method)}${o.paymentRef ? ' (' + escHtml(o.paymentRef) + ')' : ''} <span class="v182-hide-xs" style="color:var(--text-muted);font-size:11px;">• ${escHtml(o.id)}</span></td>
+              <td class="v182-hide-xs">${getStaffBadgeHtml(o.operator, 'Taken by')}</td>
+              <td><span class="badge ${isVoid ? 'badge-void' : (isPaid ? 'badge-paid' : 'badge-unpaid')}" style="font-size:9.5px;padding:1.5px 6px;">${escHtml(o.status)}</span></td>
+              <td class="v182-excel-num amount-main ${isVoid ? 'voided' : (isPaid ? 'paid' : 'unpaid')}" style="font-size:13px;">${fmtPeso(o.total)}</td>
+              <td style="text-align:right;" onclick="event.stopPropagation();">
+                <button type="button" class="v182-ico-btn edit" onclick="openHistoryEditModal('order', '${escHtml(o.id)}')" title="Edit Order &amp; Staff on Duty" aria-label="Edit Order">${V182_ICONS.edit}</button>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  } else if (uiState.historyFilter === 'payments') {
+    const custMap = {};
+    appState.customers.forEach(c => { custMap[c.id] = c.name; });
+    const pays = [...appState.payments].reverse().filter(p => {
+      const cname = custMap[p.customerId] || p.customerId;
+      return matchesStaff(p.operator) && (!q || p.id.toLowerCase().includes(q) || String(cname).toLowerCase().includes(q) || String(p.note || '').toLowerCase().includes(q) || String(p.operator || '').toLowerCase().includes(q));
+    });
+    if (!pays.length) {
+      listEl.innerHTML = `<div class="empty-state">No payment records match this filter.</div>`;
+      return;
+    }
+    listEl.innerHTML = `<div class="v182-excel-wrap">
+      <table class="v182-excel-table">
+        <thead>
+          <tr>
+            <th>Date &amp; Time</th>
+            <th>Customer</th>
+            <th>Method / Note</th>
+            <th class="v182-hide-xs">Taken By</th>
+            <th class="v182-hide-xs">ID</th>
+            <th style="text-align:right;">Paid</th>
+            <th style="text-align:right;">Edit</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${pays.map(p => {
+            const cname = custMap[p.customerId] || p.customerId;
+            const tm = resolveRecordTime12(p, p.id);
+            return `<tr onclick="openPaymentReceiptById('${escHtml(p.id)}')">
+              <td style="color:var(--text-muted);font-size:11.5px;">${fmtShortDate(p.date)}${tm ? ' • <strong style="color:var(--text);">' + escHtml(tm) + '</strong>' : ''}</td>
+              <td style="font-weight:800;color:var(--text);">${escHtml(cname)}</td>
+              <td class="wrap-cell" style="color:var(--text-soft);">${escHtml(p.note || p.method || 'Cash')}</td>
+              <td class="v182-hide-xs">${getStaffBadgeHtml(p.operator, 'Taken by')}</td>
+              <td class="v182-hide-xs" style="color:var(--text-muted);font-size:11px;">${escHtml(p.id)}</td>
+              <td class="v182-excel-num amount-main paid" style="font-size:13px;">${fmtPeso(p.amount)}</td>
+              <td style="text-align:right;" onclick="event.stopPropagation();">
+                <button type="button" class="v182-ico-btn edit" onclick="openHistoryEditModal('payment', '${escHtml(p.id)}')" title="Edit Payment Record" aria-label="Edit Payment">${V182_ICONS.edit}</button>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  } else if (uiState.historyFilter === 'voids') {
+    const vds = [...appState.voidLogs].reverse().filter(v =>
+      matchesStaff(v.voidedBy || v.operator) && (!q || String(v.orderId || '').toLowerCase().includes(q) || String(v.reason || '').toLowerCase().includes(q))
+    );
+    if (!vds.length) {
+      listEl.innerHTML = `<div class="empty-state">No voided orders.</div>`;
+      return;
+    }
+    listEl.innerHTML = `<div class="v182-excel-wrap">
+      <table class="v182-excel-table">
+        <thead>
+          <tr>
+            <th>Date &amp; Time</th>
+            <th>Order ID</th>
+            <th>Reason</th>
+            <th>Voided By</th>
+            <th style="text-align:right;">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${vds.map(v => {
+            const tm = formatTime12FromAny(v.voidedAt || v.timestamp);
+            const dtPart = String(v.date || String(v.voidedAt || '').slice(0, 10));
+            return `<tr>
+              <td style="color:var(--text-muted);font-size:11.5px;">${dtPart ? fmtShortDate(dtPart) : ''}${tm ? ' • <strong>' + escHtml(tm) + '</strong>' : ''}</td>
+              <td style="font-weight:800;">${escHtml(v.orderId || v.id)}</td>
+              <td class="wrap-cell" style="color:var(--text-soft);">${escHtml(v.reason || 'Voided')}</td>
+              <td>${getStaffBadgeHtml(v.voidedBy || v.operator, 'Voided by')}</td>
+              <td style="text-align:right;"><span class="badge badge-void" style="font-size:9.5px;padding:1.5px 6px;">VOID</span></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  } else {
+    const logs = [...appState.auditLogs].reverse().filter(l =>
+      matchesStaff(l.verifiedBy) && (!q || String(l.title || '').toLowerCase().includes(q) || String(l.details || '').toLowerCase().includes(q) || String(l.verifiedBy || '').toLowerCase().includes(q))
+    ).slice(0, 150);
+    if (!logs.length) {
+      listEl.innerHTML = `<div class="empty-state">No audit logs match this filter.</div>`;
+      return;
+    }
+    listEl.innerHTML = `<div class="v182-excel-wrap">
+      <table class="v182-excel-table">
+        <thead>
+          <tr>
+            <th>Date &amp; Time</th>
+            <th>Event</th>
+            <th class="v182-hide-xs">Details</th>
+            <th>By</th>
+            <th style="text-align:right;">Tag</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${logs.map(l => {
+            const tm = formatTime12FromAny(l.timestamp);
+            const dtPart = String(l.timestamp || '').slice(0, 10);
+            return `<tr>
+              <td style="color:var(--text-muted);font-size:11.5px;">${dtPart ? fmtShortDate(dtPart) : ''}${tm ? ' • <strong>' + escHtml(tm) + '</strong>' : ''}</td>
+              <td class="wrap-cell" style="font-weight:800;">${escHtml(l.title || l.badge || 'Log')}</td>
+              <td class="wrap-cell v182-hide-xs" style="color:var(--text-muted);font-size:11.5px;">${escHtml(l.details || '')}</td>
+              <td>${getStaffBadgeHtml(l.verifiedBy, 'By')}</td>
+              <td style="text-align:right;"><span class="badge badge-info" style="font-size:9.5px;padding:1.5px 6px;">${escHtml(l.badge || 'LOG')}</span></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  }
+};
+
+// 4. Excel-Standard Expenses Table with Icon Edit Button
+renderExpenses = function() {
+  _v180OrigRenderExpenses();
+  const listEl = document.getElementById('expenseList');
+  if (!listEl) return;
+  const exps = [...appState.expenses].reverse();
+  if (!exps.length) return;
+
+  listEl.innerHTML = `<div class="v182-excel-wrap">
+    <table class="v182-excel-table">
+      <thead>
+        <tr>
+          <th>Date &amp; Time</th>
+          <th class="v182-hide-xs">ID</th>
+          <th>Description</th>
+          <th class="v182-hide-xs">Taken By</th>
+          <th style="text-align:right;">Amount</th>
+          <th style="text-align:right;">Edit</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${exps.map(e => {
+          const tm = resolveRecordTime12(e, e.id);
+          return `<tr onclick="openHistoryEditModal('expense', '${escHtml(e.id)}')">
+            <td style="color:var(--text-muted);font-size:11.5px;">${fmtShortDate(e.date)}${tm ? ' • <strong style="color:var(--text);">' + escHtml(tm) + '</strong>' : ''}</td>
+            <td class="v182-hide-xs" style="color:var(--text-muted);font-size:11px;">${escHtml(e.id)}</td>
+            <td class="wrap-cell" style="font-weight:800;color:var(--text);">${escHtml(e.description)}</td>
+            <td class="v182-hide-xs">${getStaffBadgeHtml(e.operator, 'Taken by')}</td>
+            <td class="v182-excel-num amount-main unpaid" style="font-size:13px;">${fmtPeso(e.amount)}</td>
+            <td style="text-align:right;" onclick="event.stopPropagation();">
+              <button type="button" class="v182-ico-btn edit" onclick="openHistoryEditModal('expense', '${escHtml(e.id)}')" title="Edit Expense" aria-label="Edit Expense">${V182_ICONS.edit}</button>
+            </td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>`;
+};
+
+// 5. Two-Way Sync Between In-Page Settings Search & Top Capsule Search + Mouse/Trackpad Pull-Down Support
+function onSettingsInlineSearchInput() {
+  const inp = document.getElementById('settingsInlineSearch');
+  const clr = document.getElementById('settingsInlineClear');
+  const hInp = document.getElementById('headerSearchInput');
+  const hClr = document.getElementById('headerSearchClear');
+  const val = inp ? inp.value : '';
+  uiState.settingsSearchQuery = val;
+  if (clr) clr.classList.toggle('visible', !!val.trim());
+  if (hInp && uiState.tab === 'settings') hInp.value = val;
+  if (hClr && uiState.tab === 'settings') hClr.classList.toggle('visible', !!val.trim());
+  filterSettingsView(val);
+}
+
+const _v182OrigHeaderSearchInput = onHeaderSearchInput;
+onHeaderSearchInput = function() {
+  _v182OrigHeaderSearchInput();
+  if (uiState.tab === 'settings') {
+    const hInp = document.getElementById('headerSearchInput');
+    const sInp = document.getElementById('settingsInlineSearch');
+    const sClr = document.getElementById('settingsInlineClear');
+    const val = hInp ? hInp.value : '';
+    if (sInp && sInp.value !== val) sInp.value = val;
+    if (sClr) sClr.classList.toggle('visible', !!val.trim());
+  }
+};
+
+const _v182OrigApplySettingsHint = applySettingsSmartHint;
+applySettingsSmartHint = function(keyword, cardId) {
+  _v182OrigApplySettingsHint(keyword, cardId);
+  const sInp = document.getElementById('settingsInlineSearch');
+  const sClr = document.getElementById('settingsInlineClear');
+  const q = uiState.settingsSearchQuery || '';
+  if (sInp) sInp.value = q;
+  if (sClr) sClr.classList.toggle('visible', !!q.trim());
+};
+
+const _v182OrigClearSettingsSearch = clearSettingsSearch;
+clearSettingsSearch = function() {
+  _v182OrigClearSettingsSearch();
+  const sInp = document.getElementById('settingsInlineSearch');
+  const sClr = document.getElementById('settingsInlineClear');
+  if (sInp) sInp.value = '';
+  if (sClr) sClr.classList.remove('visible');
+};
+
+// Trackpad / Mouse Wheel-Up at Top of Screen Reveals Unified Capsule Search on Tablets & Laptops Too
+window.addEventListener('wheel', (ev) => {
+  if (ev.deltaY >= -28) return;
+  if (document.querySelector('.modal-backdrop.open')) return;
+  const auth = document.getElementById('authOverlay');
+  if (auth && auth.classList.contains('open')) return;
+  const t = uiState.tab;
+  if (!(t === 'pos' || t === 'ledger' || t === 'history' || t === 'settings')) return;
+  if (appState.settings.unifiedHeaderSearch === false) return;
+
+  const atTop = (window.innerWidth >= 900 && t === 'pos')
+    ? (((document.getElementById('v17PosLeftScroll') || {}).scrollTop || 0) <= 2)
+    : (getUnifiedScrollY() <= 2);
+
+  if (atTop && !uiState.pullDownSearchActive) {
+    uiState.pullDownSearchActive = true;
+    updateHeaderScrollState();
+  }
+}, { passive: true });
+
+
+/* ============================================================================
+   v18.3 — WARM ALABASTER (#FAF8F5) 60-30-10 CANTEEN PALETTE CONTROLLER
+   ============================================================================ */
+const V183_VALID_THEMES = ['warm-alabaster', 'dark', 'light', 'minimal-white'];
+
+function normalizeV183Theme(th) {
+  return V183_VALID_THEMES.includes(th) ? th : 'warm-alabaster';
+}
+
+// One-time upgrade migration so existing devices launch into the confirmed Warm Alabaster canteen palette
+(function migrateToWarmAlabasterDefault() {
+  try {
+    if (!localStorage.getItem('sk183_alabaster_default_v1')) {
+      localStorage.setItem('sk14_device_theme', 'warm-alabaster');
+      localStorage.setItem('sk183_alabaster_default_v1', '1');
+    }
+    const saved = localStorage.getItem('sk14_device_theme');
+    if (saved && V183_VALID_THEMES.includes(saved)) {
+      appState.settings.colorTheme = saved;
+      document.documentElement.setAttribute('data-theme', saved);
+    } else {
+      appState.settings.colorTheme = 'warm-alabaster';
+      document.documentElement.setAttribute('data-theme', 'warm-alabaster');
+    }
+  } catch (e) {}
+})();
+
+const _v183OrigHydrateSnapshot = hydrateSnapshot;
+hydrateSnapshot = function(data, persist) {
+  _v183OrigHydrateSnapshot(data, persist);
+  try {
+    const devTheme = localStorage.getItem('sk14_device_theme');
+    if (devTheme && V183_VALID_THEMES.includes(devTheme)) {
+      appState.settings.colorTheme = devTheme;
+    } else if (data && data.settings && V183_VALID_THEMES.includes(data.settings.colorTheme)) {
+      appState.settings.colorTheme = data.settings.colorTheme;
+    } else {
+      appState.settings.colorTheme = 'warm-alabaster';
+    }
+  } catch (e) {
+    appState.settings.colorTheme = normalizeV183Theme(appState.settings.colorTheme);
+  }
+  applyDisplayPreferences();
+  syncThemeSurfaceButtons();
+};
+
+const _v183OrigApplyDisplayPrefs = applyDisplayPreferences;
+applyDisplayPreferences = function() {
+  const chosen = normalizeV183Theme(appState.settings.colorTheme);
+  appState.settings.colorTheme = chosen;
+  _v183OrigApplyDisplayPrefs();
+  document.documentElement.setAttribute('data-theme', chosen);
+  applyLedgerBrightMode();
+};
+
+applyLedgerBrightMode = function() {
+  const isLedger = uiState.tab === 'ledger';
+  const curTheme = normalizeV183Theme(document.documentElement.getAttribute('data-theme') || appState.settings.colorTheme);
+  const defaultAuto = appState.settings.ledgerAutoBright !== false;
+  // Keep Warm Alabaster & Dark Mode intact unless Bright View is explicitly toggled on;
+  // Soft Light & Minimal White auto-activate Bright View as configured.
+  const autoOn = (curTheme === 'light' || curTheme === 'minimal-white') && defaultAuto;
+  const active = isLedger && (
+    uiState.ledgerBrightOverride !== null
+      ? uiState.ledgerBrightOverride
+      : autoOn
+  );
+  const boost = Math.max(100, Math.min(125, Number(appState.settings.ledgerBrightnessBoost || 108)));
+  const bVal = (boost / 100).toFixed(2);
+  const cVal = (1 + (boost - 100) * 0.008).toFixed(2);
+  document.documentElement.style.setProperty('--ledger-bright-filter', `brightness(${bVal}) contrast(${cVal})`);
+  document.body.classList.toggle('ledger-bright-active', active);
+
+  const btn = document.getElementById('btnLedgerBrightToggle');
+  const txt = document.getElementById('btnLedgerBrightText');
+  if (btn && txt) {
+    btn.classList.toggle('active', active);
+    txt.textContent = active ? `Bright (${boost}%)` : 'Bright View';
+  }
+};
+
+selectColorTheme = function(theme, fromQuickBar) {
+  const valid = normalizeV183Theme(theme);
+  appState.settings.colorTheme = valid;
+  if (valid === 'dark' || valid === 'warm-alabaster') {
+    uiState.ledgerBrightOverride = null;
+  }
+  try { localStorage.setItem('sk14_device_theme', valid); } catch (e) {}
+  applyDisplayPreferences();
+  syncThemeSurfaceButtons();
+  playSound('tap');
+  if (fromQuickBar) {
+    const lbls = {
+      'warm-alabaster': 'Warm Alabaster (Canteen)',
+      dark: 'Dark Mode',
+      light: 'Soft Light',
+      'minimal-white': 'Minimal White'
+    };
+    showToast('Theme: ' + (lbls[valid] || valid));
+  }
+};
+
+const _v183OrigSyncThemeBtns = syncThemeSurfaceButtons;
+syncThemeSurfaceButtons = function() {
+  _v183OrigSyncThemeBtns();
+  const th = normalizeV183Theme(appState.settings.colorTheme);
+  const qAla = document.getElementById('btnQuickThemeAlabaster');
+  const qDark = document.getElementById('btnQuickThemeDark');
+  const qLight = document.getElementById('btnQuickThemeLight');
+  const qMin = document.getElementById('btnQuickThemeMinimal');
+  if (qAla) qAla.classList.toggle('active', th === 'warm-alabaster');
+  if (qDark) qDark.classList.toggle('active', th === 'dark');
+  if (qLight) qLight.classList.toggle('active', th === 'light');
+  if (qMin) qMin.classList.toggle('active', th === 'minimal-white');
+};
+
+const _v183OrigRenderPublicMenu = renderPublicMenuView;
+renderPublicMenuView = function() {
+  _v183OrigRenderPublicMenu();
+  if (publicMenuData) {
+    document.documentElement.setAttribute('data-theme', normalizeV183Theme(publicMenuData.colorTheme));
+  }
 };
 
 </script>
