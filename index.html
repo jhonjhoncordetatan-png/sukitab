@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ea580c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SukiTab v18.0 — Nichel Karenderya POS</title>
+  <title>SukiTab v18.1 — Nichel Karenderya POS</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -8002,6 +8002,249 @@
       cursor: pointer;
     }
 
+  
+    /* =====================================================================
+       v18.1 — COMPACT 680px SINGLE-COLUMN SIZING (LEDGER -> SETTINGS),
+       MANAGER-PROTECTED INLINE PEN EDITOR, SLIM DUE SHEET & 1-SCREEN STMT
+       ===================================================================== */
+    #view-ledger,
+    #view-expenses,
+    #view-history,
+    #view-settings {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    #view-eod {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Slimmer, cleaner list rows & compact card padding across non-POS tabs */
+    #view-ledger .list-stack,
+    #view-expenses .list-stack,
+    #view-history .list-stack {
+      gap: 6px !important;
+    }
+    #view-ledger .list-item,
+    #view-expenses .list-item,
+    #view-history .list-item {
+      padding: 8px 12px !important;
+      border-radius: 12px !important;
+      gap: 8px !important;
+    }
+    #view-ledger .kpi-grid,
+    #view-expenses .kpi-grid,
+    #view-history .kpi-grid {
+      gap: 6px !important;
+      margin-bottom: 8px !important;
+    }
+    #view-ledger .kpi-card,
+    #view-expenses .kpi-card,
+    #view-history .kpi-card {
+      padding: 7px 9px !important;
+      border-radius: 11px !important;
+    }
+    #view-expenses .section-card,
+    #view-eod .section-card {
+      padding: 11px 12px !important;
+      border-radius: 14px !important;
+      margin-bottom: 10px !important;
+    }
+    #view-expenses .field,
+    #view-eod .field {
+      margin-bottom: 8px !important;
+    }
+    #view-expenses .field input,
+    #view-eod .field input,
+    #view-eod .field textarea {
+      padding: 8px 10px !important;
+      font-size: 13px !important;
+    }
+    #view-settings .acc-card {
+      margin-bottom: 7px !important;
+      border-radius: 13px !important;
+    }
+    #view-settings .acc-head {
+      padding: 10px 12px !important;
+    }
+    #view-settings .acc-body {
+      padding: 9px 12px 11px !important;
+    }
+    #view-settings .setting-row {
+      padding: 7px 0 !important;
+    }
+
+    /* Direct Inline Pen Editor inside #customerDetailModal (Starts Locked) */
+    .v181-cd-inline-header {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      min-width: 0;
+    }
+    .v181-cd-inline-inp {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--accent-light);
+      background: var(--card);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      outline: none;
+    }
+    .v181-cd-inline-inp.phone {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+    }
+    .v181-pen-active-btn {
+      background: linear-gradient(135deg, #ffa43b, #ea580c) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.30);
+    }
+    .v181-cd-edit-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1.5px solid rgba(249, 115, 22, 0.45);
+    }
+    .v181-cd-edit-inputs {
+      display: grid;
+      grid-template-columns: 1fr 88px;
+      gap: 6px;
+      align-items: center;
+    }
+    .v181-cd-edit-inputs input {
+      width: 100%;
+      min-width: 0;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+    }
+    .v181-cd-edit-inputs input:focus {
+      border-color: var(--accent-light);
+    }
+
+    /* Adjusted Due & Overdue Accounts Modal (640px wide, 1-row slim cards) */
+    #dueSheetModal .modal-card {
+      max-width: 640px !important;
+      padding: 14px 15px !important;
+    }
+    .v181-due-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .v181-due-toolbar .search-box {
+      flex: 1 1 200px;
+    }
+    .v181-due-toolbar .search-input {
+      padding: 7px 30px 7px 32px !important;
+      font-size: 12.5px !important;
+    }
+    .v181-due-pills {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .v181-due-pills .pill {
+      padding: 5px 9px !important;
+      font-size: 11px !important;
+    }
+    .v181-due-slim-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .v181-due-slim-left {
+      min-width: 130px;
+      flex: 1;
+      cursor: pointer;
+    }
+    .v181-due-slim-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .v181-due-slim-right .btn-sm {
+      padding: 4px 8px !important;
+      font-size: 11px !important;
+      border-radius: 8px !important;
+    }
+
+    /* Less-Scrolling Utang Statement Studio (1-Row Portion Bar + Collapsible Drawer) */
+    .v181-stmt-portion-line {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .v181-stmt-portion-line .v177-portion-btn {
+      padding: 5px 7px !important;
+      font-size: 11px !important;
+      flex: 0 0 auto;
+    }
+    .v181-stmt-portion-line input {
+      flex: 1 1 78px;
+      min-width: 72px;
+      padding: 5px 8px !important;
+      font-size: 12.5px !important;
+      font-weight: 800 !important;
+      border-radius: 8px !important;
+    }
+    .v181-stmt-drawer-btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-soft);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      margin-top: 2px;
+    }
+    .v181-stmt-drawer-body {
+      display: none;
+      padding-top: 6px;
+    }
+    .v181-stmt-drawer-body.open {
+      display: block;
+    }
+    @media (max-width: 767px) {
+      #billingCardModal .v175-stmt-preview-box {
+        max-height: clamp(195px, 28dvh, 255px) !important;
+      }
+      #billingCardModal .v175-stmt-body {
+        padding: 7px 11px !important;
+        gap: 6px !important;
+      }
+    }
+
   </style>
 
 
@@ -9397,10 +9640,14 @@
   <!-- ===================== CUSTOMER DETAIL MODAL (STATEMENT CARD + FRIENDLY REMINDER) ===================== -->
   <div id="customerDetailModal" class="modal-backdrop">
     <div class="modal-card">
-      <div class="modal-head">
-        <div>
+      <div class="modal-head" style="align-items:flex-start;">
+        <div id="cdViewHeaderBox" style="min-width:0;flex:1;">
           <h3 id="cdName" class="modal-title">Customer</h3>
           <div id="cdMeta" style="font-size:12px;color:var(--text-muted);"></div>
+        </div>
+        <div id="cdEditHeaderBox" class="v181-cd-inline-header" style="display:none;padding-right:8px;">
+          <input id="cdEditNameInput" type="text" class="v181-cd-inline-inp" placeholder="Customer Name" />
+          <input id="cdEditPhoneInput" type="tel" class="v181-cd-inline-inp phone" placeholder="Mobile # (Optional)" />
         </div>
         <button class="icon-close" onclick="closeModal('customerDetailModal')">×</button>
       </div>
@@ -9418,12 +9665,19 @@
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:12px;">
         <button class="btn btn-soft-orange btn-sm" style="flex:1;" onclick="closeModal('customerDetailModal'); openPastDebtModal(activeDetailCustomerId, 'previous');">+ Add Utang</button>
         <button id="btnCustomerRemind" class="btn btn-soft-blue btn-sm" onclick="sendFriendlyReminder(activeDetailCustomerId)">Remind</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="openCustomerModal(activeDetailCustomerId)" title="Edit Customer">✎</button>
+        <button type="button" id="btnCdInlinePen" class="btn btn-ghost btn-sm" onclick="toggleCustomerInlineEdit()" title="Manager Edit Name &amp; Utang Products">✎</button>
         <button id="btnToggleArchiveCust" class="btn btn-ghost btn-sm" onclick="toggleArchiveCustomer()">Archive</button>
       </div>
 
-      <div style="font-size: 12px;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Credit &amp; Payment History</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+        <div id="cdTimelineLabel" style="font-size: 12px;font-weight:700;text-transform:uppercase;color:var(--text-muted);">Credit &amp; Payment History</div>
+        <span id="cdEditModeBadge" class="badge badge-unpaid" style="display:none;">✎ Manager Edit Mode</span>
+      </div>
       <div id="cdTimeline" class="list-stack" style="max-height:260px;overflow-y:auto;"></div>
+      <div id="cdInlineSaveBar" class="grid-2" style="display:none;margin-top:10px;gap:8px;">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="cancelCustomerInlineEdit()">Cancel</button>
+        <button type="button" id="btnSaveCdInlineEdits" class="btn btn-primary btn-sm" style="font-weight:900;" onclick="saveCustomerInlineEdits()">✓ Save &amp; Sync Edits</button>
+      </div>
     </div>
   </div>
 
@@ -9494,36 +9748,30 @@
         <div class="v175-stmt-controls-col">
           <div id="v175StmtCustomizeAcc" class="v175-stmt-acc open">
             <div class="v175-stmt-acc-body" style="display:block;border-top:none;padding:9px 10px;">
-              <!-- 1. One-Click Portion Hints + Live Amount -->
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">
+              <!-- 1. Compact 1-Row Portion Hints + Inline Amount -->
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
                 <span class="v177-stmt-edit-title">
-                  <svg class="sk-ui-ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                  <span>1-Click Portion Hints</span>
+                  <svg class="sk-ui-ico" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  <span>Portion to Pay</span>
                 </span>
-                <span id="stmtEditFullBalHint" style="font-size:11px;font-weight:800;color:var(--text-muted);">Full: ₱0.00</span>
+                <span style="font-size:10.5px;font-weight:800;color:var(--text-muted);"><span id="stmtEditFullBalHint">Full: ₱0.00</span> • <span id="stmtEditRemHint" style="color:var(--accent-light);">Full settled</span></span>
               </div>
 
-              <div class="v178-hint-chips-grid" style="margin-bottom:7px;">
-                <button type="button" id="btnStmtPortionFull" class="v177-portion-btn active" onclick="setStmtPortionMode('full')">Full Balance</button>
-                <button type="button" id="btnStmtPortionHalf" class="v177-portion-btn" onclick="setStmtPortionMode('half')">50% Half</button>
+              <div id="stmtCustomAmountWrap" class="v181-stmt-portion-line">
+                <button type="button" id="btnStmtPortionFull" class="v177-portion-btn active" onclick="setStmtPortionMode('full')">Full</button>
+                <button type="button" id="btnStmtPortionHalf" class="v177-portion-btn" onclick="setStmtPortionMode('half')">50%</button>
                 <button type="button" id="btnStmtHint100" class="v177-portion-btn" onclick="applyStmtQuickPortionHint(100)">₱100</button>
                 <button type="button" id="btnStmtHint200" class="v177-portion-btn" onclick="applyStmtQuickPortionHint(200)">₱200</button>
                 <button type="button" id="btnStmtHint500" class="v177-portion-btn" onclick="applyStmtQuickPortionHint(500)">₱500</button>
-                <button type="button" id="btnStmtPortionCustom" class="v177-portion-btn" onclick="setStmtPortionMode('custom')">Custom ₱</button>
-              </div>
-
-              <div id="stmtCustomAmountWrap" style="margin-bottom:8px;">
-                <div style="display:flex;align-items:center;gap:6px;">
-                  <input id="stmtEditCustomAmount" type="number" step="0.50" min="0" style="padding:7px 9px;font-size:13.5px;font-weight:800;flex:1;" placeholder="Portion amount ₱" oninput="onV177CustomAmountInput()" />
-                  <span id="stmtEditRemHint" style="font-size:11.5px;font-weight:800;color:var(--accent-light);white-space:nowrap;">Full balance</span>
-                </div>
+                <button type="button" id="btnStmtPortionCustom" class="v177-portion-btn" style="display:none;" onclick="setStmtPortionMode('custom')">Custom</button>
+                <input id="stmtEditCustomAmount" type="number" step="0.50" min="0" placeholder="₱ Amount" oninput="onV177CustomAmountInput()" />
               </div>
 
               <!-- 2. One-Glance Name & Due Date Row -->
-              <div class="grid-2" style="gap:6px;margin-bottom:7px;">
+              <div class="grid-2" style="gap:6px;margin-bottom:6px;">
                 <div class="field" style="margin-bottom:0;">
                   <label style="font-size:10px;margin-bottom:2px;">Customer Name</label>
-                  <input id="stmtEditCustName" type="text" style="padding:6px 8px;font-size:12.5px;font-weight:700;" oninput="onV177StmtFieldEdit()" placeholder="Customer Name" />
+                  <input id="stmtEditCustName" type="text" style="padding:5px 8px;font-size:12.5px;font-weight:700;" oninput="onV177StmtFieldEdit()" placeholder="Customer Name" />
                 </div>
                 <div class="field" style="margin-bottom:0;">
                   <label style="font-size:10px;margin-bottom:2px;">Due Date (5th / 20th)</label>
@@ -9535,8 +9783,8 @@
                 </div>
               </div>
 
-              <!-- 3. Tap-to-Select Line Items (No Clutter X Buttons — Tap Any Line to Toggle Portion) -->
-              <div id="stmtItemizedEditorWrap" style="display:none;border-top:1px dashed var(--border);padding-top:7px;margin-bottom:7px;">
+              <!-- 3. Tap-to-Select Line Items (Shown in Past Due / History modes) -->
+              <div id="stmtItemizedEditorWrap" style="display:none;border-top:1px dashed var(--border);padding-top:6px;margin-bottom:6px;">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
                   <span style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--text-muted);">Tap Items to Include in Portion</span>
                   <div style="display:inline-flex;gap:4px;">
@@ -9549,7 +9797,7 @@
               </div>
 
               <!-- 4. Compact Display & QR Toggles -->
-              <div class="v175-stmt-toggles-3" style="margin-bottom:7px;">
+              <div class="v175-stmt-toggles-3" style="margin-bottom:5px;">
                 <label id="lblTogPayments" class="v175-tog-pill on">
                   <input id="billShowPayments" type="checkbox" checked onchange="syncV175StmtTogglePills(); renderBillingCanvas();" />
                   <span class="v175-tog-dot">✓</span>
@@ -9567,55 +9815,61 @@
                 </label>
               </div>
 
-              <!-- 5. Payment Accounts & QR -->
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
-                <span style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);">Payment Accounts</span>
-                <button type="button" class="btn btn-soft-orange btn-sm" style="padding:2px 8px;font-size:11px;" onclick="toggleStmtAddAccountForm()">+ Add Bank</button>
-              </div>
-              <div id="stmtAccountsList" class="stmt-acc-list" style="max-height:110px;overflow-y:auto;margin:0 0 6px;"></div>
+              <!-- 5. Collapsible Payment Accounts, QR Select & Closing Note (Zero Scrolling!) -->
+              <button type="button" id="btnToggleStmtMoreDrawer" class="v181-stmt-drawer-btn" onclick="toggleV181StmtMoreDrawer()">
+                <span>⚙ Payment Accounts, QR Select &amp; Note</span>
+                <span id="v181StmtDrawerArrow">▾</span>
+              </button>
+              <div id="v181StmtMoreDrawerBody" class="v181-stmt-drawer-body">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+                  <span style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);">Payment Accounts</span>
+                  <button type="button" class="btn btn-soft-orange btn-sm" style="padding:2px 8px;font-size:11px;" onclick="toggleStmtAddAccountForm()">+ Add Bank</button>
+                </div>
+                <div id="stmtAccountsList" class="stmt-acc-list" style="max-height:110px;overflow-y:auto;margin:0 0 6px;"></div>
 
-              <div id="stmtAddAccountBox" style="display:none;background:var(--bg-elev);border:1.5px dashed var(--accent-light);border-radius:11px;padding:8px;margin:6px 0;">
-                <div id="stmtBankPresets" class="bank-preset-strip" style="margin-bottom:6px;"></div>
-                <div class="grid-2" style="gap:6px;">
-                  <div class="field" style="margin-bottom:5px;">
-                    <label style="font-size:10.5px;">Type</label>
-                    <select id="stmtNewPayType" style="padding:7px 9px;font-size:12.5px;"><option value="E-Wallet">E-Wallet / QR</option><option value="QR Ph">QR Ph</option><option value="Bank">Bank</option></select>
+                <div id="stmtAddAccountBox" style="display:none;background:var(--bg-elev);border:1.5px dashed var(--accent-light);border-radius:11px;padding:8px;margin:6px 0;">
+                  <div id="stmtBankPresets" class="bank-preset-strip" style="margin-bottom:6px;"></div>
+                  <div class="grid-2" style="gap:6px;">
+                    <div class="field" style="margin-bottom:5px;">
+                      <label style="font-size:10.5px;">Type</label>
+                      <select id="stmtNewPayType" style="padding:7px 9px;font-size:12.5px;"><option value="E-Wallet">E-Wallet / QR</option><option value="QR Ph">QR Ph</option><option value="Bank">Bank</option></select>
+                    </div>
+                    <div class="field" style="margin-bottom:5px;">
+                      <label style="font-size:10.5px;">Bank / Wallet</label>
+                      <input id="stmtNewPayLabel" type="text" style="padding:7px 9px;font-size:12.5px;" placeholder="e.g., BDO, BPI, GCash" />
+                    </div>
                   </div>
-                  <div class="field" style="margin-bottom:5px;">
-                    <label style="font-size:10.5px;">Bank / Wallet</label>
-                    <input id="stmtNewPayLabel" type="text" style="padding:7px 9px;font-size:12.5px;" placeholder="e.g., BDO, BPI, GCash" />
+                  <input id="stmtNewPayAccName" type="hidden" value="" />
+                  <div class="field" style="margin-bottom:6px;">
+                    <label style="font-size:10.5px;">Account / Mobile Number</label>
+                    <input id="stmtNewPayDetails" type="text" style="padding:7px 9px;font-size:12.5px;" placeholder="e.g., 0045-8821-19" />
+                  </div>
+                  <div class="grid-2" style="gap:6px;">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="toggleStmtAddAccountForm(false)">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="addAccountFromStatementModal()">Add</button>
                   </div>
                 </div>
-                <input id="stmtNewPayAccName" type="hidden" value="" />
-                <div class="field" style="margin-bottom:6px;">
-                  <label style="font-size:10.5px;">Account / Mobile Number</label>
-                  <input id="stmtNewPayDetails" type="text" style="padding:7px 9px;font-size:12.5px;" placeholder="e.g., 0045-8821-19" />
-                </div>
+
+                <label style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--text-muted);margin:3px 0 6px;cursor:pointer;">
+                  <input id="stmtSaveToDefaults" type="checkbox" style="width:14px;height:14px;accent-color:#ea580c;" />
+                  <span>Save bank edits to store defaults</span>
+                </label>
+
                 <div class="grid-2" style="gap:6px;">
-                  <button type="button" class="btn btn-ghost btn-sm" onclick="toggleStmtAddAccountForm(false)">Cancel</button>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="addAccountFromStatementModal()">Add</button>
+                  <div class="field" id="billQrAccWrap" style="margin-bottom:0;">
+                    <label style="font-size:10px;margin-bottom:2px;">Active QR Code</label>
+                    <select id="billQrAccountSelect" style="padding:6px 9px;font-size:12px;" onchange="renderV16QrAccountQuickStrip(); renderBillingCanvas();"></select>
+                  </div>
+                  <div class="field" style="margin-bottom:0;">
+                    <label style="font-size:10px;margin-bottom:2px;">Card Subtitle</label>
+                    <input id="stmtEditSubtitle" type="text" style="padding:6px 8px;font-size:12px;font-weight:700;" oninput="onV177StmtFieldEdit()" placeholder="SCAN TO PAY" />
+                  </div>
                 </div>
-              </div>
 
-              <label style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--text-muted);margin:3px 0 6px;cursor:pointer;">
-                <input id="stmtSaveToDefaults" type="checkbox" style="width:14px;height:14px;accent-color:#ea580c;" />
-                <span>Save bank edits to store defaults</span>
-              </label>
-
-              <div class="grid-2" style="gap:6px;">
-                <div class="field" id="billQrAccWrap" style="margin-bottom:0;">
-                  <label style="font-size:10px;margin-bottom:2px;">Active QR Code</label>
-                  <select id="billQrAccountSelect" style="padding:6px 9px;font-size:12px;" onchange="renderV16QrAccountQuickStrip(); renderBillingCanvas();"></select>
+                <div class="field" style="margin-top:6px;margin-bottom:0;">
+                  <label style="font-size:10px;margin-bottom:2px;">Closing Note</label>
+                  <input id="billMessageInput" type="text" style="padding:6px 9px;font-size:12px;" oninput="renderBillingCanvas()" />
                 </div>
-                <div class="field" style="margin-bottom:0;">
-                  <label style="font-size:10px;margin-bottom:2px;">Card Subtitle</label>
-                  <input id="stmtEditSubtitle" type="text" style="padding:6px 8px;font-size:12px;font-weight:700;" oninput="onV177StmtFieldEdit()" placeholder="SCAN TO PAY" />
-                </div>
-              </div>
-
-              <div class="field" style="margin-top:6px;margin-bottom:0;">
-                <label style="font-size:10px;margin-bottom:2px;">Closing Note</label>
-                <input id="billMessageInput" type="text" style="padding:6px 9px;font-size:12px;" oninput="renderBillingCanvas()" />
               </div>
             </div>
           </div>
@@ -9826,15 +10080,25 @@
   <!-- ===================== QUICK DUE ACCOUNTS SHEET (BELL TAP) ===================== -->
   <div id="dueSheetModal" class="modal-backdrop">
     <div class="modal-card">
-      <div class="modal-head">
+      <div class="modal-head" style="margin-bottom:10px;">
         <div>
           <h3 id="dueSheetTitle" class="modal-title">Due &amp; Overdue Accounts</h3>
           <div id="dueSheetSub" style="font-size:12px;color:var(--text-muted);">5th &amp; 20th Payday Reminders</div>
         </div>
         <button class="icon-close" onclick="closeModal('dueSheetModal')">×</button>
       </div>
-      <div id="dueSheetList" class="list-stack" style="max-height:56dvh;overflow-y:auto;margin-bottom:12px;"></div>
-      <button class="btn btn-ghost" style="width:100%;" onclick="closeModal('dueSheetModal'); openDueAccountsInLedger();">View All in Ledger</button>
+      <div class="v181-due-toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="dueSheetSearchInput" class="search-input" type="search" placeholder="Search due customer…" oninput="renderQuickDueSheet()" autocomplete="off" />
+        </div>
+        <div id="dueSheetFilterPills" class="v181-due-pills"></div>
+      </div>
+      <div id="dueSheetList" class="list-stack" style="max-height:62dvh;overflow-y:auto;margin-bottom:10px;gap:6px;"></div>
+      <div class="grid-2" style="gap:8px;">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('dueSheetModal'); openDueAccountsInLedger();">View All in Ledger</button>
+        <button type="button" class="btn btn-soft-orange btn-sm" onclick="closeModal('dueSheetModal'); openDueMasterListModal();">🖨 Print Master List</button>
+      </div>
     </div>
   </div>
 
@@ -23641,6 +23905,335 @@ function exportHistoryExcelCsv() {
   a.click();
   showToast('Excel / CSV Sales & Payments downloaded');
 }
+
+
+/* ============================================================================
+   v18.1 — MANAGER-PROTECTED DIRECT INLINE PEN EDITOR (STARTS LOCKED),
+   SEARCHABLE SLIM DUE & OVERDUE MODAL & LESS-SCROLLING STATEMENT DRAWER
+   ============================================================================ */
+uiState.cdInlineEditMode = false;
+uiState.cdInlineMgrName = '';
+uiState.cdInlineDraftOrders = [];
+uiState.dueSheetFilter = 'ALL';
+
+function toggleV181StmtMoreDrawer(forceOpen) {
+  playSound('tap');
+  const body = document.getElementById('v181StmtMoreDrawerBody');
+  const arrow = document.getElementById('v181StmtDrawerArrow');
+  if (!body) return;
+  const open = typeof forceOpen === 'boolean' ? forceOpen : !body.classList.contains('open');
+  body.classList.toggle('open', open);
+  if (arrow) arrow.textContent = open ? '▴' : '▾';
+}
+
+// Always reset Customer Detail card to LOCKED read-only mode on open so accidental mis-taps never edit anything!
+const _v181OrigOpenCustomerDetail = openCustomerDetail;
+openCustomerDetail = function(customerId) {
+  uiState.cdInlineEditMode = false;
+  uiState.cdInlineMgrName = '';
+  uiState.cdInlineDraftOrders = [];
+  _v181OrigOpenCustomerDetail(customerId);
+  renderCustomerDetailViewOrEdit();
+};
+
+function toggleCustomerInlineEdit() {
+  playSound('tap');
+  if (uiState.cdInlineEditMode) {
+    saveCustomerInlineEdits();
+    return;
+  }
+  requireManagerPin(
+    'Manager Authorization Required',
+    'Unlock inline editing for customer name & Utang products (prevents accidental mis-taps).',
+    (mgrName) => {
+      const c = appState.customers.find(x => x.id === activeDetailCustomerId);
+      if (!c) return;
+      uiState.cdInlineEditMode = true;
+      uiState.cdInlineMgrName = mgrName || activeOperatorName();
+
+      // Prepare editable snapshots of non-voided credit orders for this customer
+      uiState.cdInlineDraftOrders = appState.orders
+        .filter(o => o.customerId === c.id && String(o.method || '').toLowerCase() === 'credit' && String(o.status || '').toLowerCase() !== 'voided')
+        .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+        .map(o => ({
+          id: o.id,
+          date: o.date,
+          origTitle: describeOrderItems(o.id) || o.paymentRef || o.id,
+          title: describeOrderItems(o.id) || o.paymentRef || o.id,
+          origAmount: Number(o.total || 0),
+          amount: Number(o.total || 0),
+          status: o.status,
+          paymentRef: o.paymentRef || ''
+        }));
+
+      document.getElementById('cdEditNameInput').value = c.name || '';
+      document.getElementById('cdEditPhoneInput').value = c.phone || '';
+      renderCustomerDetailViewOrEdit();
+      playSound('success');
+      showToast(`Edit mode unlocked by ${uiState.cdInlineMgrName}`);
+      setTimeout(() => {
+        const inp = document.getElementById('cdEditNameInput');
+        if (inp) { inp.focus(); inp.select(); }
+      }, 50);
+    }
+  );
+}
+
+function cancelCustomerInlineEdit() {
+  playSound('tap');
+  uiState.cdInlineEditMode = false;
+  uiState.cdInlineMgrName = '';
+  uiState.cdInlineDraftOrders = [];
+  renderCustomerDetailViewOrEdit();
+  showToast('Inline edits canceled');
+}
+
+function onCdInlineOrderEdit(idx, field, val) {
+  const item = uiState.cdInlineDraftOrders[idx];
+  if (!item) return;
+  if (field === 'amount') {
+    item.amount = Math.max(0, Number(val || 0));
+  } else {
+    item.title = val;
+  }
+}
+
+function renderCustomerDetailViewOrEdit() {
+  const c = appState.customers.find(x => x.id === activeDetailCustomerId);
+  if (!c) return;
+
+  const isEdit = !!uiState.cdInlineEditMode;
+  const viewHdr = document.getElementById('cdViewHeaderBox');
+  const editHdr = document.getElementById('cdEditHeaderBox');
+  const penBtn = document.getElementById('btnCdInlinePen');
+  const editBadge = document.getElementById('cdEditModeBadge');
+  const saveBar = document.getElementById('cdInlineSaveBar');
+
+  if (viewHdr) viewHdr.style.display = isEdit ? 'none' : 'block';
+  if (editHdr) editHdr.style.display = isEdit ? 'flex' : 'none';
+  if (editBadge) editBadge.style.display = isEdit ? 'inline-block' : 'none';
+  if (saveBar) saveBar.style.display = isEdit ? 'grid' : 'none';
+
+  if (penBtn) {
+    penBtn.classList.toggle('v181-pen-active-btn', isEdit);
+    penBtn.textContent = isEdit ? '✓ Save' : '✎';
+    penBtn.title = isEdit ? 'Save & Sync Changes' : 'Manager Edit Name & Utang Products';
+  }
+
+  if (!isEdit) {
+    // Re-render locked read-only view cleanly
+    _v181OrigOpenCustomerDetail(c.id);
+    return;
+  }
+
+  // Render inline editable product & peso rows (ZERO X delete buttons!)
+  const tl = document.getElementById('cdTimeline');
+  const rows = uiState.cdInlineDraftOrders || [];
+  if (!rows.length) {
+    tl.innerHTML = `<div class="empty-state">No active Utang entries to edit. You can still update the customer's Name or Phone above.</div>`;
+    return;
+  }
+
+  tl.innerHTML = rows.map((ev, idx) => {
+    const isPaid = String(ev.status || '').toLowerCase() === 'paid';
+    const badgeHtml = isPaid
+      ? '<span class="badge badge-paid" style="margin-left:5px;">PAID</span>'
+      : '<span class="badge badge-prev-utang" style="margin-left:5px;">EDITABLE</span>';
+    return `<div class="v181-cd-edit-row">
+      <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-muted);font-weight:700;">
+        <span>${fmtShortDate(ev.date)} • ${escHtml(ev.id)}${badgeHtml}</span>
+        <span>Orig: ${fmtPeso(ev.origAmount)}</span>
+      </div>
+      <div class="v181-cd-edit-inputs">
+        <input type="text" value="${escHtml(ev.title)}" placeholder="Product / Dish description" oninput="onCdInlineOrderEdit(${idx}, 'title', this.value)" />
+        <input type="number" step="0.50" min="0" value="${escHtml(ev.amount)}" placeholder="0.00" oninput="onCdInlineOrderEdit(${idx}, 'amount', this.value)" />
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function saveCustomerInlineEdits() {
+  if (uiState.isSavingLock) return;
+  const c = appState.customers.find(x => x.id === activeDetailCustomerId);
+  if (!c) return;
+
+  const newName = (document.getElementById('cdEditNameInput').value || '').trim();
+  const newPhone = (document.getElementById('cdEditPhoneInput').value || '').trim();
+  if (!newName) {
+    showToast('Customer name cannot be empty');
+    return;
+  }
+
+  const mgrName = uiState.cdInlineMgrName || activeOperatorName();
+  const oldName = c.name;
+  const oldPhone = c.phone || '';
+  const draftOrders = uiState.cdInlineDraftOrders || [];
+
+  const changedOrdersPayload = [];
+  const auditChanges = [];
+  if (oldName !== newName) auditChanges.push(`Name: ${oldName} → ${newName}`);
+  if (oldPhone !== newPhone) auditChanges.push(`Phone: ${oldPhone || 'None'} → ${newPhone || 'None'}`);
+
+  draftOrders.forEach(ev => {
+    const cleanTitle = String(ev.title || '').trim() || ev.origTitle;
+    const cleanAmt = Math.round((Math.max(0, Number(ev.amount || 0)) + Number.EPSILON) * 100) / 100;
+    if (cleanTitle !== ev.origTitle || Math.abs(cleanAmt - ev.origAmount) > 0.005) {
+      changedOrdersPayload.push({
+        id: ev.id,
+        title: cleanTitle,
+        amount: cleanAmt
+      });
+      auditChanges.push(`${ev.id}: ${ev.origTitle} (${fmtPeso(ev.origAmount)}) → ${cleanTitle} (${fmtPeso(cleanAmt)})`);
+
+      // Apply locally to Orders & OrderDetails
+      const ord = appState.orders.find(o => o.id === ev.id);
+      if (ord) ord.total = cleanAmt;
+
+      const dets = appState.orderDetails.filter(d => d.orderId === ev.id);
+      if (dets.length > 0) {
+        const rawPid = String(dets[0].productId || '');
+        const pfx = rawPid.match(/^(PAST|UTANG):\s*/i);
+        dets[0].productId = pfx ? (pfx[1].toUpperCase() + ': ' + cleanTitle) : ('PAST: ' + cleanTitle);
+        dets[0].qty = 1;
+        dets[0].lineTotal = cleanAmt;
+        if (dets.length > 1) {
+          const keepId = dets[0].id;
+          appState.orderDetails = appState.orderDetails.filter(d => d.orderId !== ev.id || d.id === keepId);
+        }
+      } else {
+        appState.orderDetails.push({
+          id: makeId('DET', 5),
+          orderId: ev.id,
+          productId: 'PAST: ' + cleanTitle,
+          qty: 1,
+          lineTotal: cleanAmt
+        });
+      }
+    }
+  });
+
+  // Apply customer name & phone locally
+  c.name = newName;
+  c.phone = newPhone;
+  appState.orders.forEach(o => {
+    if (o.customerId === c.id) o.customerName = newName;
+  });
+  recomputeCustomerBalancesLocally();
+
+  const audit = {
+    id: makeId('LOG', 5),
+    timestamp: nowStamp(),
+    category: 'customer',
+    badge: 'INLINE EDIT',
+    title: `${newName} (${c.id}) edited by ${mgrName}`,
+    details: auditChanges.length ? auditChanges.join(' • ') : 'Customer details verified & saved.',
+    reason: 'Manager Inline Pen Edit',
+    verifiedBy: mgrName,
+    refId: c.id,
+    customerId: c.id
+  };
+  appState.auditLogs.push(audit);
+
+  showSavingLock('SAVING & SYNCING… PLEASE WAIT', `Updating ${newName} & Utang items in Google Sheets…`, 'btnSaveCdInlineEdits');
+  const res = await enqueueAndAwaitSync('updateCustomerAndDebts', [{
+    customerId: c.id,
+    name: newName,
+    phone: newPhone,
+    orders: changedOrdersPayload,
+    authorizedBy: mgrName,
+    audit: audit
+  }], 9000);
+  hideSavingLock('btnSaveCdInlineEdits');
+
+  uiState.cdInlineEditMode = false;
+  uiState.cdInlineMgrName = '';
+  uiState.cdInlineDraftOrders = [];
+  renderCustomerDetailViewOrEdit();
+  renderLedger();
+  renderPosDueBanner();
+  renderHistory();
+  playSound('success');
+  showToast(res.synced ? `Saved & synced edits for ${newName}!` : `Saved locally for ${newName} (will sync online)`);
+}
+
+// ============================================================================
+// ADJUSTED SLIM SINGLE-ROW "DUE & OVERDUE ACCOUNTS (57)" SHEET
+// ============================================================================
+function setDueSheetFilter(f) {
+  playSound('tap');
+  uiState.dueSheetFilter = f;
+  renderQuickDueSheet();
+}
+
+renderQuickDueSheet = function() {
+  const info = getDueAlertSummary();
+  const remMap = getRemindedTodayMap();
+  const today = todayYMD();
+  document.getElementById('dueSheetTitle').textContent = `Due & Overdue Accounts (${info.all.length})`;
+  document.getElementById('dueSheetSub').textContent = info.all.length > 0
+    ? `Total due: ${fmtPeso(info.totalAmount)} • 5th & 20th Payday Cycle`
+    : 'All accounts are up to date!';
+
+  const overCount = info.all.filter(x => x.due < today).length;
+  const todayCount = info.all.filter(x => x.due === today).length;
+  const upCount = info.all.filter(x => x.due > today).length;
+  const curFilter = uiState.dueSheetFilter || 'ALL';
+
+  const pillsEl = document.getElementById('dueSheetFilterPills');
+  if (pillsEl) {
+    const pDefs = [
+      { id: 'ALL', label: `All (${info.all.length})` },
+      { id: 'OVERDUE', label: `Overdue (${overCount})` },
+      { id: 'TODAY', label: `Today (${todayCount})` },
+      { id: 'UPCOMING', label: `Upcoming (${upCount})` }
+    ];
+    pillsEl.innerHTML = pDefs.map(p =>
+      `<button type="button" class="pill ${curFilter === p.id ? 'active' : ''}" onclick="setDueSheetFilter('${p.id}')">${p.label}</button>`
+    ).join('');
+  }
+
+  const q = ((document.getElementById('dueSheetSearchInput') || {}).value || '').trim().toLowerCase();
+  const filtered = info.all.filter(item => {
+    const c = item.cust;
+    if (curFilter === 'OVERDUE' && !(item.due < today)) return false;
+    if (curFilter === 'TODAY' && !(item.due === today)) return false;
+    if (curFilter === 'UPCOMING' && !(item.due > today)) return false;
+    if (!q) return true;
+    return String(c.name || '').toLowerCase().includes(q) || String(c.id || '').toLowerCase().includes(q) || String(c.phone || '').toLowerCase().includes(q);
+  });
+
+  const listEl = document.getElementById('dueSheetList');
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="empty-state">No matching due or overdue accounts.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(item => {
+    const c = item.cust;
+    const isOver = item.due < today;
+    const isToday = item.due === today;
+    const badgeCls = isOver ? 'badge-void' : 'badge-unpaid';
+    const badgeTxt = isOver ? ('OVERDUE • ' + fmtShortDate(item.due).toUpperCase()) : (isToday ? 'DUE TODAY' : ('DUE ' + fmtShortDate(item.due).toUpperCase()));
+    const reminded = !!remMap[c.id];
+    return `<div class="v181-due-slim-row">
+      <div class="v181-due-slim-left" onclick="closeModal('dueSheetModal'); openCustomerDetail('${escHtml(c.id)}');">
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+          <strong style="font-size:13.5px;">${escHtml(c.name)}</strong>
+          <span class="badge ${badgeCls}" style="font-size:10px;padding:2px 6px;">${badgeTxt}</span>
+          ${reminded ? '<span class="reminded-chip" style="font-size:10px;padding:1px 6px;">Reminded ✓</span>' : ''}
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:1px;">${escHtml(c.id)}${c.phone ? ' • ' + escHtml(c.phone) : ''}</div>
+      </div>
+      <div class="v181-due-slim-right">
+        <span class="amount-main unpaid" style="font-size:14px;margin-right:3px;">${fmtPeso(c.balance)}</span>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('dueSheetModal'); openBillingCardModal('${escHtml(c.id)}', 'casualqr');">QR Card</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('dueSheetModal'); openBillingCardModal('${escHtml(c.id)}', 'unpaid');">Stmt</button>
+        <button type="button" class="btn btn-soft-blue btn-sm" onclick="sendFriendlyReminder('${escHtml(c.id)}')">Remind</button>
+        <button type="button" class="btn btn-soft-green btn-sm" onclick="closeModal('dueSheetModal'); openPayUtangModal('${escHtml(c.id)}');">✓ Pay</button>
+      </div>
+    </div>`;
+  }).join('');
+};
 
 </script>
 </body>
