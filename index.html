@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ea580c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SukiTab v17.5 — Nichel Karenderya POS</title>
+  <title>SukiTab v17.6 — Nichel Karenderya POS</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -11126,7 +11126,7 @@ function getDueAlertSummary() {
       overdue.push({ cust: c, due });
     } else if (timing !== 'overdue_only') {
       if (due === today) dueToday.push({ cust: c, due });
-      else if (cutoff && due <= cutoff) upcoming.push({ cust: c, due });
+      else if (timing === 'all_unpaid' || (cutoff && due <= cutoff)) upcoming.push({ cust: c, due });
     }
   });
 
