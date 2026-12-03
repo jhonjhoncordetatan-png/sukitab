@@ -1,25 +1,32 @@
 {
-  "name": "SukiTab v19.0 \u2014 Nichel Karenderya POS",
-  "short_name": "SukiTab",
-  "description": "Ultra-Fast Canteen POS & Utang Ledger synced with Google Sheets (Fast-Ack & Batch Sync + Separated Smartphone Utang QR Display + History Date Sort & Mobile Cards)",
+  "name": "MTF Hub v5.6 \u2014 Grimes Playbook & 24/7 Sentinel",
+  "short_name": "MTF Hub",
+  "version": "5.6.1",
+  "description": "MTF Hub v5.6 \u2014 Adam Grimes Market Structure Playbook, Linked Glass Lens (3x-5x MTF), Unified Execution Engine, and 24/7 Sentinel.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#FAF8F5",
-  "theme_color": "#D97706",
+  "orientation": "portrait-primary",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
